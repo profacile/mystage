@@ -1,0 +1,42 @@
+spring:
+  application:
+    name: mystage
+
+  datasource:
+    url:      jdbc:postgresql://localhost:5432/mystage
+    username: ${DB_USERNAME:mystage}
+    password: ${DB_PASSWORD:mystage}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate        # Flyway gère le schéma, JPA ne touche à rien
+    show-sql: false
+    open-in-view: false         # Toujours désactiver en REST
+    properties:
+      hibernate:
+        format_sql: true
+        default_batch_fetch_size: 20
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: false
+
+server:
+  port: 8080
+  error:
+    include-message: always     # Pour les ProblemDetail
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
+
+app:
+  jwt:
+    secret: ${JWT_SECRET}       # Obligatoire en prod : variable d'env 256-bit
+    expiration-ms: 86400000     # 24h
+
+
