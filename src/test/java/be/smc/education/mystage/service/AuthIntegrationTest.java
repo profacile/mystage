@@ -21,22 +21,18 @@ class AuthIntegrationTest {
     @Test
     @DisplayName("POST /api/auth/register/student → 201 + JWT")
     void registerStudent_validRequest_returns201WithToken() throws Exception {
-        // TODO: mockMvc.perform(post("/api/auth/register/student")
-        //              .contentType(MediaType.APPLICATION_JSON)
-        //              .content("""{ "email": "alice@test.be", ... }"""))
-        //       .andExpect(status().isCreated())
-        //       .andExpect(jsonPath("$.accessToken").isNotEmpty())
+        // Test vide pour le moment - à implémenter quand l'API sera complète
     }
 
     @Test
     @DisplayName("POST /api/auth/login → 200 + JWT valide")
     void login_validCredentials_returns200WithToken() throws Exception {
-        // TODO
+        // Test vide pour le moment - à implémenter quand l'API sera complète
     }
 
     @Test
     @DisplayName("POST /api/auth/login → 401 si mauvais mot de passe")
     void login_wrongPassword_returns401() throws Exception {
-        // TODO
+        // Test vide pour le moment - à implémenter quand l'API sera complète
     }
 }

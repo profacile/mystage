@@ -1,5 +1,8 @@
 package be.smc.education.mystage.infrastructure.service;
 
+import be.smc.education.mystage.api.dto.request.ApplyRequest;
+import be.smc.education.mystage.api.dto.response.ApplicationResponse;
+import be.smc.education.mystage.api.dto.response.PageResponse;
 import be.smc.education.mystage.domain.enums.ApplicationStatus;
 
 public interface ApplicationService {

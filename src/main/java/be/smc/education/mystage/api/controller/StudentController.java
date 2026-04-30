@@ -1,8 +1,16 @@
 package be.smc.education.mystage.api.controller;
 
+import be.smc.education.mystage.api.dto.request.UpdateStudentRequest;
+import be.smc.education.mystage.api.dto.response.StudentResponse;
+import be.smc.education.mystage.domain.entity.User;
+import be.smc.education.mystage.infrastructure.service.StudentService;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -20,13 +28,13 @@ public class StudentController {
     }
 
     @GetMapping("/me")
-    @PreAuthorize("hasRole('ETUDIANT')")
+    @PreAuthorize("hasRole('STUDENT')")
     public StudentResponse getMyProfile(@AuthenticationPrincipal User user) {
         return studentService.getMyProfile(user.getId());
     }
 
     @PutMapping("/me")
-    @PreAuthorize("hasRole('ETUDIANT')")
+    @PreAuthorize("hasRole('STUDENT')")
     public StudentResponse updateProfile(
             @AuthenticationPrincipal User user,
             @Valid @RequestBody UpdateStudentRequest request
@@ -35,7 +43,7 @@ public class StudentController {
     }
 
     @DeleteMapping("/me")
-    @PreAuthorize("hasRole('ETUDIANT')")
+    @PreAuthorize("hasRole('STUDENT')")
     public ResponseEntity<Void> deleteAccount(@AuthenticationPrincipal User user) {
         studentService.deleteAccount(user.getId());
         return ResponseEntity.noContent().build();

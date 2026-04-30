@@ -1,46 +1,25 @@
 package be.smc.education.mystage.api.mapper;
 
-
+import be.smc.education.mystage.api.dto.request.UpdateUserRequest;
 import be.smc.education.mystage.api.dto.response.UserResponse;
 import be.smc.education.mystage.domain.entity.User;
-import org.mapstruct.*;
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
+import org.mapstruct.MappingTarget;
+import org.mapstruct.NullValuePropertyMappingStrategy;
 
-/**
- * Mapper MapStruct pour User.
- *
- * Mappings :
- * - Entity → UserResponse
- * - UpdateUserRequest → Entity (mise à jour partielle)
- *
- * Note : La création d'un User est gérée entièrement dans AuthServiceImpl
- * (hachage du mot de passe, assignation du rôle) — pas de toEntity(RegisterRequest).
- */
 @Mapper(
         componentModel = "spring",
-        unmappedTargetPolicy = ReportingPolicy.IGNORE,
         nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE
 )
 public interface UserMapper {
 
-    /**
-     * Entity → Response
-     * Mapping direct — tous les champs ont le même nom.
-     */
     UserResponse toResponse(User user);
 
-    /**
-     * UpdateUserRequest → Entity (mise à jour partielle sur cible existante).
-     *
-     * Ignore :
-     * - id (non modifiable)
-     * - email (non modifiable après création — identifiant de connexion)
-     * - passwordHash (géré via ChangePasswordRequest)
-     * - createdAt (non modifiable)
-     */
-    @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
     @Mapping(target = "id", ignore = true)
-    @Mapping(target = "email", ignore = true)
-    @Mapping(target = "passwordHash", ignore = true)
-    @Mapping(target = "createdAt", ignore = true)
+    @Mapping(target = "role", ignore = true)
+    @Mapping(target = "authorities", ignore = true)
+    @Mapping(target = "enabled", ignore = true)
+    @Mapping(target = "password", ignore = true)
     void updateFromRequest(UpdateUserRequest request, @MappingTarget User user);
 }

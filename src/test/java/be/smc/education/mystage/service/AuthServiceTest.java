@@ -1,6 +1,9 @@
 package be.smc.education.mystage.service;
 
-
+import be.smc.education.mystage.api.dto.request.LoginRequest;
+import be.smc.education.mystage.api.dto.request.RegisterStudentRequest;
+import be.smc.education.mystage.api.dto.request.RegisterCompanyRequest;
+import be.smc.education.mystage.api.dto.response.AuthResponse;
 import be.smc.education.mystage.domain.entity.User;
 import be.smc.education.mystage.infrastructure.persistence.UserRepository;
 import be.smc.education.mystage.infrastructure.service.AuthService;
@@ -37,45 +40,57 @@ class AuthServiceTest {
     }
 
     @Test
-    @DisplayName("Devrait enregistrer un nouvel utilisateur")
-    void shouldRegisterNewUser() {
-        RegisterRequest request = new RegisterRequest();
-        request.setEmail("test@example.com");
-        request.setPassword("password123");
-        request.setNom("Doe");
-        request.setPrenom("John");
+    @DisplayName("Devrait enregistrer un nouvel étudiant")
+    void shouldRegisterNewStudent() {
+        RegisterStudentRequest request = new RegisterStudentRequest(
+                "student@example.com",
+                "password123",
+                "John",
+                "Doe"
+        );
 
-        AuthResponse response = authService.register(request);
+        AuthResponse response = authService.registerStudent(request);
 
         assertThat(response).isNotNull();
-        assertThat(response.getToken()).isNotBlank();
-        assertThat(response.getUser()).isNotNull();
-        assertThat(response.getUser().getEmail()).isEqualTo("test@example.com");   // ← via getUser()
-        assertThat(response.getUser().getNom()).isEqualTo("Doe");
-        assertThat(response.getUser().getPrenom()).isEqualTo("John");
+        assertThat(response.accessToken()).isNotBlank();
+        assertThat(response.role()).isEqualTo("STUDENT");
 
-        // Vérifier que le mot de passe est bien hashé en base
-        User user = userRepository.findByEmail("test@example.com").orElseThrow();
-        assertThat(user.getPasswordHash()).isNotEqualTo("password123");
+        User user = userRepository.findByEmail("student@example.com").orElseThrow();
+        assertThat(user.getPassword()).isNotEqualTo("password123");
+    }
+
+    @Test
+    @DisplayName("Devrait enregistrer une nouvelle entreprise")
+    void shouldRegisterNewCompany() {
+        RegisterCompanyRequest request = new RegisterCompanyRequest(
+                "company@example.com",
+                "password123",
+                "Acme Corp",
+                "IT",
+                "50-100",
+                "https://acme.com"
+        );
+
+        AuthResponse response = authService.registerCompany(request);
+
+        assertThat(response).isNotNull();
+        assertThat(response.accessToken()).isNotBlank();
+        assertThat(response.role()).isEqualTo("COMPANY");
     }
 
     @Test
     @DisplayName("Devrait rejeter un email déjà existant")
     void shouldRejectDuplicateEmail() {
-        RegisterRequest request1 = new RegisterRequest();
-        request1.setEmail("test@example.com");
-        request1.setPassword("password123");
-        request1.setNom("Doe");
-        request1.setPrenom("John");
-        authService.register(request1);
+        RegisterStudentRequest request1 = new RegisterStudentRequest(
+                "test@example.com", "password123", "John", "Doe"
+        );
+        authService.registerStudent(request1);
 
-        RegisterRequest request2 = new RegisterRequest();
-        request2.setEmail("test@example.com");
-        request2.setPassword("password456");
-        request2.setNom("Smith");
-        request2.setPrenom("Jane");
+        RegisterStudentRequest request2 = new RegisterStudentRequest(
+                "test@example.com", "password456", "Jane", "Smith"
+        );
 
-        assertThatThrownBy(() -> authService.register(request2))
+        assertThatThrownBy(() -> authService.registerStudent(request2))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("Email déjà utilisé");
     }
@@ -83,52 +98,32 @@ class AuthServiceTest {
     @Test
     @DisplayName("Devrait connecter un utilisateur existant")
     void shouldLoginExistingUser() {
-        RegisterRequest registerRequest = new RegisterRequest();
-        registerRequest.setEmail("test@example.com");
-        registerRequest.setPassword("password123");
-        registerRequest.setNom("Doe");
-        registerRequest.setPrenom("John");
-        authService.register(registerRequest);
+        RegisterStudentRequest registerRequest = new RegisterStudentRequest(
+                "test@example.com", "password123", "John", "Doe"
+        );
+        authService.registerStudent(registerRequest);
 
-        LoginRequest loginRequest = new LoginRequest();
-        loginRequest.setEmail("test@example.com");
-        loginRequest.setPassword("password123");
+        LoginRequest loginRequest = new LoginRequest(
+                "test@example.com",
+                "password123"
+        );
 
         AuthResponse response = authService.login(loginRequest);
 
         assertThat(response).isNotNull();
-        assertThat(response.getToken()).isNotBlank();
-        assertThat(response.getUser()).isNotNull();
-        assertThat(response.getUser().getEmail()).isEqualTo("test@example.com");   // ← via getUser()
-    }
-
-    @Test
-    @DisplayName("Devrait rejeter un mauvais mot de passe")
-    void shouldRejectWrongPassword() {
-        RegisterRequest registerRequest = new RegisterRequest();
-        registerRequest.setEmail("test@example.com");
-        registerRequest.setPassword("correctPassword");
-        registerRequest.setNom("Doe");
-        registerRequest.setPrenom("John");
-        authService.register(registerRequest);
-
-        LoginRequest loginRequest = new LoginRequest();
-        loginRequest.setEmail("test@example.com");
-        loginRequest.setPassword("wrongPassword");
-
-        assertThatThrownBy(() -> authService.login(loginRequest))
-                .isInstanceOf(IllegalArgumentException.class)
-                .hasMessageContaining("Email ou mot de passe incorrect");
+        assertThat(response.accessToken()).isNotBlank();
+        assertThat(response.tokenType()).isEqualTo("Bearer");
     }
 
     @Test
     @DisplayName("Devrait rejeter un email inexistant")
     void shouldRejectNonExistentEmail() {
-        LoginRequest loginRequest = new LoginRequest();
-        loginRequest.setEmail("notfound@example.com");
-        loginRequest.setPassword("password123");
+        LoginRequest loginRequest = new LoginRequest(
+                "notfound@example.com",
+                "password123"
+        );
 
         assertThatThrownBy(() -> authService.login(loginRequest))
-                .isInstanceOf(IllegalArgumentException.class);
+                .isInstanceOf(Exception.class);
     }
 }

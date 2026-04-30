@@ -1,8 +1,18 @@
 package be.smc.education.mystage.api.controller;
 
+import be.smc.education.mystage.api.dto.request.ApplyRequest;
+import be.smc.education.mystage.api.dto.response.ApplicationResponse;
+import be.smc.education.mystage.api.dto.response.PageResponse;
+import be.smc.education.mystage.domain.entity.User;
+import be.smc.education.mystage.domain.enums.ApplicationStatus;
+import be.smc.education.mystage.infrastructure.service.ApplicationService;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -16,7 +26,7 @@ public class ApplicationController {
 
     @PostMapping("/internships/{internshipId}/apply")
     @ResponseStatus(HttpStatus.CREATED)
-    @PreAuthorize("hasRole('ETUDIANT')")
+    @PreAuthorize("hasRole('STUDENT')")
     public ApplicationResponse apply(
             @AuthenticationPrincipal User user,
             @PathVariable Long internshipId,
@@ -26,7 +36,7 @@ public class ApplicationController {
     }
 
     @GetMapping("/applications/mine")
-    @PreAuthorize("hasRole('ETUDIANT')")
+    @PreAuthorize("hasRole('STUDENT')")
     public PageResponse<ApplicationResponse> getMyApplications(
             @AuthenticationPrincipal User user,
             @RequestParam(defaultValue = "0") int page,
@@ -36,7 +46,7 @@ public class ApplicationController {
     }
 
     @GetMapping("/internships/{internshipId}/applications")
-    @PreAuthorize("hasRole('ENTREPRISE')")
+    @PreAuthorize("hasRole('COMPANY')")
     public PageResponse<ApplicationResponse> getApplicationsForInternship(
             @AuthenticationPrincipal User user,
             @PathVariable Long internshipId,
@@ -55,7 +65,7 @@ public class ApplicationController {
     }
 
     @PatchMapping("/applications/{id}/status")
-    @PreAuthorize("hasRole('ENTREPRISE')")
+    @PreAuthorize("hasRole('COMPANY')")
     public ApplicationResponse updateStatus(
             @AuthenticationPrincipal User user,
             @PathVariable Long id,
@@ -65,7 +75,7 @@ public class ApplicationController {
     }
 
     @DeleteMapping("/applications/{id}")
-    @PreAuthorize("hasRole('ETUDIANT')")
+    @PreAuthorize("hasRole('STUDENT')")
     public ResponseEntity<Void> withdraw(
             @AuthenticationPrincipal User user,
             @PathVariable Long id

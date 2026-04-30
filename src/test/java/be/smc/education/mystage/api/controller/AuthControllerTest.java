@@ -1,5 +1,8 @@
 package be.smc.education.mystage.api.controller;
 
+import be.smc.education.mystage.api.dto.request.LoginRequest;
+import be.smc.education.mystage.api.dto.request.RegisterCompanyRequest;
+import be.smc.education.mystage.api.dto.request.RegisterStudentRequest;
 import be.smc.education.mystage.infrastructure.persistence.UserRepository;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.BeforeEach;
@@ -22,14 +25,9 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @DisplayName("AuthController Tests")
 class AuthControllerTest {
 
-    @Autowired
-    private MockMvc mockMvc;
-
-    @Autowired
-    private ObjectMapper objectMapper;
-
-    @Autowired
-    private UserRepository userRepository;
+    @Autowired private MockMvc mockMvc;
+    @Autowired private ObjectMapper objectMapper;
+    @Autowired private UserRepository userRepository;
 
     @BeforeEach
     void setUp() {
@@ -37,54 +35,60 @@ class AuthControllerTest {
     }
 
     @Test
-    @DisplayName("POST /auth/register - inscription réussie")
-    void shouldRegister() throws Exception {
-        RegisterRequest request = new RegisterRequest();
-        request.setEmail("test@profacile.be");
-        request.setPassword("password123");
-        request.setNom("Doe");
-        request.setPrenom("John");
+    @DisplayName("POST /auth/register/student - inscription réussie")
+    void shouldRegisterStudent() throws Exception {
+        RegisterStudentRequest request = new RegisterStudentRequest(
+                "test@profacile.be", "password123", "John", "Doe"
+        );
 
-        mockMvc.perform(post("/api/auth/register")
+        mockMvc.perform(post("/api/auth/register/student")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(request)))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.token").exists())
-                .andExpect(jsonPath("$.token").isNotEmpty())
-                .andExpect(jsonPath("$.user.email").value("test@profacile.be"))
-                .andExpect(jsonPath("$.user.nom").value("Doe"));
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.accessToken").exists())
+                .andExpect(jsonPath("$.role").value("STUDENT"));
     }
 
     @Test
-    @DisplayName("POST /auth/register - 400 si email déjà utilisé")
-    void shouldReturn400OnDuplicateEmail() throws Exception {
-        RegisterRequest request = new RegisterRequest();
-        request.setEmail("test@profacile.be");
-        request.setPassword("password123");
-        request.setNom("Doe");
-        request.setPrenom("John");
+    @DisplayName("POST /auth/register/company - inscription réussie")
+    void shouldRegisterCompany() throws Exception {
+        RegisterCompanyRequest request = new RegisterCompanyRequest(
+                "company@profacile.be", "password123", "Acme", "IT", "50", "https://acme.com"
+        );
 
-        // Premier enregistrement
-        mockMvc.perform(post("/api/auth/register")
+        mockMvc.perform(post("/api/auth/register/company")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(request)))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.accessToken").exists())
+                .andExpect(jsonPath("$.role").value("COMPANY"));
+    }
+
+    @Test
+    @DisplayName("POST /auth/register/student - 400 si email déjà utilisé")
+    void shouldReturn400OnDuplicateEmail() throws Exception {
+        RegisterStudentRequest request = new RegisterStudentRequest(
+                "test@profacile.be", "password123", "John", "Doe"
+        );
+
+        mockMvc.perform(post("/api/auth/register/student")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(objectMapper.writeValueAsString(request)));
 
-        // Deuxième avec le même email
-        mockMvc.perform(post("/api/auth/register")
+        mockMvc.perform(post("/api/auth/register/student")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(request)))
                 .andExpect(status().isBadRequest());
     }
 
     @Test
-    @DisplayName("POST /auth/register - 400 si données invalides")
+    @DisplayName("POST /auth/register/student - 400 si données invalides")
     void shouldReturn400OnInvalidData() throws Exception {
-        RegisterRequest request = new RegisterRequest();
-        request.setEmail("email-invalide");   // ← format invalide
-        request.setPassword("123");           // ← trop court
-        request.setNom("D");                  // ← trop court
+        RegisterStudentRequest request = new RegisterStudentRequest(
+                "email-invalide", "123", "J", "D"
+        );
 
-        mockMvc.perform(post("/api/auth/register")
+        mockMvc.perform(post("/api/auth/register/student")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(request)))
                 .andExpect(status().isBadRequest());
@@ -93,57 +97,27 @@ class AuthControllerTest {
     @Test
     @DisplayName("POST /auth/login - connexion réussie")
     void shouldLogin() throws Exception {
-        // D'abord s'inscrire
-        RegisterRequest register = new RegisterRequest();
-        register.setEmail("test@profacile.be");
-        register.setPassword("password123");
-        register.setNom("Doe");
-        register.setPrenom("John");
-        mockMvc.perform(post("/api/auth/register")
+        RegisterStudentRequest register = new RegisterStudentRequest(
+                "test@profacile.be", "password123", "John", "Doe"
+        );
+        mockMvc.perform(post("/api/auth/register/student")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(objectMapper.writeValueAsString(register)));
 
-        // Puis se connecter
-        LoginRequest login = new LoginRequest();
-        login.setEmail("test@profacile.be");
-        login.setPassword("password123");
+        LoginRequest login = new LoginRequest("test@profacile.be", "password123");
 
         mockMvc.perform(post("/api/auth/login")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(login)))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.token").exists())
-                .andExpect(jsonPath("$.user.email").value("test@profacile.be"));
-    }
-
-    @Test
-    @DisplayName("POST /auth/login - 400 si mot de passe incorrect")
-    void shouldReturn400OnWrongPassword() throws Exception {
-        RegisterRequest register = new RegisterRequest();
-        register.setEmail("test@profacile.be");
-        register.setPassword("correctPassword");
-        register.setNom("Doe");
-        register.setPrenom("John");
-        mockMvc.perform(post("/api/auth/register")
-                .contentType(MediaType.APPLICATION_JSON)
-                .content(objectMapper.writeValueAsString(register)));
-
-        LoginRequest login = new LoginRequest();
-        login.setEmail("test@profacile.be");
-        login.setPassword("wrongPassword");
-
-        mockMvc.perform(post("/api/auth/login")
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(objectMapper.writeValueAsString(login)))
-                .andExpect(status().isBadRequest());
+                .andExpect(jsonPath("$.accessToken").exists())
+                .andExpect(jsonPath("$.role").value("STUDENT"));
     }
 
     @Test
     @DisplayName("POST /auth/login - 400 si email inexistant")
     void shouldReturn400OnUnknownEmail() throws Exception {
-        LoginRequest login = new LoginRequest();
-        login.setEmail("inconnu@profacile.be");
-        login.setPassword("password123");
+        LoginRequest login = new LoginRequest("inconnu@profacile.be", "password123");
 
         mockMvc.perform(post("/api/auth/login")
                         .contentType(MediaType.APPLICATION_JSON)

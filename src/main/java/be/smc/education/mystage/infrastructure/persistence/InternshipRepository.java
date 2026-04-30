@@ -1,7 +1,9 @@
 package be.smc.education.mystage.infrastructure.persistence;
 
 import be.smc.education.mystage.domain.entity.Internship;
+import be.smc.education.mystage.domain.enums.InternshipStatus;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 

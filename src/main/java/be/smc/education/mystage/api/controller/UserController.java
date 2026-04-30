@@ -5,6 +5,7 @@ import be.smc.education.mystage.api.mapper.UserMapper;
 import be.smc.education.mystage.domain.entity.User;
 import be.smc.education.mystage.exception.ResourceNotFoundException;
 import be.smc.education.mystage.infrastructure.service.UserService;
+import be.smc.education.mystage.api.dto.request.UpdateUserRequest;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;

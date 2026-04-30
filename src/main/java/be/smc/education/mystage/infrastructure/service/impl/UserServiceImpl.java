@@ -93,20 +93,6 @@ public class UserServiceImpl implements UserService {
         User existing = userRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("User", "id", id));
 
-        // ✅ MISE À JOUR CHAMP PAR CHAMP (évite la perte de données)
-
-        if (user.getNom() != null) {
-            existing.setNom(user.getNom());
-        }
-
-        if (user.getPrenom() != null) {
-            existing.setPrenom(user.getPrenom());
-        }
-
-        if (user.getEmailVerified() != null) {
-            existing.setEmailVerified(user.getEmailVerified());
-        }
-
         if (user.getRole() != null) {
             existing.setRole(user.getRole());
         }

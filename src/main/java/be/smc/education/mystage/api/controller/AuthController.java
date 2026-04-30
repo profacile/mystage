@@ -1,8 +1,11 @@
 package be.smc.education.mystage.api.controller;
 
+import be.smc.education.mystage.api.dto.request.LoginRequest;
 import be.smc.education.mystage.api.dto.request.RegisterCompanyRequest;
 import be.smc.education.mystage.api.dto.request.RegisterStudentRequest;
-import be.smc.education.mystage.domain.service.AuthService;
+import be.smc.education.mystage.api.dto.response.AuthResponse;
+
+import be.smc.education.mystage.infrastructure.service.AuthService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;

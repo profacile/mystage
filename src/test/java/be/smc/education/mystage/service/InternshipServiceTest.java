@@ -1,39 +1,125 @@
 package be.smc.education.mystage.service;
 
+import be.smc.education.mystage.api.dto.response.InternshipResponse;
+import be.smc.education.mystage.api.mapper.InternshipMapper;
+import be.smc.education.mystage.domain.entity.Company;
+import be.smc.education.mystage.domain.entity.Internship;
+import be.smc.education.mystage.domain.entity.User;
+import be.smc.education.mystage.domain.enums.InternshipStatus;
+import be.smc.education.mystage.domain.enums.RemoteType;
+import be.smc.education.mystage.domain.enums.Role;
+import be.smc.education.mystage.exception.ResourceNotFoundException;
+import be.smc.education.mystage.infrastructure.persistence.CompanyRepository;
+import be.smc.education.mystage.infrastructure.persistence.InternshipRepository;
+import be.smc.education.mystage.infrastructure.service.impl.InternshipServiceImpl;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
+import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+
+import java.util.Optional;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
 class InternshipServiceTest {
 
-    // TODO: @Mock InternshipRepository, CompanyRepository
-    @InjectMocks
-    InternshipServiceImpl internshipService;
+    @Mock InternshipRepository internshipRepository;
+    @Mock CompanyRepository companyRepository;
+    @Mock InternshipMapper internshipMapper;
+    @InjectMocks InternshipServiceImpl internshipService;
 
     @Test
-    @DisplayName("publish : statut DRAFT → devient PUBLISHED")
-    void publish_draftInternship_becomesPublished() {
-        // TODO
+    @DisplayName("publish : DRAFT → PUBLISHED")
+    void publish_draftInternship_returnsPublished() {
+        Company company = buildCompany(1L, 1L);
+        Internship internship = buildInternship(1L, company, InternshipStatus.DRAFT);
+        InternshipResponse response = buildResponse(1L, InternshipStatus.PUBLISHED);
+
+        when(companyRepository.findByUserId(1L)).thenReturn(Optional.of(company));
+        when(internshipRepository.findById(1L)).thenReturn(Optional.of(internship));
+        when(internshipRepository.save(internship)).thenReturn(internship);
+        when(internshipMapper.toResponse(internship)).thenReturn(response);
+
+        InternshipResponse result = internshipService.publish(1L, 1L);
+
+        assertThat(result).isNotNull();
+        assertThat(internship.getStatus()).isEqualTo(InternshipStatus.PUBLISHED);
     }
 
     @Test
-    @DisplayName("publish : statut PUBLISHED → lève IllegalStateException")
-    void publish_alreadyPublished_throwsIllegalState() {
-        // TODO
+    @DisplayName("publish : déjà PUBLISHED → exception")
+    void publish_alreadyPublished_throwsException() {
+        Company company = buildCompany(1L, 1L);
+        Internship internship = buildInternship(1L, company, InternshipStatus.PUBLISHED);
+
+        when(companyRepository.findByUserId(1L)).thenReturn(Optional.of(company));
+        when(internshipRepository.findById(1L)).thenReturn(Optional.of(internship));
+
+        assertThatThrownBy(() -> internshipService.publish(1L, 1L))
+                .isInstanceOf(IllegalStateException.class);
     }
 
     @Test
-    @DisplayName("delete : statut PUBLISHED → lève IllegalStateException")
-    void delete_publishedInternship_throwsIllegalState() {
-        // TODO
+    @DisplayName("delete : DRAFT → supprimé")
+    void delete_draftInternship_deletesIt() {
+        Company company = buildCompany(1L, 1L);
+        Internship internship = buildInternship(1L, company, InternshipStatus.DRAFT);
+
+        when(companyRepository.findByUserId(1L)).thenReturn(Optional.of(company));
+        when(internshipRepository.findById(1L)).thenReturn(Optional.of(internship));
+
+        internshipService.delete(1L, 1L);
+
+        verify(internshipRepository).delete(internship);
     }
 
     @Test
-    @DisplayName("update : entreprise différente → lève AccessDeniedException")
-    void update_wrongCompany_throwsAccessDenied() {
-        // TODO
+    @DisplayName("delete : PUBLISHED → exception")
+    void delete_publishedInternship_throwsException() {
+        Company company = buildCompany(1L, 1L);
+        Internship internship = buildInternship(1L, company, InternshipStatus.PUBLISHED);
+
+        when(companyRepository.findByUserId(1L)).thenReturn(Optional.of(company));
+        when(internshipRepository.findById(1L)).thenReturn(Optional.of(internship));
+
+        assertThatThrownBy(() -> internshipService.delete(1L, 1L))
+                .isInstanceOf(IllegalStateException.class);
+    }
+
+    @Test
+    @DisplayName("getById : non trouvé → exception")
+    void getById_notFound_throwsException() {
+        when(internshipRepository.findById(99L)).thenReturn(Optional.empty());
+
+        assertThatThrownBy(() -> internshipService.getById(99L))
+                .isInstanceOf(ResourceNotFoundException.class);
+    }
+
+    // ── Helpers ─────────────────────────────
+
+    private Company buildCompany(Long companyId, Long userId) {
+        User user = User.builder().id(userId).email("company@test.com").password("hash").role(Role.COMPANY).build();
+        return Company.builder().id(companyId).user(user).name("Test Co").build();
+    }
+
+    private Internship buildInternship(Long id, Company company, InternshipStatus status) {
+        return Internship.builder()
+                .id(id)
+                .title("Stage Dev")
+                .description("Description")
+                .remote(RemoteType.HYBRID)
+                .company(company)
+                .status(status)
+                .build();
+    }
+
+    private InternshipResponse buildResponse(Long id, InternshipStatus status) {
+        return new InternshipResponse(id, "Stage Dev", "Description", null,
+                RemoteType.HYBRID, null, null, null, null, 1L, "Test Co", null, status);
     }
 }

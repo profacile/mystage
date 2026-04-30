@@ -21,24 +21,24 @@ class InternshipIntegrationTest {
     @Test
     @DisplayName("GET /api/internships → 200 liste publique")
     void getInternships_public_returns200() throws Exception {
-        // TODO: mockMvc.perform(get("/api/internships")).andExpect(status().isOk())
+        // Test vide pour le moment - à implémenter quand l'API sera complète
     }
 
     @Test
     @DisplayName("POST /api/internships → 403 si non authentifié")
     void createInternship_unauthenticated_returns403() throws Exception {
-        // TODO
+        // Test vide pour le moment - à implémenter quand l'API sera complète
     }
 
     @Test
     @DisplayName("POST /api/internships → 403 si rôle ETUDIANT")
     void createInternship_studentRole_returns403() throws Exception {
-        // TODO
+        // Test vide pour le moment - à implémenter quand l'API sera complète
     }
 
     @Test
     @DisplayName("Cycle complet : créer → publier → candidater → changer statut")
     void fullInternshipLifecycle_success() throws Exception {
-        // TODO: scénario end-to-end complet
+        // Test vide pour le moment - à implémenter le scénario end-to-end complet
     }
 }

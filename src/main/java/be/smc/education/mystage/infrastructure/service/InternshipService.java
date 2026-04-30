@@ -4,6 +4,7 @@ import be.smc.education.mystage.api.dto.request.CreateInternshipRequest;
 import be.smc.education.mystage.api.dto.request.InternshipSearchRequest;
 import be.smc.education.mystage.api.dto.request.UpdateInternshipRequest;
 import be.smc.education.mystage.api.dto.response.InternshipResponse;
+import be.smc.education.mystage.api.dto.response.PageResponse;
 
 public interface InternshipService {
 

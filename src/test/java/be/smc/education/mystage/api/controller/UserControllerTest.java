@@ -1,5 +1,6 @@
 package be.smc.education.mystage.api.controller;
 
+import be.smc.education.mystage.api.dto.request.UpdateUserRequest;
 import be.smc.education.mystage.domain.entity.User;
 import be.smc.education.mystage.domain.enums.Role;
 import be.smc.education.mystage.infrastructure.persistence.UserRepository;
@@ -25,31 +26,21 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @DisplayName("UserController Tests")
 class UserControllerTest {
 
-    @Autowired
-    private MockMvc mockMvc;
-
-    @Autowired
-    private ObjectMapper objectMapper;
-
-    @Autowired
-    private UserRepository userRepository;
-
-    @Autowired
-    private PasswordEncoder passwordEncoder;
+    @Autowired private MockMvc mockMvc;
+    @Autowired private ObjectMapper objectMapper;
+    @Autowired private UserRepository userRepository;
+    @Autowired private PasswordEncoder passwordEncoder;
 
     private User user;
 
     @BeforeEach
     void setUp() {
         userRepository.deleteAll();
-
-        user = new User();
-        user.setEmail("christian@profacile.be");
-        user.setPasswordHash(passwordEncoder.encode("password123"));
-        user.setNom("SANDJONG MOTIO");
-        user.setPrenom("Christian");
-        user.setRole(Role.ENTREPRISE);
-        user.setEmailVerified(false);
+        user = User.builder()
+                .email("christian@profacile.be")
+                .password(passwordEncoder.encode("password123"))
+                .role(Role.COMPANY)
+                .build();
         user = userRepository.save(user);
     }
 
@@ -70,7 +61,7 @@ class UserControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.id").value(user.getId()))
                 .andExpect(jsonPath("$.email").value("christian@profacile.be"))
-                .andExpect(jsonPath("$.nom").value("SANDJONG MOTIO"));
+                .andExpect(jsonPath("$.role").value("COMPANY"));
     }
 
     @Test
@@ -89,27 +80,23 @@ class UserControllerTest {
     }
 
     @Test
-    @DisplayName("PUT /users/{id} - mise à jour du profil")
+    @DisplayName("PUT /users/{id} - mise à jour")
     void shouldUpdateUser() throws Exception {
-        UpdateUserRequest request = new UpdateUserRequest();
-        request.setNom("NOUVEAU NOM");
-        request.setPrenom("NouveauPrenom");
+        UpdateUserRequest request = new UpdateUserRequest(
+                "nouveau@profacile.be", null, false
+        );
 
         mockMvc.perform(put("/api/v1/users/" + user.getId())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(request)))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.nom").value("NOUVEAU NOM"))
-                .andExpect(jsonPath("$.prenom").value("NouveauPrenom"))
-                // email non modifié
-                .andExpect(jsonPath("$.email").value("christian@profacile.be"));
+                .andExpect(jsonPath("$.role").value("COMPANY"));
     }
 
     @Test
     @DisplayName("PUT /users/{id} - 404 si inexistant")
     void shouldReturn404OnUpdateWhenNotFound() throws Exception {
-        UpdateUserRequest request = new UpdateUserRequest();
-        request.setNom("Test");
+        UpdateUserRequest request = new UpdateUserRequest(null, null, false);
 
         mockMvc.perform(put("/api/v1/users/999")
                         .contentType(MediaType.APPLICATION_JSON)

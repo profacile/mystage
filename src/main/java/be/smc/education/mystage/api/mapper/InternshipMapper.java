@@ -1,12 +1,18 @@
 package be.smc.education.mystage.api.mapper;
 
 import be.smc.education.mystage.api.dto.request.CreateInternshipRequest;
+import be.smc.education.mystage.api.dto.request.UpdateInternshipRequest;
 import be.smc.education.mystage.api.dto.response.InternshipResponse;
 import be.smc.education.mystage.domain.entity.Internship;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
+import org.mapstruct.MappingTarget;
+import org.mapstruct.NullValuePropertyMappingStrategy;
 
-@Mapper(componentModel = "spring")
+@Mapper(
+        componentModel = "spring",
+        nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE
+)
 public interface InternshipMapper {
 
     @Mapping(source = "company.id", target = "companyId")
@@ -20,6 +26,9 @@ public interface InternshipMapper {
     @Mapping(target = "applications", ignore = true)
     Internship toEntity(CreateInternshipRequest request);
 
-    // TODO: UpdateInternshipRequest → Internship (patch partiel)
-    // void updateEntityFromRequest(UpdateInternshipRequest request, @MappingTarget Internship internship);
+    @Mapping(target = "id", ignore = true)
+    @Mapping(target = "company", ignore = true)
+    @Mapping(target = "status", ignore = true)
+    @Mapping(target = "applications", ignore = true)
+    void updateEntityFromRequest(UpdateInternshipRequest request, @MappingTarget Internship internship);
 }

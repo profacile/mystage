@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mvn test)",
+      "Bash(dir \"C:\\Users\\SHH8701\\opt\\personnal\\PROFACILE_SRL\\mystage\\src\\main\\resources\" /s /b)",
+      "Bash(mvn test -Dtest=AuthServiceTest)",
+      "Bash(Select-String -Pattern \"Caused by\" -Context 2,5)",
+      "Bash(cat \"C:\\Users\\SHH8701\\opt\\personnal\\PROFACILE_SRL\\mystage\\target\\surefire-reports\\be.smc.education.mystage.service.AuthServiceTest.txt\")",
+      "Bash(docker --version)",
+      "Bash(mvn clean test)",
+      "Bash(cat target/surefire-reports/be.smc.education.mystage.api.mapper.UserMapperTest.txt)",
+      "Bash(cat target/surefire-reports/be.smc.education.mystage.service.AuthServiceTest.txt)",
+      "Bash(cat target/surefire-reports/be.smc.education.mystage.MystageApplicationTests.txt)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
