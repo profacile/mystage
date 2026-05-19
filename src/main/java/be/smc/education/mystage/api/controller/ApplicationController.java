@@ -5,7 +5,7 @@ import be.smc.education.mystage.api.dto.response.ApplicationResponse;
 import be.smc.education.mystage.api.dto.response.PageResponse;
 import be.smc.education.mystage.domain.entity.User;
 import be.smc.education.mystage.domain.enums.ApplicationStatus;
-import be.smc.education.mystage.infrastructure.service.ApplicationService;
+import be.smc.education.mystage.application.service.ApplicationService;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
@@ -16,7 +16,7 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/api")
+@RequestMapping("/api/v1")
 @RequiredArgsConstructor
 @SecurityRequirement(name = "bearerAuth")
 @Tag(name = "Applications")

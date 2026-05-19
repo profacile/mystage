@@ -1,4 +1,4 @@
-package be.smc.education.mystage.infrastructure.service.impl;
+package be.smc.education.mystage.application.service.impl;
 
 import be.smc.education.mystage.api.dto.request.CreateInternshipRequest;
 import be.smc.education.mystage.api.dto.request.InternshipSearchRequest;
@@ -6,13 +6,15 @@ import be.smc.education.mystage.api.dto.request.UpdateInternshipRequest;
 import be.smc.education.mystage.api.dto.response.InternshipResponse;
 import be.smc.education.mystage.api.dto.response.PageResponse;
 import be.smc.education.mystage.api.mapper.InternshipMapper;
+import be.smc.education.mystage.application.service.InternshipService;
 import be.smc.education.mystage.domain.entity.Company;
 import be.smc.education.mystage.domain.entity.Internship;
 import be.smc.education.mystage.domain.enums.InternshipStatus;
+import be.smc.education.mystage.domain.enums.RemoteType;
 import be.smc.education.mystage.exception.ResourceNotFoundException;
 import be.smc.education.mystage.infrastructure.persistence.CompanyRepository;
 import be.smc.education.mystage.infrastructure.persistence.InternshipRepository;
-import be.smc.education.mystage.infrastructure.service.InternshipService;
+
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -33,12 +35,12 @@ public class InternshipServiceImpl implements InternshipService {
     public PageResponse<InternshipResponse> search(InternshipSearchRequest filters, int page, int size) {
         Pageable pageable = PageRequest.of(page, size);
 
-        Specification<Internship> spec = Specification
-                .where(hasStatus(InternshipStatus.PUBLISHED))
+        // Specification.where() déprécié → on part directement de hasStatus (toujours non-null)
+        Specification<Internship> spec = hasStatus(InternshipStatus.PUBLISHED)
                 .and(hasKeyword(filters.keyword()))
                 .and(hasSector(filters.sector()))
                 .and(hasLocation(filters.location()))
-                .and(hasRemote(filters.remote() != null ? filters.remote().name() : null));
+                .and(hasRemote(filters.remote()));
 
         return PageResponse.from(
                 internshipRepository.findAll(spec, pageable)
@@ -168,8 +170,8 @@ public class InternshipServiceImpl implements InternshipService {
         return (root, query, cb) -> cb.like(cb.lower(root.get("location")), "%" + location.toLowerCase() + "%");
     }
 
-    private Specification<Internship> hasRemote(String remote) {
-        if (remote == null || remote.isBlank()) return null;
-        return (root, query, cb) -> cb.equal(root.get("remote").as(String.class), remote);
+    private Specification<Internship> hasRemote(RemoteType remote) {
+        if (remote == null) return null;
+        return (root, query, cb) -> cb.equal(root.get("remote"), remote);
     }
 }

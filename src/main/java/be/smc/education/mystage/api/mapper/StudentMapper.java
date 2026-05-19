@@ -18,6 +18,8 @@ public interface StudentMapper {
     StudentResponse toResponse(Student student);
 
     @Mapping(target = "id", ignore = true)
+    @Mapping(target = "createdAt", ignore = true)
+    @Mapping(target = "updatedAt", ignore = true)
     @Mapping(target = "user", ignore = true)
     @Mapping(target = "applications", ignore = true)
     void updateEntityFromRequest(UpdateStudentRequest request, @MappingTarget Student student);

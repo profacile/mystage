@@ -8,7 +8,7 @@ import be.smc.education.mystage.domain.entity.User;
 import be.smc.education.mystage.domain.enums.Role;
 import be.smc.education.mystage.exception.ResourceNotFoundException;
 import be.smc.education.mystage.infrastructure.persistence.StudentRepository;
-import be.smc.education.mystage.infrastructure.service.impl.StudentServiceImpl;
+import be.smc.education.mystage.application.service.impl.StudentServiceImpl;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -20,7 +20,6 @@ import java.util.Optional;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
-import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
@@ -112,8 +111,23 @@ class StudentServiceTest {
                 .isInstanceOf(ResourceNotFoundException.class);
     }
 
+    // ── Helper ────────────────────────────────────────────────────────────────
+
     private Student buildStudent(Long id, String email) {
-        User user = User.builder().id(1L).email(email).password("hash").role(Role.STUDENT).build();
-        return Student.builder().id(id).user(user).firstName("Alice").lastName("Test").build();
+        User user = User.builder()
+                .email(email)
+                .password("hash")
+                .role(Role.STUDENT)
+                .build();
+        user.setId(1L);
+
+        Student student = Student.builder()
+                .user(user)
+                .firstName("Alice")
+                .lastName("Test")
+                .build();
+        student.setId(id);
+
+        return student;
     }
 }

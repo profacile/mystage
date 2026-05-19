@@ -1,4 +1,4 @@
-package be.smc.education.mystage.infrastructure.service;
+package be.smc.education.mystage.application.service;
 
 import be.smc.education.mystage.api.dto.request.CreateInternshipRequest;
 import be.smc.education.mystage.api.dto.request.InternshipSearchRequest;

@@ -1,4 +1,4 @@
-package be.smc.education.mystage.infrastructure.service.impl;
+package be.smc.education.mystage.application.service.impl;
 
 import be.smc.education.mystage.api.dto.request.UpdateCompanyRequest;
 import be.smc.education.mystage.api.dto.response.CompanyResponse;
@@ -6,7 +6,7 @@ import be.smc.education.mystage.api.mapper.CompanyMapper;
 import be.smc.education.mystage.domain.entity.Company;
 import be.smc.education.mystage.exception.ResourceNotFoundException;
 import be.smc.education.mystage.infrastructure.persistence.CompanyRepository;
-import be.smc.education.mystage.infrastructure.service.CompanyService;
+import be.smc.education.mystage.application.service.CompanyService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

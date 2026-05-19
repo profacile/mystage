@@ -20,13 +20,15 @@ public interface InternshipMapper {
     @Mapping(source = "company.logoUrl", target = "companyLogoUrl")
     InternshipResponse toResponse(Internship internship);
 
-    @Mapping(target = "id", ignore = true)
+    // id, createdAt, updatedAt non présents dans le builder (hérités de BaseEntity)
     @Mapping(target = "company", ignore = true)
     @Mapping(target = "status", ignore = true)
     @Mapping(target = "applications", ignore = true)
     Internship toEntity(CreateInternshipRequest request);
 
     @Mapping(target = "id", ignore = true)
+    @Mapping(target = "createdAt", ignore = true)
+    @Mapping(target = "updatedAt", ignore = true)
     @Mapping(target = "company", ignore = true)
     @Mapping(target = "status", ignore = true)
     @Mapping(target = "applications", ignore = true)

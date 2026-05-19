@@ -18,6 +18,8 @@ public interface CompanyMapper {
     CompanyResponse toResponse(Company company);
 
     @Mapping(target = "id", ignore = true)
+    @Mapping(target = "createdAt", ignore = true)
+    @Mapping(target = "updatedAt", ignore = true)
     @Mapping(target = "user", ignore = true)
     @Mapping(target = "internships", ignore = true)
     void updateEntityFromRequest(UpdateCompanyRequest request, @MappingTarget Company company);

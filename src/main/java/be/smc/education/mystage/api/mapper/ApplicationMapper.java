@@ -4,8 +4,12 @@ import be.smc.education.mystage.api.dto.response.ApplicationResponse;
 import be.smc.education.mystage.domain.entity.Application;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
+import org.mapstruct.NullValuePropertyMappingStrategy;
 
-@Mapper(componentModel = "spring")
+@Mapper(
+        componentModel = "spring",
+        nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE
+)
 public interface ApplicationMapper {
 
     @Mapping(source = "student.id", target = "studentId")

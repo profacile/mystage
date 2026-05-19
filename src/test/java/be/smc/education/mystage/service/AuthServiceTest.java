@@ -6,7 +6,7 @@ import be.smc.education.mystage.api.dto.request.RegisterCompanyRequest;
 import be.smc.education.mystage.api.dto.response.AuthResponse;
 import be.smc.education.mystage.domain.entity.User;
 import be.smc.education.mystage.infrastructure.persistence.UserRepository;
-import be.smc.education.mystage.infrastructure.service.AuthService;
+import be.smc.education.mystage.application.service.AuthService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;

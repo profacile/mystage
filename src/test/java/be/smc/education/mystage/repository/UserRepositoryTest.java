@@ -1,6 +1,7 @@
 package be.smc.education.mystage.repository;
 
 import be.smc.education.mystage.domain.entity.User;
+import be.smc.education.mystage.domain.enums.Role;
 import be.smc.education.mystage.infrastructure.persistence.UserRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -9,9 +10,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
 import org.springframework.test.context.ActiveProfiles;
 
-/**
- * Tests du repository UserRepository
- */
+import java.util.Optional;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
 @DataJpaTest
 @ActiveProfiles("test")
 @DisplayName("UserRepository Tests")
@@ -22,125 +24,90 @@ class UserRepositoryTest {
 
     @BeforeEach
     void setUp() {
-        // Nettoyer la base avant chaque test
         userRepository.deleteAll();
     }
 
-    // ==========================================
-    // TEST 1 : save() - Sauvegarde utilisateur
-    // ==========================================
+    // ── save ─────────────────────────────────────────────────────────────────
 
     @Test
     @DisplayName("Devrait sauvegarder un utilisateur")
     void shouldSaveUser() {
-        // Given
-        User user = new User();
-        // TODO : Définir les propriétés
+        User user = buildUser("john@example.com", Role.STUDENT);
 
-        // When
-        // TODO : Sauvegarder l'utilisateur
+        User saved = userRepository.save(user);
 
-        // Then
-        // TODO : Vérifier que l'ID n'est pas null
-
-        // TODO : Vérifier que l'email est correct
-
+        assertThat(saved.getId()).isNotNull();
+        assertThat(saved.getEmail()).isEqualTo("john@example.com");
+        assertThat(saved.getRole()).isEqualTo(Role.STUDENT);
+        assertThat(saved.isEnabled()).isTrue();
     }
 
-    // ==========================================
-    // TEST 2 : findByEmail() - Trouve par email
-    // ==========================================
+    // ── findByEmail ───────────────────────────────────────────────────────────
 
     @Test
     @DisplayName("Devrait trouver un utilisateur par email")
     void shouldFindByEmail() {
-        // Given
-        User user = new User();
-        // TODO : Créer un utilisateur avec email = "john@example.com"
+        userRepository.save(buildUser("john@example.com", Role.STUDENT));
 
-        // TODO : Sauvegarder
+        Optional<User> found = userRepository.findByEmail("john@example.com");
 
-
-        // When
-        // TODO : Rechercher par email
-
-
-        // Then
-        // TODO : Vérifier que l'Optional est présent
-
-        // TODO : Vérifier que le nom est correct
-
+        assertThat(found).isPresent();
+        assertThat(found.get().getEmail()).isEqualTo("john@example.com");
     }
 
     @Test
     @DisplayName("Devrait retourner vide si email inexistant")
     void shouldReturnEmptyWhenEmailNotFound() {
-        // When
-        // TODO : Rechercher un email qui n'existe pas
+        Optional<User> found = userRepository.findByEmail("inconnu@example.com");
 
-        // Then
-        // TODO : Vérifier que l'Optional est vide
-
+        assertThat(found).isEmpty();
     }
 
-    // ==========================================
-    // TEST 3 : existsByEmail() - Vérifie existence
-    // ==========================================
+    // ── existsByEmail ─────────────────────────────────────────────────────────
 
     @Test
     @DisplayName("Devrait retourner true si email existe")
     void shouldReturnTrueWhenEmailExists() {
-        // Given
-        User user = new User();
-        // TODO : Créer un utilisateur avec email = "exists@example.com"
+        userRepository.save(buildUser("exists@example.com", Role.COMPANY));
 
-        // TODO : Sauvegarder
-
-
-        // When
-        // TODO : Vérifier l'existence
-
-
-        // Then
-        // TODO : Vérifier que le résultat est true
-
+        assertThat(userRepository.existsByEmail("exists@example.com")).isTrue();
     }
 
     @Test
     @DisplayName("Devrait retourner false si email n'existe pas")
     void shouldReturnFalseWhenEmailDoesNotExist() {
-        // When
-        // TODO : Vérifier un email qui n'existe pas
-
-
-        // Then
-        // TODO : Vérifier que le résultat est false
-
+        assertThat(userRepository.existsByEmail("ghost@example.com")).isFalse();
     }
 
-    // ==========================================
-    // TEST 4 : findById() - Trouve par ID
-    // ==========================================
+    // ── findById ──────────────────────────────────────────────────────────────
 
     @Test
     @DisplayName("Devrait trouver un utilisateur par ID")
     void shouldFindById() {
-        // Given
-        User user = new User();
-        // TODO : Créer un utilisateur
+        User saved = userRepository.save(buildUser("john@example.com", Role.STUDENT));
 
-        // TODO : Sauvegarder et récupérer l'ID
+        Optional<User> found = userRepository.findById(saved.getId());
 
-        // When
-        // TODO : Rechercher par ID
+        assertThat(found).isPresent();
+        assertThat(found.get().getId()).isEqualTo(saved.getId());
+        assertThat(found.get().getEmail()).isEqualTo("john@example.com");
+    }
 
+    @Test
+    @DisplayName("Devrait retourner vide si ID inexistant")
+    void shouldReturnEmptyWhenIdNotFound() {
+        Optional<User> found = userRepository.findById(999L);
 
-        // Then
-        // TODO : Vérifier que l'Optional est présent
+        assertThat(found).isEmpty();
+    }
 
-        // TODO : Vérifier que l'ID correspond
+    // ── Helper ────────────────────────────────────────────────────────────────
 
-        // TODO : Vérifier l'email
-
+    private User buildUser(String email, Role role) {
+        return User.builder()
+                .email(email)
+                .password("hashedPassword")
+                .role(role)
+                .build();
     }
 }

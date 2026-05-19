@@ -1,151 +1,95 @@
 package be.smc.education.mystage.api.controller;
 
-import be.smc.education.mystage.api.dto.response.UserResponse;
-import be.smc.education.mystage.api.mapper.UserMapper;
-import be.smc.education.mystage.domain.entity.User;
-import be.smc.education.mystage.exception.ResourceNotFoundException;
-import be.smc.education.mystage.infrastructure.service.UserService;
 import be.smc.education.mystage.api.dto.request.UpdateUserRequest;
+import be.smc.education.mystage.api.dto.response.PageResponse;
+import be.smc.education.mystage.api.dto.response.UserResponse;
+import be.smc.education.mystage.application.service.UserService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
-import java.util.stream.Collectors;
-
-/**
- * Controller de gestion des utilisateurs.
- *
- * Note : La création d'utilisateur est gérée par AuthController (/api/auth/register).
- * Ce controller gère le profil et l'administration des comptes existants.
- *
- * Endpoints:
- * - GET  /api/v1/users          : Lister tous les utilisateurs (ADMIN)
- * - GET  /api/v1/users/{id}     : Récupérer un utilisateur
- * - PUT  /api/v1/users/{id}     : Mettre à jour le profil
- * - DELETE /api/v1/users/{id}   : Supprimer un compte
- */
 @RestController
 @RequestMapping("/api/v1/users")
 @RequiredArgsConstructor
-@Tag(name = "Utilisateurs", description = "Gestion des comptes utilisateurs")
+@PreAuthorize("hasRole('ADMIN')")
+@SecurityRequirement(name = "bearerAuth")
+@Tag(name = "Users", description = "Admin — gestion des comptes utilisateurs")
 public class UserController {
 
     private final UserService userService;
-    private final UserMapper userMapper;
 
-    /**
-     * Lister tous les utilisateurs.
-     * Usage réservé à l'administration.
-     */
     @GetMapping
-    @Operation(summary = "Lister tous les utilisateurs",
-            description = "Récupère la liste complète des utilisateurs (usage admin)")
+    @Operation(summary = "Lister tous les utilisateurs (paginé)")
     @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "Liste récupérée avec succès")
+            @ApiResponse(responseCode = "200", description = "Liste récupérée avec succès"),
+            @ApiResponse(responseCode = "403", description = "Accès refusé")
     })
-    public ResponseEntity<List<UserResponse>> listerUtilisateurs() {
-        List<UserResponse> responses = userService.findAll()
-                .stream()
-                .map(userMapper::toResponse)
-                .collect(Collectors.toList());
-
-        return ResponseEntity.ok(responses);
+    public ResponseEntity<PageResponse<UserResponse>> getAll(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "20") int size
+    ) {
+        return ResponseEntity.ok(userService.findAll(page, size));
     }
 
-    /**
-     * Récupérer un utilisateur par son ID.
-     */
     @GetMapping("/{id}")
-    @Operation(summary = "Récupérer un utilisateur",
-            description = "Récupère les détails d'un utilisateur par son ID")
+    @Operation(summary = "Récupérer un utilisateur par ID")
     @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "Utilisateur récupéré avec succès"),
-            @ApiResponse(responseCode = "404", description = "Utilisateur non trouvé")
+            @ApiResponse(responseCode = "200", description = "Utilisateur trouvé"),
+            @ApiResponse(responseCode = "404", description = "Utilisateur non trouvé"),
+            @ApiResponse(responseCode = "403", description = "Accès refusé")
     })
-    public ResponseEntity<UserResponse> recupererUtilisateur(
-            @Parameter(description = "ID de l'utilisateur")
-            @PathVariable Long id) {
-
-        User user = userService.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException(
-                        "Utilisateur non trouvé avec l'ID: " + id));
-
-        return ResponseEntity.ok(userMapper.toResponse(user));
+    public ResponseEntity<UserResponse> getById(
+            @Parameter(description = "ID de l'utilisateur") @PathVariable Long id) {
+        return ResponseEntity.ok(userService.findById(id));
     }
 
-    /**
-     * Récupérer un utilisateur par son email.
-     */
-    @GetMapping("/email/{email}")
-    @Operation(summary = "Récupérer un utilisateur par email",
-            description = "Récupère un utilisateur via son adresse email")
+    @GetMapping("/by-email/{email}")
+    @Operation(summary = "Récupérer un utilisateur par email")
     @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "Utilisateur récupéré avec succès"),
-            @ApiResponse(responseCode = "404", description = "Utilisateur non trouvé")
+            @ApiResponse(responseCode = "200", description = "Utilisateur trouvé"),
+            @ApiResponse(responseCode = "404", description = "Utilisateur non trouvé"),
+            @ApiResponse(responseCode = "403", description = "Accès refusé")
     })
-    public ResponseEntity<UserResponse> recupererParEmail(
-            @Parameter(description = "Email de l'utilisateur")
-            @PathVariable String email) {
-
-        User user = userService.findByEmail(email)
-                .orElseThrow(() -> new ResourceNotFoundException(
-                        "Utilisateur non trouvé avec l'email: " + email));
-
-        return ResponseEntity.ok(userMapper.toResponse(user));
+    public ResponseEntity<UserResponse> getByEmail(
+            @Parameter(description = "Email de l'utilisateur") @PathVariable String email) {
+        return ResponseEntity.ok(userService.findByEmail(email));
     }
 
-    /**
-     * Mettre à jour le profil d'un utilisateur.
-     * L'email n'est pas modifiable.
-     */
     @PutMapping("/{id}")
-    @Operation(summary = "Mettre à jour un utilisateur",
-            description = "Modifie les informations d'un utilisateur (nom, prénom, rôle). L'email n'est pas modifiable.")
+    @Operation(
+            summary = "Modifier le rôle ou le statut d'un utilisateur",
+            description = "Seuls le rôle et le statut enabled sont modifiables. L'email et le mot de passe sont protégés."
+    )
     @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "Utilisateur mis à jour avec succès"),
+            @ApiResponse(responseCode = "200", description = "Utilisateur mis à jour"),
             @ApiResponse(responseCode = "400", description = "Données invalides"),
-            @ApiResponse(responseCode = "404", description = "Utilisateur non trouvé")
+            @ApiResponse(responseCode = "404", description = "Utilisateur non trouvé"),
+            @ApiResponse(responseCode = "403", description = "Accès refusé")
     })
-    public ResponseEntity<UserResponse> mettreAJourUtilisateur(
-            @Parameter(description = "ID de l'utilisateur")
-            @PathVariable Long id,
+    public ResponseEntity<UserResponse> update(
+            @Parameter(description = "ID de l'utilisateur") @PathVariable Long id,
             @Valid @RequestBody UpdateUserRequest request) {
-
-        User existing = userService.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException(
-                        "Utilisateur non trouvé avec l'ID: " + id));
-
-        // Appliquer les modifications via le mapper (champs protégés ignorés)
-        userMapper.updateFromRequest(request, existing);
-
-        User updated = userService.update(id, existing);
-
-        return ResponseEntity.ok(userMapper.toResponse(updated));
+        return ResponseEntity.ok(userService.update(id, request));
     }
 
-    /**
-     * Supprimer un compte utilisateur.
-     */
     @DeleteMapping("/{id}")
-    @Operation(summary = "Supprimer un utilisateur",
-            description = "Supprime définitivement un compte utilisateur")
+    @Operation(summary = "Supprimer un utilisateur")
     @ApiResponses({
-            @ApiResponse(responseCode = "204", description = "Utilisateur supprimé avec succès"),
-            @ApiResponse(responseCode = "404", description = "Utilisateur non trouvé")
+            @ApiResponse(responseCode = "204", description = "Utilisateur supprimé"),
+            @ApiResponse(responseCode = "404", description = "Utilisateur non trouvé"),
+            @ApiResponse(responseCode = "403", description = "Accès refusé")
     })
-    public ResponseEntity<Void> supprimerUtilisateur(
-            @Parameter(description = "ID de l'utilisateur")
-            @PathVariable Long id) {
-
+    public ResponseEntity<Void> delete(
+            @Parameter(description = "ID de l'utilisateur") @PathVariable Long id) {
         userService.delete(id);
-
         return ResponseEntity.noContent().build();
     }
 }

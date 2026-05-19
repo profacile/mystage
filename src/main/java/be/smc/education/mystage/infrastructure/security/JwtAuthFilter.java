@@ -1,6 +1,5 @@
 package be.smc.education.mystage.infrastructure.security;
 
-import be.smc.education.mystage.infrastructure.security.service.JwtService;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;

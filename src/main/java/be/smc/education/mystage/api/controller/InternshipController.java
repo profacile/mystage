@@ -6,7 +6,7 @@ import be.smc.education.mystage.api.dto.request.UpdateInternshipRequest;
 import be.smc.education.mystage.api.dto.response.InternshipResponse;
 import be.smc.education.mystage.api.dto.response.PageResponse;
 import be.smc.education.mystage.domain.entity.User;
-import be.smc.education.mystage.infrastructure.service.InternshipService;
+import be.smc.education.mystage.application.service.InternshipService;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
@@ -18,8 +18,9 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/api/internships")
+@RequestMapping("/api/v1/internships")
 @RequiredArgsConstructor
+@SecurityRequirement(name = "bearerAuth")
 @Tag(name = "Internships")
 public class InternshipController {
 
@@ -45,7 +46,6 @@ public class InternshipController {
 
     @GetMapping("/mine")
     @PreAuthorize("hasRole('COMPANY')")
-    @SecurityRequirement(name = "bearerAuth")
     public PageResponse<InternshipResponse> getMyInternships(
             @AuthenticationPrincipal User user,
             @RequestParam(defaultValue = "0") int page,
@@ -57,7 +57,6 @@ public class InternshipController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     @PreAuthorize("hasRole('COMPANY')")
-    @SecurityRequirement(name = "bearerAuth")
     public InternshipResponse create(
             @AuthenticationPrincipal User user,
             @Valid @RequestBody CreateInternshipRequest request
@@ -67,7 +66,6 @@ public class InternshipController {
 
     @PutMapping("/{id}")
     @PreAuthorize("hasRole('COMPANY')")
-    @SecurityRequirement(name = "bearerAuth")
     public InternshipResponse update(
             @AuthenticationPrincipal User user,
             @PathVariable Long id,
@@ -78,21 +76,18 @@ public class InternshipController {
 
     @PatchMapping("/{id}/publish")
     @PreAuthorize("hasRole('COMPANY')")
-    @SecurityRequirement(name = "bearerAuth")
     public InternshipResponse publish(@AuthenticationPrincipal User user, @PathVariable Long id) {
         return internshipService.publish(user.getId(), id);
     }
 
     @PatchMapping("/{id}/close")
     @PreAuthorize("hasRole('COMPANY')")
-    @SecurityRequirement(name = "bearerAuth")
     public InternshipResponse close(@AuthenticationPrincipal User user, @PathVariable Long id) {
         return internshipService.close(user.getId(), id);
     }
 
     @DeleteMapping("/{id}")
     @PreAuthorize("hasRole('COMPANY')")
-    @SecurityRequirement(name = "bearerAuth")
     public ResponseEntity<Void> delete(@AuthenticationPrincipal User user, @PathVariable Long id) {
         internshipService.delete(user.getId(), id);
         return ResponseEntity.noContent().build();

@@ -49,9 +49,9 @@ class UserControllerTest {
     void shouldListUsers() throws Exception {
         mockMvc.perform(get("/api/v1/users"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$").isArray())
-                .andExpect(jsonPath("$.length()").value(1))
-                .andExpect(jsonPath("$[0].email").value("christian@profacile.be"));
+                .andExpect(jsonPath("$.content").isArray())
+                .andExpect(jsonPath("$.totalElements").value(1))
+                .andExpect(jsonPath("$.content[0].email").value("christian@profacile.be"));
     }
 
     @Test
@@ -72,9 +72,9 @@ class UserControllerTest {
     }
 
     @Test
-    @DisplayName("GET /users/email/{email} - récupérer par email")
+    @DisplayName("GET /users/by-email/{email} - récupérer par email")
     void shouldGetUserByEmail() throws Exception {
-        mockMvc.perform(get("/api/v1/users/email/christian@profacile.be"))
+        mockMvc.perform(get("/api/v1/users/by-email/christian@profacile.be"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.email").value("christian@profacile.be"));
     }
@@ -83,7 +83,7 @@ class UserControllerTest {
     @DisplayName("PUT /users/{id} - mise à jour")
     void shouldUpdateUser() throws Exception {
         UpdateUserRequest request = new UpdateUserRequest(
-                "nouveau@profacile.be", null, false
+                null, null, false, Role.COMPANY
         );
 
         mockMvc.perform(put("/api/v1/users/" + user.getId())
@@ -96,7 +96,7 @@ class UserControllerTest {
     @Test
     @DisplayName("PUT /users/{id} - 404 si inexistant")
     void shouldReturn404OnUpdateWhenNotFound() throws Exception {
-        UpdateUserRequest request = new UpdateUserRequest(null, null, false);
+        UpdateUserRequest request = new UpdateUserRequest(null, null, null, null);
 
         mockMvc.perform(put("/api/v1/users/999")
                         .contentType(MediaType.APPLICATION_JSON)

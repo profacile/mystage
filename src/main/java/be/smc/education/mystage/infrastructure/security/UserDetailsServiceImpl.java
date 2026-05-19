@@ -1,4 +1,4 @@
-package be.smc.education.mystage.infrastructure.security.service;
+package be.smc.education.mystage.infrastructure.security;
 
 import be.smc.education.mystage.infrastructure.persistence.UserRepository;
 import lombok.RequiredArgsConstructor;

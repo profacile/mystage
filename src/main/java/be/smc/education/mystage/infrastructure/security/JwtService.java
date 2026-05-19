@@ -1,4 +1,4 @@
-package be.smc.education.mystage.infrastructure.security.service;
+package be.smc.education.mystage.infrastructure.security;
 
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;

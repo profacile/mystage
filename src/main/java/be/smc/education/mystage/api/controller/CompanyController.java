@@ -3,7 +3,7 @@ package be.smc.education.mystage.api.controller;
 import be.smc.education.mystage.api.dto.request.UpdateCompanyRequest;
 import be.smc.education.mystage.api.dto.response.CompanyResponse;
 import be.smc.education.mystage.domain.entity.User;
-import be.smc.education.mystage.infrastructure.service.CompanyService;
+import be.smc.education.mystage.application.service.CompanyService;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
@@ -14,7 +14,7 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/api/companies")
+@RequestMapping("/api/v1/companies")
 @RequiredArgsConstructor
 @SecurityRequirement(name = "bearerAuth")
 @Tag(name = "Companies")

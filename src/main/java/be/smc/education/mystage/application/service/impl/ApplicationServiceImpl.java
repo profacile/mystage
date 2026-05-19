@@ -1,4 +1,4 @@
-package be.smc.education.mystage.infrastructure.service.impl;
+package be.smc.education.mystage.application.service.impl;
 
 import be.smc.education.mystage.api.dto.request.ApplyRequest;
 import be.smc.education.mystage.api.dto.response.ApplicationResponse;
@@ -13,7 +13,7 @@ import be.smc.education.mystage.exception.ResourceNotFoundException;
 import be.smc.education.mystage.infrastructure.persistence.ApplicationRepository;
 import be.smc.education.mystage.infrastructure.persistence.InternshipRepository;
 import be.smc.education.mystage.infrastructure.persistence.StudentRepository;
-import be.smc.education.mystage.infrastructure.service.ApplicationService;
+import be.smc.education.mystage.application.service.ApplicationService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;

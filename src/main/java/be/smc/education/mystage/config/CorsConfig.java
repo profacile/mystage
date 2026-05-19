@@ -24,8 +24,8 @@ public class CorsConfig {
         List<String> origins = Arrays.asList(allowedOriginsStr.split(","));
         config.setAllowCredentials(true);
         config.setAllowedOrigins(origins);
-        config.setAllowedHeaders(Arrays.asList("*"));
-        config.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "DELETE", "OPTIONS"));
+        config.setAllowedHeaders(List.of("*"));
+        config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
 
         source.registerCorsConfiguration("/api/**", config);
         return new CorsFilter(source);

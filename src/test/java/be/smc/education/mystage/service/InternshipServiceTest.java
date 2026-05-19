@@ -11,7 +11,7 @@ import be.smc.education.mystage.domain.enums.Role;
 import be.smc.education.mystage.exception.ResourceNotFoundException;
 import be.smc.education.mystage.infrastructure.persistence.CompanyRepository;
 import be.smc.education.mystage.infrastructure.persistence.InternshipRepository;
-import be.smc.education.mystage.infrastructure.service.impl.InternshipServiceImpl;
+import be.smc.education.mystage.application.service.impl.InternshipServiceImpl;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -103,19 +103,32 @@ class InternshipServiceTest {
     // ── Helpers ─────────────────────────────
 
     private Company buildCompany(Long companyId, Long userId) {
-        User user = User.builder().id(userId).email("company@test.com").password("hash").role(Role.COMPANY).build();
-        return Company.builder().id(companyId).user(user).name("Test Co").build();
+        User user = User.builder()
+                .email("company@test.com")
+                .password("hash")
+                .role(Role.COMPANY)
+                .build();
+        user.setId(userId);
+
+        Company company = Company.builder()
+                .user(user)
+                .name("Test Co")
+                .build();
+        company.setId(companyId);
+
+        return company;
     }
 
     private Internship buildInternship(Long id, Company company, InternshipStatus status) {
-        return Internship.builder()
-                .id(id)
+        Internship internship = Internship.builder()
                 .title("Stage Dev")
                 .description("Description")
                 .remote(RemoteType.HYBRID)
                 .company(company)
                 .status(status)
                 .build();
+        internship.setId(id);
+        return internship;
     }
 
     private InternshipResponse buildResponse(Long id, InternshipStatus status) {

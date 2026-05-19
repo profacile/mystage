@@ -1,4 +1,4 @@
-package be.smc.education.mystage.infrastructure.service.impl;
+package be.smc.education.mystage.application.service.impl;
 
 import be.smc.education.mystage.api.dto.request.UpdateStudentRequest;
 import be.smc.education.mystage.api.dto.response.StudentResponse;
@@ -6,7 +6,7 @@ import be.smc.education.mystage.api.mapper.StudentMapper;
 import be.smc.education.mystage.domain.entity.Student;
 import be.smc.education.mystage.exception.ResourceNotFoundException;
 import be.smc.education.mystage.infrastructure.persistence.StudentRepository;
-import be.smc.education.mystage.infrastructure.service.StudentService;
+import be.smc.education.mystage.application.service.StudentService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

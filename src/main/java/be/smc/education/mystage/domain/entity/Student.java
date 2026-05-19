@@ -13,10 +13,7 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class Student {
-
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+public class Student extends BaseEntity {
     private Long id;
 
     @OneToOne(fetch = FetchType.LAZY)

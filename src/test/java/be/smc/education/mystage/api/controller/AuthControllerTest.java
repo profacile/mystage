@@ -41,7 +41,7 @@ class AuthControllerTest {
                 "test@profacile.be", "password123", "John", "Doe"
         );
 
-        mockMvc.perform(post("/api/auth/register/student")
+        mockMvc.perform(post("/api/v1/auth/register/student")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(request)))
                 .andExpect(status().isCreated())
@@ -56,7 +56,7 @@ class AuthControllerTest {
                 "company@profacile.be", "password123", "Acme", "IT", "50", "https://acme.com"
         );
 
-        mockMvc.perform(post("/api/auth/register/company")
+        mockMvc.perform(post("/api/v1/auth/register/company")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(request)))
                 .andExpect(status().isCreated())
@@ -71,11 +71,11 @@ class AuthControllerTest {
                 "test@profacile.be", "password123", "John", "Doe"
         );
 
-        mockMvc.perform(post("/api/auth/register/student")
+        mockMvc.perform(post("/api/v1/auth/register/student")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(objectMapper.writeValueAsString(request)));
 
-        mockMvc.perform(post("/api/auth/register/student")
+        mockMvc.perform(post("/api/v1/auth/register/student")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(request)))
                 .andExpect(status().isBadRequest());
@@ -88,7 +88,7 @@ class AuthControllerTest {
                 "email-invalide", "123", "J", "D"
         );
 
-        mockMvc.perform(post("/api/auth/register/student")
+        mockMvc.perform(post("/api/v1/auth/register/student")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(request)))
                 .andExpect(status().isBadRequest());
@@ -100,13 +100,13 @@ class AuthControllerTest {
         RegisterStudentRequest register = new RegisterStudentRequest(
                 "test@profacile.be", "password123", "John", "Doe"
         );
-        mockMvc.perform(post("/api/auth/register/student")
+        mockMvc.perform(post("/api/v1/auth/register/student")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(objectMapper.writeValueAsString(register)));
 
         LoginRequest login = new LoginRequest("test@profacile.be", "password123");
 
-        mockMvc.perform(post("/api/auth/login")
+        mockMvc.perform(post("/api/v1/auth/login")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(login)))
                 .andExpect(status().isOk())
@@ -119,7 +119,7 @@ class AuthControllerTest {
     void shouldReturn400OnUnknownEmail() throws Exception {
         LoginRequest login = new LoginRequest("inconnu@profacile.be", "password123");
 
-        mockMvc.perform(post("/api/auth/login")
+        mockMvc.perform(post("/api/v1/auth/login")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(login)))
                 .andExpect(status().isBadRequest());

@@ -1,4 +1,4 @@
-package be.smc.education.mystage.infrastructure.service;
+package be.smc.education.mystage.application.service;
 
 import be.smc.education.mystage.api.dto.request.ApplyRequest;
 import be.smc.education.mystage.api.dto.response.ApplicationResponse;
