@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="598a28ee-4956-4864-a338-6f15d24815c7" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.claude/settings.local.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gitattributes" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.mvn/wrapper/maven-wrapper.properties" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/HELP.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/mvnw" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/mvnw.cmd" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/be/smc/education/mystage/MystageApplication.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/be/smc/education/mystage/ServletInitializer.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/be/smc/education/mystage/api/controller/ApplicationController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/be/smc/education/mystage/api/controller/AuthController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/be/smc/education/mystage/api/controller/CompanyController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/be/smc/education/mystage/api/controller/InternshipController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/be/smc/education/mystage/api/controller/StudentController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/be/smc/education/mystage/api/controller/UserController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/be/smc/education/mystage/api/dto/request/ApplyRequest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/be/smc/education/mystage/api/dto/request/CreateInternshipRequest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/be/smc/education/mystage/api/dto/request/InternshipSearchRequest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/be/smc/education/mystage/api/dto/request/LoginRequest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/be/smc/education/mystage/api/dto/request/RegisterCompanyRequest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/be/smc/education/mystage/api/dto/request/RegisterStudentRequest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/be/smc/education/mystage/api/dto/request/UpdateCompanyRequest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/be/smc/education/mystage/api/dto/request/UpdateInternshipRequest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/be/smc/education/mystage/api/dto/request/UpdateStudentRequest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/be/smc/education/mystage/api/dto/request/UpdateUserRequest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/be/smc/education/mystage/api/dto/response/ApplicationResponse.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/be/smc/education/mystage/api/dto/response/AuthResponse.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/be/smc/education/mystage/api/dto/response/CompanyResponse.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/be/smc/education/mystage/api/dto/response/ErrorResponse.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/be/smc/education/mystage/api/dto/response/InternshipResponse.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/be/smc/education/mystage/api/dto/response/PageResponse.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/be/smc/education/mystage/api/dto/response/StudentResponse.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/be/smc/education/mystage/api/dto/response/UserResponse.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/be/smc/education/mystage/api/mapper/ApplicationMapper.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/be/smc/education/mystage/api/mapper/CompanyMapper.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/be/smc/education/mystage/api/mapper/InternshipMapper.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/be/smc/education/mystage/api/mapper/StudentMapper.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/be/smc/education/mystage/api/mapper/UserMapper.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/be/smc/education/mystage/application/service/ApplicationService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/be/smc/education/mystage/application/service/AuthService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/be/smc/education/mystage/application/service/CompanyService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/be/smc/education/mystage/application/service/InternshipService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/be/smc/education/mystage/application/service/StudentService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/be/smc/education/mystage/application/service/UserService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/be/smc/education/mystage/application/service/impl/ApplicationServiceImpl.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/be/smc/education/mystage/application/service/impl/AuthServiceImpl.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/be/smc/education/mystage/application/service/impl/CompanyServiceImpl.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/be/smc/education/mystage/application/service/impl/InternshipServiceImpl.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/be/smc/education/mystage/application/service/impl/StudentServiceImpl.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/be/smc/education/mystage/application/service/impl/UserServiceImpl.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/be/smc/education/mystage/config/CorsConfig.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/be/smc/education/mystage/config/OpenAPIConfig.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/be/smc/education/mystage/domain/entity/Application.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/be/smc/education/mystage/domain/entity/BaseEntity.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/be/smc/education/mystage/domain/entity/Company.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/be/smc/education/mystage/domain/entity/Internship.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/be/smc/education/mystage/domain/entity/Student.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/be/smc/education/mystage/domain/entity/User.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/be/smc/education/mystage/domain/enums/ApplicationStatus.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/be/smc/education/mystage/domain/enums/InternshipStatus.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/be/smc/education/mystage/domain/enums/RemoteType.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/be/smc/education/mystage/domain/enums/Role.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/be/smc/education/mystage/exception/DataIntegrityViolationException.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/be/smc/education/mystage/exception/GlobalExceptionHandler.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/be/smc/education/mystage/exception/JwtAuthenticationException.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/be/smc/education/mystage/exception/ResourceNotFoundException.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/be/smc/education/mystage/infrastructure/persistence/ApplicationRepository.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/be/smc/education/mystage/infrastructure/persistence/CompanyRepository.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/be/smc/education/mystage/infrastructure/persistence/InternshipRepository.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/be/smc/education/mystage/infrastructure/persistence/StudentRepository.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/be/smc/education/mystage/infrastructure/persistence/UserRepository.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/be/smc/education/mystage/infrastructure/security/JwtAuthFilter.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/be/smc/education/mystage/infrastructure/security/JwtService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/be/smc/education/mystage/infrastructure/security/SecurityConfig.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/be/smc/education/mystage/infrastructure/security/UserDetailsServiceImpl.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/application.properties" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/application.yml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/db/migration/V1__init.sql" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/be/smc/education/mystage/MystageApplicationTests.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/be/smc/education/mystage/api/controller/AuthControllerTest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/be/smc/education/mystage/api/controller/UserControllerTest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/be/smc/education/mystage/api/exception/GlobalExceptionHandlerTest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/be/smc/education/mystage/api/mapper/UserMapperTest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/be/smc/education/mystage/repository/UserRepositoryTest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/be/smc/education/mystage/service/AuthIntegrationTest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/be/smc/education/mystage/service/AuthServiceTest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/be/smc/education/mystage/service/InternshipIntegrationTest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/be/smc/education/mystage/service/InternshipServiceTest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/be/smc/education/mystage/service/StudentServiceTest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/be/smc/education/mystage/service/UserServiceTest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/resources/application-test.properties" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/resources/application-test.yml" beforeDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Class" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;profacile&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/profacile/mystage-backend.git&quot;,
+    &quot;accountId&quot;: &quot;169576fb-50f3-47e5-8fbd-a947c382dac5&quot;
+  }
+}</component>
+  <component name="MavenImportPreferences">
+    <option name="generalSettings">
+      <MavenGeneralSettings>
+        <option name="mavenHomeTypeForPersistence" value="WRAPPER" />
+      </MavenGeneralSettings>
+    </option>
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 0
+}</component>
+  <component name="ProjectId" id="3CPBl12UMynciMOi7rerSsp0BJr" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="2" id="Add" />
+  </component>
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "JUnit.All in mystage.executor": "Run",
+    "JUnit.AuthControllerTest.executor": "Run",
+    "JUnit.UserServiceTest.executor": "Run",
+    "JUnit.controller in mystage.executor": "Run",
+    "JUnit.java in mystage.executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "git-widget-placeholder": "develop",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "C:/Users/SHH8701/opt/personnal/PROFACILE_SRL/mystage/src/main/java/be/smc/education/mystage/infrastructure/security"
+  }
+}]]></component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\SHH8701\opt\personnal\PROFACILE_SRL\mystage\src\main\java\be\smc\education\mystage\infrastructure\security" />
+      <recent name="C:\Users\SHH8701\opt\personnal\PROFACILE_SRL\mystage\src\main\java\be\smc\education\mystage\infrastructure\service" />
+      <recent name="C:\Users\SHH8701\opt\personnal\PROFACILE_SRL\mystage\src\main\java\be\smc\education\mystage\infrastructure\service\impl" />
+      <recent name="C:\Users\SHH8701\opt\personnal\PROFACILE_SRL\mystage\src\main\java\be\smc\education\mystage\domain" />
+      <recent name="C:\Users\SHH8701\opt\personnal\PROFACILE_SRL\mystage\src\main\java\be\smc\education\mystage" />
+    </key>
+    <key name="MoveClassesOrPackagesDialog.RECENTS_KEY">
+      <recent name="be.smc.education.mystage.api.mapper" />
+      <recent name="be.smc.education.mystage.api.controller" />
+    </key>
+    <key name="CopyClassDialog.RECENTS_KEY">
+      <recent name="be.smc.education.mystage.domain.entity" />
+      <recent name="be.smc.education.mystage.domain.enums" />
+      <recent name="be.smc.education.mystage.infrastructure.persistence" />
+      <recent name="be.smc.education.mystage.api.mapper" />
+    </key>
+  </component>
+  <component name="RunManager" selected="JUnit.controller in mystage">
+    <configuration name="All in mystage" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="mystage" />
+      <option name="PACKAGE_NAME" value="" />
+      <option name="TEST_OBJECT" value="package" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="AuthControllerTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="mystage" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="be.smc.education.mystage.api.controller.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="be.smc.education.mystage.api.controller" />
+      <option name="MAIN_CLASS_NAME" value="be.smc.education.mystage.api.controller.AuthControllerTest" />
+      <option name="TEST_OBJECT" value="class" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="UserServiceTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="mystage" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="be.smc.education.mystage.service.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="be.smc.education.mystage.service" />
+      <option name="MAIN_CLASS_NAME" value="be.smc.education.mystage.service.UserServiceTest" />
+      <option name="TEST_OBJECT" value="class" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="controller in mystage" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="mystage" />
+      <option name="TEST_OBJECT" value="directory" />
+      <dir value="$PROJECT_DIR$/src/test/java/be/smc/education/mystage/api/controller" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="java in mystage" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="mystage" />
+      <option name="TEST_OBJECT" value="directory" />
+      <dir value="$PROJECT_DIR$/src/test/java" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="JUnit.controller in mystage" />
+        <item itemvalue="JUnit.java in mystage" />
+        <item itemvalue="JUnit.UserServiceTest" />
+        <item itemvalue="JUnit.AuthControllerTest" />
+        <item itemvalue="JUnit.All in mystage" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="598a28ee-4956-4864-a338-6f15d24815c7" name="Changes" comment="" />
+      <created>1776277471927</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1776277471927</updated>
+    </task>
+    <servers />
+  </component>
+</project>

@@ -1,0 +1,27 @@
+<div class="fixed bottom-6 right-6 z-50 flex flex-col gap-3 max-w-sm">
+  @for (toast of toastService.toasts(); track toast.id) {
+  <div class="flex items-start gap-3 px-4 py-3 rounded-xl shadow-lg border text-sm font-medium
+      animate-in slide-in-from-right duration-300"
+       [class]="toast.type === 'success' ? 'bg-green-50 border-green-200 text-green-800' :
+               toast.type === 'error'   ? 'bg-red-50 border-red-200 text-red-800' :
+               toast.type === 'warning' ? 'bg-amber-50 border-amber-200 text-amber-800' :
+               'bg-blue-50 border-blue-200 text-blue-800'">
+
+    <!-- Icône -->
+    <span class="text-base mt-0.5">
+        {{ toast.type === 'success' ? '✅' :
+           toast.type === 'error'   ? '❌' :
+           toast.type === 'warning' ? '⚠️' : 'ℹ️' }}
+      </span>
+
+    <!-- Message -->
+    <span class="flex-1">{{ toast.message }}</span>
+
+    <!-- Fermer -->
+    <button (click)="toastService.remove(toast.id)"
+            class="opacity-50 hover:opacity-100 transition-opacity ml-1">
+      ✕
+    </button>
+  </div>
+  }
+</div>

@@ -1,0 +1,120 @@
+<div class="min-h-screen bg-gray-50 flex">
+
+  <!-- Panneau gauche branding -->
+  <div class="hidden md:flex flex-col justify-between w-1/2 bg-blue-600 p-12 text-white">
+    <a routerLink="/" class="flex items-center gap-0.5">
+      <span class="text-2xl font-bold text-white">my</span>
+      <span class="text-2xl font-bold text-blue-200">stage.be</span>
+    </a>
+    <div>
+      <h2 class="text-4xl font-bold leading-tight mb-4">Rejoins la communauté<br/>mystage.be</h2>
+      <p class="text-blue-100 text-lg">Des centaines d'offres de stage t'attendent.</p>
+      <div class="mt-10 space-y-4">
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center flex-shrink-0">
+            <svg class="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+          </div>
+          <p class="text-blue-100">Accès à 500+ offres de stage en Belgique</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center flex-shrink-0">
+            <svg class="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+          </div>
+          <p class="text-blue-100">Candidature en un clic, suivi en temps réel</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center flex-shrink-0">
+            <svg class="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+          </div>
+          <p class="text-blue-100">100% gratuit pour les étudiants</p>
+        </div>
+      </div>
+    </div>
+    <p class="text-blue-300 text-sm">© 2025 mystage.be</p>
+  </div>
+
+  <!-- Panneau droit formulaire -->
+  <div class="flex flex-col justify-center w-full md:w-1/2 px-8 sm:px-16 lg:px-24 py-12 overflow-y-auto">
+
+    <a routerLink="/" class="flex items-center gap-0.5 mb-10 md:hidden">
+      <span class="text-2xl font-bold text-blue-600">my</span>
+      <span class="text-2xl font-bold text-gray-800">stage.be</span>
+    </a>
+
+    <div class="w-full max-w-md mx-auto">
+
+      <!-- Badge étudiant -->
+      <div class="inline-flex items-center gap-1.5 bg-blue-50 text-blue-700 text-xs font-semibold px-3 py-1.5 rounded-full mb-5">
+        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342M6.75 15a.75.75 0 100-1.5.75.75 0 000 1.5zm0 0v-3.675A55.378 55.378 0 0112 8.443m-7.007 11.55A5.981 5.981 0 006.75 15.75v-1.5"/></svg>
+        Espace étudiant
+      </div>
+
+      <h1 class="text-3xl font-bold text-gray-900 mb-1">Créer un compte</h1>
+      <p class="text-gray-500 text-sm mb-8">C'est gratuit et rapide</p>
+
+      <form (ngSubmit)="onSubmit()" #registerForm="ngForm" class="space-y-4">
+
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1.5">Prénom</label>
+            <input type="text" name="firstName" [(ngModel)]="studentForm.firstName"
+                   required placeholder="Alice"
+                   class="w-full px-4 py-3 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"/>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1.5">Nom</label>
+            <input type="text" name="lastName" [(ngModel)]="studentForm.lastName"
+                   required placeholder="Dupont"
+                   class="w-full px-4 py-3 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"/>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1.5">Email</label>
+          <input type="email" name="email" [(ngModel)]="email"
+                 required placeholder="vous@exemple.be"
+                 class="w-full px-4 py-3 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"/>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1.5">Mot de passe</label>
+          <input type="password" name="password" [(ngModel)]="password"
+                 required minlength="8" placeholder="••••••••"
+                 class="w-full px-4 py-3 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"/>
+          <p class="text-xs text-gray-400 mt-1.5">Minimum 8 caractères</p>
+        </div>
+
+        @if (errorMessage) {
+        <div class="bg-red-50 border border-red-200 text-red-600 text-sm rounded-xl px-4 py-3 flex items-center gap-2">
+          <svg class="w-4 h-4 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"/></svg>
+          {{ errorMessage }}
+        </div>
+        }
+
+        <button type="submit" [disabled]="loading || registerForm.invalid"
+                class="w-full bg-blue-600 hover:bg-blue-700 disabled:bg-blue-300 text-white font-semibold py-3 rounded-xl transition-colors text-sm">
+          @if (loading) { Inscription en cours... } @else { Créer mon compte étudiant }
+        </button>
+
+      </form>
+
+      <p class="text-center text-sm text-gray-500 mt-6">
+        Déjà un compte ?
+        <a routerLink="/login" class="text-blue-600 hover:underline font-semibold">Se connecter</a>
+      </p>
+
+      <div class="flex items-center gap-3 my-6">
+        <div class="flex-1 h-px bg-gray-200"></div>
+        <span class="text-xs text-gray-400 font-medium">Vous êtes une entreprise ?</span>
+        <div class="flex-1 h-px bg-gray-200"></div>
+      </div>
+
+      <a routerLink="/company/register"
+         class="flex items-center justify-center gap-2 w-full border border-purple-200 bg-purple-50 hover:bg-purple-100 text-purple-700 font-semibold text-sm py-3 rounded-xl transition-colors">
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21"/></svg>
+        Créer un compte entreprise
+      </a>
+
+    </div>
+  </div>
+</div>

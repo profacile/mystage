@@ -1,0 +1,121 @@
+<div class="max-w-3xl mx-auto px-4 py-10">
+
+  <!-- Header -->
+  <div class="flex items-center justify-between mb-8">
+    <h1 class="text-2xl font-bold text-gray-900">Mon entreprise</h1>
+    <div class="flex gap-2">
+      <a routerLink="/company/internships"
+         class="text-sm font-medium px-4 py-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700 transition-colors">
+        📋 Mes offres
+      </a>
+      <button (click)="toggleEdit()"
+              class="text-sm font-medium px-4 py-2 rounded-lg border border-gray-200 hover:bg-gray-50 transition-colors">
+        {{ editing() ? 'Annuler' : '✏️ Modifier' }}
+      </button>
+    </div>
+  </div>
+
+  <!-- Skeleton -->
+  @if (loading()) {
+  <div class="bg-gray-100 h-48 rounded-2xl animate-pulse"></div>
+  }
+
+  <!-- Contenu -->
+  @if (!loading() && profile()) {
+  <div class="bg-white border border-gray-200 rounded-2xl p-6">
+
+    <!-- Vue lecture -->
+    @if (!editing()) {
+    <div class="flex items-center gap-4 mb-6">
+      <div class="w-16 h-16 bg-purple-100 rounded-2xl flex items-center justify-center text-purple-600 font-bold text-2xl">
+        {{ profile()!.name.charAt(0) }}
+      </div>
+      <div>
+        <h2 class="text-xl font-bold text-gray-900">{{ profile()!.name }}</h2>
+        <p class="text-gray-500 text-sm">{{ profile()!.email }}</p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 gap-4 text-sm">
+      <div>
+        <p class="text-gray-400 text-xs font-medium uppercase mb-1">Secteur</p>
+        <p class="text-gray-700">{{ profile()!.sector || '—' }}</p>
+      </div>
+      <div>
+        <p class="text-gray-400 text-xs font-medium uppercase mb-1">Taille</p>
+        <p class="text-gray-700">{{ profile()!.size || '—' }}</p>
+      </div>
+      <div>
+        <p class="text-gray-400 text-xs font-medium uppercase mb-1">Site web</p>
+        @if (profile()!.website) {
+        <a [href]="profile()!.website" target="_blank" class="text-blue-600 hover:underline">
+          {{ profile()!.website }}
+        </a>
+        } @else {
+        <p class="text-gray-700">—</p>
+        }
+      </div>
+    </div>
+
+    @if (profile()!.description) {
+    <div class="mt-4">
+      <p class="text-gray-400 text-xs font-medium uppercase mb-1">Description</p>
+      <p class="text-gray-700 text-sm leading-relaxed">{{ profile()!.description }}</p>
+    </div>
+    }
+    }
+
+    <!-- Formulaire édition -->
+    @if (editing()) {
+    <form (ngSubmit)="saveProfile()" class="space-y-4">
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">Nom de l'entreprise</label>
+        <input type="text" [(ngModel)]="form.name" name="name"
+               class="w-full px-4 py-2 rounded-lg border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"/>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Secteur</label>
+          <input type="text" [(ngModel)]="form.sector" name="sector"
+                 class="w-full px-4 py-2 rounded-lg border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"/>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Taille</label>
+          <select [(ngModel)]="form.size" name="size"
+                  class="w-full px-4 py-2 rounded-lg border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <option value="">Sélectionner</option>
+            <option value="1-10">1-10 employés</option>
+            <option value="11-50">11-50 employés</option>
+            <option value="51-200">51-200 employés</option>
+            <option value="201-500">201-500 employés</option>
+            <option value="500+">500+ employés</option>
+          </select>
+        </div>
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">Site web</label>
+        <input type="url" [(ngModel)]="form.website" name="website"
+               class="w-full px-4 py-2 rounded-lg border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"/>
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">Description</label>
+        <textarea [(ngModel)]="form.description" name="description" rows="4"
+                  class="w-full px-4 py-2 rounded-lg border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"></textarea>
+      </div>
+
+      @if (successMessage()) {
+      <div class="bg-green-50 border border-green-200 text-green-700 text-sm rounded-lg px-4 py-3">
+        {{ successMessage() }}
+      </div>
+      }
+
+      <button type="submit" [disabled]="saving()"
+              class="w-full bg-blue-600 hover:bg-blue-700 disabled:bg-blue-300 text-white font-medium py-2.5 rounded-lg transition-colors text-sm">
+        @if (saving()) { Sauvegarde... } @else { Sauvegarder }
+      </button>
+    </form>
+    }
+  </div>
+  }
+
+</div>

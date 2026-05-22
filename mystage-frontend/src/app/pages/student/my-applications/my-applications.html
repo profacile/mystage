@@ -1,0 +1,57 @@
+<div class="max-w-4xl mx-auto px-4 py-10">
+
+  <div class="mb-8">
+    <h1 class="text-2xl font-bold text-gray-900">Mes candidatures</h1>
+    <p class="text-gray-500 text-sm mt-1">{{ applications().length }} candidature(s)</p>
+  </div>
+
+  @if (loading()) {
+  <div class="space-y-3">
+    @for (i of [1,2,3]; track i) {
+    <div class="bg-gray-100 h-20 rounded-xl animate-pulse"></div>
+    }
+  </div>
+  }
+
+  @if (!loading() && applications().length === 0) {
+  <div class="text-center py-20 text-gray-400">
+    <p class="text-5xl mb-4">📭</p>
+    <p class="text-lg font-medium">Aucune candidature pour le moment</p>
+    <a routerLink="/internships"
+       class="mt-4 inline-block bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium px-6 py-2.5 rounded-xl transition-colors">
+      Voir les offres disponibles
+    </a>
+  </div>
+  }
+
+  @if (!loading()) {
+  <div class="space-y-3">
+    @for (app of applications(); track app.id) {
+    <div class="bg-white border border-gray-200 rounded-xl p-5 flex items-center justify-between gap-4">
+      <div class="flex-1 min-w-0">
+        <a [routerLink]="['/my-applications', app.id]"
+           class="font-semibold text-gray-900 hover:text-blue-600 transition-colors">
+          {{ app.internshipTitle }}
+        </a>
+        <p class="text-xs text-gray-400 mt-0.5">
+          Postulé le {{ app.appliedAt | date:'dd/MM/yyyy à HH:mm' }}
+        </p>
+      </div>
+      <div class="flex items-center gap-3 flex-shrink-0">
+            <span class="text-xs font-medium px-3 py-1.5 rounded-full"
+                  [class]="statusClass(app.status)">
+              {{ statusLabel(app.status) }}
+            </span>
+        @if (canWithdraw(app.status)) {
+        <button (click)="withdraw(app.id)"
+                class="text-xs font-medium px-3 py-1.5 rounded-lg border border-red-200 text-red-500 hover:bg-red-50 transition-colors">
+          Se désister
+        </button>
+        }
+      </div>
+    </div>
+    }
+  </div>
+  }
+
+</div>

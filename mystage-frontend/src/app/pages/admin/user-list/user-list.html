@@ -1,0 +1,126 @@
+<div class="max-w-6xl mx-auto px-4 py-10">
+
+  <!-- Header -->
+  <div class="flex items-center gap-3 mb-2">
+    <a routerLink="/admin" class="text-gray-400 hover:text-gray-600 text-sm transition-colors">
+      ← Dashboard
+    </a>
+  </div>
+  <div class="flex items-center justify-between mb-8">
+    <div>
+      <h1 class="text-2xl font-bold text-gray-900">Utilisateurs</h1>
+      <p class="text-gray-500 text-sm mt-1">{{ totalElements() }} compte(s) enregistré(s)</p>
+    </div>
+  </div>
+
+  <!-- Recherche -->
+  <div class="bg-white border border-gray-200 rounded-xl p-4 mb-6">
+    <input type="text" [(ngModel)]="searchEmail" placeholder="Rechercher par email..."
+           class="w-full px-4 py-2 rounded-lg border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"/>
+  </div>
+
+  <!-- Skeleton -->
+  @if (loading()) {
+  <div class="space-y-3">
+    @for (i of [1,2,3,4,5]; track i) {
+    <div class="bg-gray-100 h-16 rounded-xl animate-pulse"></div>
+    }
+  </div>
+  }
+
+  <!-- Table -->
+  @if (!loading()) {
+  <div class="bg-white border border-gray-200 rounded-2xl overflow-hidden">
+    <table class="w-full">
+      <thead class="bg-gray-50 border-b border-gray-200">
+      <tr>
+        <th class="text-left px-6 py-3 text-xs font-medium text-gray-500 uppercase">Email</th>
+        <th class="text-left px-6 py-3 text-xs font-medium text-gray-500 uppercase">Rôle</th>
+        <th class="text-left px-6 py-3 text-xs font-medium text-gray-500 uppercase">Statut</th>
+        <th class="text-left px-6 py-3 text-xs font-medium text-gray-500 uppercase">Créé le</th>
+        <th class="text-right px-6 py-3 text-xs font-medium text-gray-500 uppercase">Actions</th>
+      </tr>
+      </thead>
+      <tbody class="divide-y divide-gray-100">
+      @for (user of filteredUsers; track user.id) {
+      <tr class="hover:bg-gray-50 transition-colors">
+        <td class="px-6 py-4 text-sm text-gray-900">{{ user.email }}</td>
+        <td class="px-6 py-4">
+          @if (editingId() === user.id) {
+          <select [(ngModel)]="editRole"
+                  class="text-xs px-2 py-1 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <option value="STUDENT">STUDENT</option>
+            <option value="COMPANY">COMPANY</option>
+            <option value="ADMIN">ADMIN</option>
+          </select>
+          } @else {
+          <span class="text-xs font-medium px-2 py-1 rounded-full {{ roleClass(user.role) }}">
+                    {{ user.role }}
+                  </span>
+          }
+        </td>
+        <td class="px-6 py-4">
+          @if (editingId() === user.id) {
+          <select [(ngModel)]="editEnabled"
+                  class="text-xs px-2 py-1 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <option [ngValue]="true">Actif</option>
+            <option [ngValue]="false">Inactif</option>
+          </select>
+          } @else {
+          <span class="text-xs font-medium px-2 py-1 rounded-full"
+                [class]="user.enabled ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-600'">
+                    {{ user.enabled ? '✅ Actif' : '🚫 Inactif' }}
+                  </span>
+          }
+        </td>
+        <td class="px-6 py-4 text-sm text-gray-500">
+          {{ user.createdAt ? (user.createdAt | slice:0:10) : '—' }}
+        </td>
+        <td class="px-6 py-4">
+          <div class="flex gap-2 justify-end">
+            @if (editingId() === user.id) {
+            <button (click)="saveEdit(user.id)"
+                    class="text-xs px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white transition-colors">
+              Sauvegarder
+            </button>
+            <button (click)="cancelEdit()"
+                    class="text-xs px-3 py-1.5 rounded-lg border border-gray-200 text-gray-500 hover:bg-gray-50 transition-colors">
+              Annuler
+            </button>
+            } @else {
+            <button (click)="startEdit(user)"
+                    class="text-xs px-3 py-1.5 rounded-lg border border-blue-200 text-blue-600 hover:bg-blue-50 transition-colors">
+              Modifier
+            </button>
+            <button (click)="deleteUser(user.id)"
+                    class="text-xs px-3 py-1.5 rounded-lg border border-red-200 text-red-500 hover:bg-red-50 transition-colors">
+              Supprimer
+            </button>
+            }
+          </div>
+        </td>
+      </tr>
+      }
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Pagination -->
+  @if (totalPages() > 1) {
+  <div class="flex justify-center gap-2 mt-6">
+    <button (click)="goToPage(currentPage() - 1)" [disabled]="currentPage() === 0"
+            class="px-4 py-2 rounded-lg border border-gray-200 text-sm disabled:opacity-40 hover:bg-gray-50">
+      ← Précédent
+    </button>
+    <span class="px-4 py-2 text-sm text-gray-600">
+          Page {{ currentPage() + 1 }} / {{ totalPages() }}
+        </span>
+    <button (click)="goToPage(currentPage() + 1)" [disabled]="currentPage() === totalPages() - 1"
+            class="px-4 py-2 rounded-lg border border-gray-200 text-sm disabled:opacity-40 hover:bg-gray-50">
+      Suivant →
+    </button>
+  </div>
+  }
+  }
+
+</div>

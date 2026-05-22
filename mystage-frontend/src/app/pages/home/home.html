@@ -1,0 +1,213 @@
+<!-- ═══════════════════════════════════════════════════════
+     HERO — adapté selon le rôle
+     ═══════════════════════════════════════════════════════ -->
+
+<!-- HERO ÉTUDIANT / visiteur -->
+@if (authService.currentRole() !== 'COMPANY') {
+<section class="bg-gradient-to-br from-blue-600 to-blue-800 text-white py-20 px-4">
+  <div class="max-w-4xl mx-auto text-center">
+    <h1 class="text-4xl md:text-5xl font-bold mb-4">
+      Trouve ton stage idéal en Belgique
+    </h1>
+    <p class="text-blue-100 text-lg mb-10 max-w-2xl mx-auto">
+      mystage.be connecte les étudiants avec les entreprises belges qui proposent des stages de qualité.
+    </p>
+    <div class="bg-white rounded-2xl p-2 flex flex-col md:flex-row gap-2 max-w-2xl mx-auto shadow-lg">
+      <input type="text" [(ngModel)]="keyword" placeholder="Titre, mot-clé..."
+             class="flex-1 px-4 py-3 text-gray-800 text-sm rounded-xl focus:outline-none"/>
+      <input type="text" [(ngModel)]="location" placeholder="Localisation"
+             class="flex-1 px-4 py-3 text-gray-800 text-sm rounded-xl focus:outline-none"/>
+      <button (click)="search()"
+              class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-xl font-medium text-sm transition-colors">
+        Rechercher
+      </button>
+    </div>
+  </div>
+</section>
+}
+
+<!-- HERO ENTREPRISE -->
+@if (authService.currentRole() === 'COMPANY') {
+<section class="bg-gradient-to-br from-purple-700 to-purple-900 text-white py-20 px-4">
+  <div class="max-w-4xl mx-auto text-center">
+
+    <div class="inline-flex items-center gap-2 bg-purple-600 bg-opacity-50 text-purple-100 text-sm font-medium px-4 py-1.5 rounded-full mb-6">
+      <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21"/></svg>
+      Espace recruteur — {{ authService.currentName() }}
+    </div>
+
+    <h1 class="text-4xl md:text-5xl font-bold mb-4">
+      Trouvez les talents de demain
+    </h1>
+    <p class="text-purple-100 text-lg mb-10 max-w-2xl mx-auto">
+      Publiez vos offres de stage et connectez-vous avec les meilleurs étudiants belges. Simple, rapide, efficace.
+    </p>
+
+    <div class="flex flex-col sm:flex-row gap-3 justify-center">
+      <a routerLink="/company/internships"
+         class="inline-flex items-center gap-2 bg-white text-purple-700 font-semibold px-8 py-3 rounded-xl hover:bg-purple-50 transition-colors">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+        Publier une offre
+      </a>
+      <a routerLink="/company/internships"
+         class="inline-flex items-center gap-2 bg-purple-600 bg-opacity-50 hover:bg-opacity-70 text-white font-medium px-8 py-3 rounded-xl transition-colors">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 12h16.5m-16.5 3.75h16.5M3.75 19.5h16.5M5.625 4.5h12.75a1.875 1.875 0 010 3.75H5.625a1.875 1.875 0 010-3.75z"/></svg>
+        Mes offres publiées
+      </a>
+    </div>
+  </div>
+</section>
+}
+
+<!-- ═══════════════════════════════════════════════════════
+     STATS
+     ═══════════════════════════════════════════════════════ -->
+<section class="bg-white border-b border-gray-100 py-8">
+  <div class="max-w-4xl mx-auto px-4 grid grid-cols-3 gap-4 text-center">
+    <div>
+      <p class="text-3xl font-bold text-blue-600">500+</p>
+      <p class="text-sm text-gray-500 mt-1">Offres de stage</p>
+    </div>
+    <div>
+      <p class="text-3xl font-bold text-blue-600">200+</p>
+      <p class="text-sm text-gray-500 mt-1">Entreprises</p>
+    </div>
+    <div>
+      <p class="text-3xl font-bold text-blue-600">1000+</p>
+      <p class="text-sm text-gray-500 mt-1">Étudiants inscrits</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     SECTION ENTREPRISE — avantages + actions rapides
+     ═══════════════════════════════════════════════════════ -->
+@if (authService.currentRole() === 'COMPANY') {
+<section class="max-w-6xl mx-auto px-4 py-12">
+  <h2 class="text-2xl font-bold text-gray-900 mb-8">Tout ce dont vous avez besoin</h2>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+    <a routerLink="/company/internships"
+       class="group bg-white border border-gray-200 hover:border-purple-300 hover:shadow-md rounded-2xl p-6 transition-all">
+      <div class="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center mb-4 group-hover:bg-purple-200 transition-colors">
+        <svg class="w-6 h-6 text-purple-600" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+      </div>
+      <h3 class="font-semibold text-gray-900 mb-1">Publier une offre</h3>
+      <p class="text-sm text-gray-500">Créez une nouvelle offre de stage en quelques minutes et touchez des milliers d'étudiants.</p>
+    </a>
+
+    <a routerLink="/company/internships"
+       class="group bg-white border border-gray-200 hover:border-purple-300 hover:shadow-md rounded-2xl p-6 transition-all">
+      <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center mb-4 group-hover:bg-blue-200 transition-colors">
+        <svg class="w-6 h-6 text-blue-600" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25z"/></svg>
+      </div>
+      <h3 class="font-semibold text-gray-900 mb-1">Gérer les candidatures</h3>
+      <p class="text-sm text-gray-500">Consultez, filtrez et répondez aux candidatures reçues pour chaque offre.</p>
+    </a>
+
+    <a routerLink="/company/profile"
+       class="group bg-white border border-gray-200 hover:border-purple-300 hover:shadow-md rounded-2xl p-6 transition-all">
+      <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center mb-4 group-hover:bg-green-200 transition-colors">
+        <svg class="w-6 h-6 text-green-600" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21"/></svg>
+      </div>
+      <h3 class="font-semibold text-gray-900 mb-1">Profil entreprise</h3>
+      <p class="text-sm text-gray-500">Complétez votre profil pour attirer les meilleurs candidats et renforcer votre marque employeur.</p>
+    </a>
+
+  </div>
+</section>
+}
+
+<!-- ═══════════════════════════════════════════════════════
+     DERNIÈRES OFFRES — étudiant / visiteur seulement
+     ═══════════════════════════════════════════════════════ -->
+@if (authService.currentRole() !== 'COMPANY') {
+<section class="max-w-6xl mx-auto px-4 py-12">
+  <div class="flex justify-between items-center mb-6">
+    <h2 class="text-2xl font-bold text-gray-900">Dernières offres</h2>
+    <a routerLink="/internships" class="text-sm text-blue-600 hover:underline font-medium">
+      Voir toutes les offres →
+    </a>
+  </div>
+
+  @if (loading()) {
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+    @for (i of [1,2,3]; track i) {
+    <div class="bg-gray-100 rounded-xl h-40 animate-pulse"></div>
+    }
+  </div>
+  }
+
+  @if (!loading() && internships().length === 0) {
+  <div class="text-center py-16 text-gray-400">Aucune offre disponible pour le moment.</div>
+  }
+
+  @if (!loading()) {
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+    @for (internship of internships(); track internship.id) {
+    <a [routerLink]="['/internships', internship.id]"
+       class="bg-white border border-gray-200 rounded-xl p-5 hover:shadow-md hover:border-blue-200 transition-all block">
+      <div class="flex items-center gap-2 mb-3">
+        <div class="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center text-blue-600 font-bold text-sm">
+          {{ internship.companyName.charAt(0) }}
+        </div>
+        <span class="text-sm text-gray-500">{{ internship.companyName }}</span>
+      </div>
+      <h3 class="font-semibold text-gray-900 mb-2 line-clamp-2">{{ internship.title }}</h3>
+      <div class="flex flex-wrap gap-2 mt-3">
+        @if (internship.location) {
+        <span class="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded-full">📍 {{ internship.location }}</span>
+        }
+        <span class="text-xs px-2 py-1 rounded-full"
+              [class]="internship.remote === 'FULL'   ? 'bg-green-100 text-green-700' :
+                           internship.remote === 'HYBRID' ? 'bg-amber-100 text-amber-700' :
+                           'bg-gray-100 text-gray-600'">
+              {{ internship.remote === 'FULL' ? '🏠 Full remote' : internship.remote === 'HYBRID' ? '🔀 Hybride' : '🏢 Présentiel' }}
+            </span>
+        @if (internship.sector) {
+        <span class="text-xs bg-blue-50 text-blue-600 px-2 py-1 rounded-full">{{ internship.sector }}</span>
+        }
+      </div>
+    </a>
+    }
+  </div>
+  }
+</section>
+}
+
+<!-- ═══════════════════════════════════════════════════════
+     CTA BAS DE PAGE
+     ═══════════════════════════════════════════════════════ -->
+@if (authService.currentRole() === 'COMPANY') {
+<section class="bg-purple-50 border-t border-purple-100 py-16 px-4 text-center">
+  <h2 class="text-2xl font-bold text-gray-900 mb-3">Prêt à trouver votre prochain stagiaire ?</h2>
+  <p class="text-gray-500 mb-6 max-w-md mx-auto">Créez et publiez vos offres en quelques minutes.</p>
+  <a routerLink="/company/internships"
+     class="inline-flex items-center gap-2 bg-purple-600 hover:bg-purple-700 text-white font-semibold px-8 py-3 rounded-xl transition-colors">
+    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+    Créer une offre maintenant
+  </a>
+</section>
+}
+
+@if (authService.currentRole() === 'STUDENT') {
+<section class="bg-blue-50 border-t border-blue-100 py-16 px-4 text-center">
+  <h2 class="text-2xl font-bold text-gray-900 mb-3">Vous avez trouvé votre stage ?</h2>
+  <p class="text-gray-500 mb-6 max-w-md mx-auto">Consultez toutes vos candidatures depuis votre profil.</p>
+  <a routerLink="/profile"
+     class="inline-block bg-blue-600 hover:bg-blue-700 text-white font-medium px-8 py-3 rounded-xl transition-colors">
+    Mon profil
+  </a>
+</section>
+}
+
+@if (!authService.isLoggedIn()) {
+<section class="bg-blue-50 border-t border-blue-100 py-16 px-4 text-center">
+  <h2 class="text-2xl font-bold text-gray-900 mb-3">Vous êtes une entreprise ?</h2>
+  <p class="text-gray-500 mb-6 max-w-md mx-auto">Publiez vos offres de stage et trouvez les talents de demain.</p>
+  <a routerLink="/company/register"
+     class="inline-block bg-blue-600 hover:bg-blue-700 text-white font-medium px-8 py-3 rounded-xl transition-colors">
+    Créer un compte entreprise
+  </a>
+</section>
+}

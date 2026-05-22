@@ -1,0 +1,120 @@
+<div class="max-w-6xl mx-auto px-4 py-10">
+
+  <!-- Header -->
+  <div class="mb-8">
+    <h1 class="text-3xl font-bold text-gray-900">Offres de stage</h1>
+    <p class="text-gray-500 mt-1">{{ totalElements() }} offres disponibles</p>
+  </div>
+
+  <!-- Filtres -->
+  <div class="bg-white border border-gray-200 rounded-xl p-4 mb-6 flex flex-col md:flex-row gap-3">
+    <input type="text" [(ngModel)]="filters.keyword" placeholder="Mot-clé..."
+           class="flex-1 px-4 py-2 rounded-lg border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"/>
+    <input type="text" [(ngModel)]="filters.location" placeholder="Localisation..."
+           class="flex-1 px-4 py-2 rounded-lg border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"/>
+    <input type="text" [(ngModel)]="filters.sector" placeholder="Secteur..."
+           class="flex-1 px-4 py-2 rounded-lg border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"/>
+    <select [(ngModel)]="filters.remote"
+            class="px-4 py-2 rounded-lg border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-600">
+      <option value="">Tous les types</option>
+      <option value="FULL">Full remote</option>
+      <option value="HYBRID">Hybride</option>
+      <option value="ON_SITE">Présentiel</option>
+    </select>
+    <button (click)="applyFilters()"
+            class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg text-sm font-medium transition-colors">
+      Filtrer
+    </button>
+    <button (click)="resetFilters()"
+            class="text-gray-500 hover:text-gray-700 px-4 py-2 rounded-lg text-sm border border-gray-200 transition-colors">
+      Reset
+    </button>
+  </div>
+
+  <!-- Loading -->
+  @if (loading()) {
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+    @for (i of [1,2,3,4,5,6]; track i) {
+    <div class="bg-gray-100 rounded-xl h-44 animate-pulse"></div>
+    }
+  </div>
+  }
+
+  <!-- Empty -->
+  @if (!loading() && internships().length === 0) {
+  <div class="text-center py-20 text-gray-400">
+    <p class="text-5xl mb-4">🔍</p>
+    <p class="text-lg font-medium">Aucune offre trouvée</p>
+    <p class="text-sm mt-1">Essayez de modifier vos filtres</p>
+  </div>
+  }
+
+  <!-- Grid -->
+  @if (!loading()) {
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+    @for (internship of internships(); track internship.id) {
+    <a [routerLink]="['/internships', internship.id]"
+       class="bg-white border border-gray-200 rounded-xl p-5 hover:shadow-md hover:border-blue-200 transition-all block">
+
+      <div class="flex items-center gap-2 mb-3">
+        <div class="w-9 h-9 bg-blue-100 rounded-lg flex items-center justify-center text-blue-600 font-bold text-sm">
+          {{ internship.companyName.charAt(0) }}
+        </div>
+        <div>
+          <p class="text-sm font-medium text-gray-700">{{ internship.companyName }}</p>
+          @if (internship.sector) {
+          <p class="text-xs text-gray-400">{{ internship.sector }}</p>
+          }
+        </div>
+      </div>
+
+      <h3 class="font-semibold text-gray-900 mb-3 line-clamp-2">{{ internship.title }}</h3>
+      <p class="text-sm text-gray-500 line-clamp-2 mb-3">{{ internship.description }}</p>
+
+      <div class="flex flex-wrap gap-2">
+        @if (internship.location) {
+        <span class="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded-full">
+                📍 {{ internship.location }}
+              </span>
+        }
+        <span class="text-xs px-2 py-1 rounded-full"
+              [class]="internship.remote === 'FULL'   ? 'bg-green-100 text-green-700' :
+                       internship.remote === 'HYBRID' ? 'bg-amber-100 text-amber-700' :
+                       'bg-gray-100 text-gray-600'">
+              {{ internship.remote === 'FULL'   ? '🏠 Full remote' :
+                 internship.remote === 'HYBRID' ? '🔀 Hybride' : '🏢 Présentiel' }}
+            </span>
+        @if (internship.durationWeeks) {
+        <span class="text-xs bg-purple-50 text-purple-600 px-2 py-1 rounded-full">
+                ⏱ {{ internship.durationWeeks }} semaines
+              </span>
+        }
+      </div>
+    </a>
+    }
+  </div>
+  }
+
+  <!-- Pagination -->
+  @if (totalPages() > 1) {
+  <div class="flex justify-center gap-2 mt-10">
+    <button (click)="goToPage(currentPage() - 1)" [disabled]="currentPage() === 0"
+            class="px-4 py-2 rounded-lg border border-gray-200 text-sm disabled:opacity-40 hover:bg-gray-50 transition-colors">
+      ← Précédent
+    </button>
+    @for (p of pages(); track p) {
+    <button (click)="goToPage(p)"
+            [class]="p === currentPage()
+            ? 'px-4 py-2 rounded-lg text-sm bg-blue-600 text-white font-medium'
+            : 'px-4 py-2 rounded-lg text-sm border border-gray-200 hover:bg-gray-50 transition-colors'">
+      {{ p + 1 }}
+    </button>
+    }
+    <button (click)="goToPage(currentPage() + 1)" [disabled]="currentPage() === totalPages() - 1"
+            class="px-4 py-2 rounded-lg border border-gray-200 text-sm disabled:opacity-40 hover:bg-gray-50 transition-colors">
+      Suivant →
+    </button>
+  </div>
+  }
+
+</div>
