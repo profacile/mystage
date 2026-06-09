@@ -26,8 +26,8 @@ spring:
   mail:
     host: smtp.gmail.com
     port: 587
-    username: ${MAIL_USERNAME:contact@profacile.be}
-    password: ${MAIL_PASSWORD:ticr enwy lcxz zcdb}
+    username: ${MAIL_USERNAME}
+    password: ${MAIL_PASSWORD}
     properties:
       mail:
         smtp:
@@ -54,7 +54,7 @@ springdoc:
 
 app:
   jwt:
-    secret: bXlzdGFnZS1zZWNyZXQta2V5LWZvci1qd3Qtc2lnbmluZy0yMDI1LW1pbi0yNTZiaXRz
+    secret: ${JWT_SECRET}
     expiration-ms: 86400000
 
   upload:
