@@ -38,8 +38,11 @@ public class InternshipController {
     }
 
     @GetMapping("/{id}")
-    public InternshipResponse getById(@PathVariable Long id) {
-        return internshipService.getById(id);
+    public InternshipResponse getById(
+            @AuthenticationPrincipal User user,
+            @PathVariable Long id
+    ) {
+        return internshipService.getById(id, user == null ? null : user.getId());
     }
 
     // ── Company only ─────────────────────────

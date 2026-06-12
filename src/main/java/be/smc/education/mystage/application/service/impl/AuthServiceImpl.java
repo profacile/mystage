@@ -9,6 +9,7 @@ import be.smc.education.mystage.domain.entity.Company;
 import be.smc.education.mystage.domain.entity.Student;
 import be.smc.education.mystage.domain.entity.User;
 import be.smc.education.mystage.domain.enums.Role;
+import be.smc.education.mystage.infrastructure.email.EmailService;
 import be.smc.education.mystage.infrastructure.persistence.CompanyRepository;
 import be.smc.education.mystage.infrastructure.persistence.StudentRepository;
 import be.smc.education.mystage.infrastructure.persistence.UserRepository;
@@ -21,6 +22,9 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDateTime;
+import java.util.UUID;
+
 @Service
 @RequiredArgsConstructor
 public class AuthServiceImpl implements AuthService {
@@ -31,6 +35,7 @@ public class AuthServiceImpl implements AuthService {
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
     private final AuthenticationManager authenticationManager;
+    private final EmailService emailService;
 
     @Override
     @Transactional
@@ -111,5 +116,34 @@ public class AuthServiceImpl implements AuthService {
                 user.getRole().name(),
                 displayName  // ✅
         );
+    }
+
+    @Transactional
+    @Override
+    public void forgotPassword(String email) {
+        userRepository.findByEmail(email).ifPresent(user -> {
+            String token = UUID.randomUUID().toString();
+            user.setResetToken(token);
+            user.setResetTokenExpiry(LocalDateTime.now().plusHours(1));
+            userRepository.save(user);
+            emailService.sendPasswordReset(email, token);
+        });
+        // Toujours répondre OK — ne pas révéler si l'email existe
+    }
+
+    @Transactional
+    @Override
+    public void resetPassword(String token, String newPassword) {
+        User user = userRepository.findByResetToken(token)
+                .orElseThrow(() -> new IllegalArgumentException("Token invalide"));
+
+        if (user.getResetTokenExpiry().isBefore(LocalDateTime.now())) {
+            throw new IllegalArgumentException("Token expiré");
+        }
+
+        user.setPassword(passwordEncoder.encode(newPassword));
+        user.setResetToken(null);
+        user.setResetTokenExpiry(null);
+        userRepository.save(user);
     }
 }

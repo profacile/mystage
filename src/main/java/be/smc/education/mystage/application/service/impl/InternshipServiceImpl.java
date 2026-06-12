@@ -49,10 +49,16 @@ public class InternshipServiceImpl implements InternshipService {
     }
 
     @Override
-    public InternshipResponse getById(Long id) {
+    public InternshipResponse getById(Long id, Long userId) {
         Internship internship = internshipRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException(
                         "Stage non trouvé avec l'ID: " + id));
+
+        if (internship.getStatus() != InternshipStatus.PUBLISHED
+                && !isOwnedByCompanyUser(internship, userId)) {
+            throw new ResourceNotFoundException("Stage non trouvé avec l'ID: " + id);
+        }
+
         return internshipMapper.toResponse(internship);
     }
 
@@ -144,6 +150,11 @@ public class InternshipServiceImpl implements InternshipService {
         }
 
         return internship;
+    }
+
+    private boolean isOwnedByCompanyUser(Internship internship, Long userId) {
+        return userId != null
+                && internship.getCompany().getUser().getId().equals(userId);
     }
 
     // ── Specifications ───────────────────────
