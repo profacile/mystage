@@ -2,11 +2,12 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { ApplicationResponse, ApplyRequest } from '../models/application';
 import { PageResponse } from '../models/user';
+import { environment } from '../../../environments/environment';
 
 @Injectable({ providedIn: 'root' })
 export class ApplicationService {
 
-  private readonly API = 'http://localhost:8080/api/v1';
+  private readonly API = environment.apiBaseUrl;
 
   constructor(private http: HttpClient) {}
 

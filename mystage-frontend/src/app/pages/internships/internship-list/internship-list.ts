@@ -1,24 +1,32 @@
 import { Component, OnInit, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
+import { DatePipe } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
 import { InternshipService } from '../../../core/services/internship';
+import { AuthService } from '../../../core/services/auth';
+import { SeoService } from '../../../core/services/seo';
+import { SavedInternshipService } from '../../../core/services/saved-internship';
 import { InternshipResponse, InternshipSearchRequest } from '../../../core/models/internship';
+import { PageResponse } from '../../../core/models/user';
 
 @Component({
   selector: 'app-internship-list',
-  imports: [RouterLink, FormsModule],
+  imports: [RouterLink, FormsModule, DatePipe],
   templateUrl: './internship-list.html',
-  styleUrl: './internship-list.css'
+  styleUrl: './internship-list.css',
+  providers: [SavedInternshipService]
 })
 export class InternshipList implements OnInit {
 
-  internships    = signal<InternshipResponse[]>([]);
-  loading        = signal(true);
-  currentPage    = signal(0);
-  totalPages     = signal(0);
-  totalElements  = signal(0);
-  pages          = signal<number[]>([]);
+  internships        = signal<InternshipResponse[]>([]);
+  loading            = signal(true);
+  currentPage        = signal(0);
+  totalPages         = signal(0);
+  totalElements      = signal(0);
+  pages              = signal<number[]>([]);
+  selectedInternship = signal<InternshipResponse | null>(null);
+  savedIds           = signal<Set<number>>(new Set());
 
   filters: InternshipSearchRequest = {
     keyword: '', sector: '', location: '', remote: undefined, page: 0, size: 9
@@ -26,15 +34,44 @@ export class InternshipList implements OnInit {
 
   constructor(
     private internshipService: InternshipService,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    public authService: AuthService,
+    private seo: SeoService,
+    private savedService: SavedInternshipService
   ) {}
 
   ngOnInit() {
+    this.seo.setPage('Offres de stage', 'Trouvez votre stage idéal parmi 500+ offres en Belgique.');
     this.route.queryParams.subscribe(params => {
       if (params['keyword'])  this.filters.keyword  = params['keyword'];
       if (params['location']) this.filters.location = params['location'];
       this.loadInternships();
     });
+    if (this.authService.currentRole() === 'STUDENT') {
+      this.loadSaved();
+    }
+  }
+
+  loadSaved() {
+    this.savedService.getSaved(0, 100).subscribe({
+      next: (res: PageResponse<InternshipResponse>) => {
+        const ids = new Set<number>(res.content.map((i: InternshipResponse) => i.id));
+        this.savedIds.set(ids);
+      }
+    });
+  }
+
+  toggleSave(id: number, event: Event) {
+    event.stopPropagation();
+    if (this.savedIds().has(id)) {
+      this.savedService.unsave(id).subscribe(() => {
+        this.savedIds.update(s => { const n = new Set(s); n.delete(id); return n; });
+      });
+    } else {
+      this.savedService.save(id).subscribe(() => {
+        this.savedIds.update(s => new Set(s).add(id));
+      });
+    }
   }
 
   loadInternships() {
@@ -52,20 +89,19 @@ export class InternshipList implements OnInit {
     });
   }
 
-  applyFilters() {
-    this.filters.page = 0;
-    this.loadInternships();
-  }
+  openDetail(internship: InternshipResponse) { this.selectedInternship.set(internship); }
+  closeDetail() { this.selectedInternship.set(null); }
 
+  applyFilters() { this.filters.page = 0; this.closeDetail(); this.loadInternships(); }
   resetFilters() {
     this.filters = { keyword: '', sector: '', location: '', remote: undefined, page: 0, size: 9 };
-    this.loadInternships();
+    this.closeDetail(); this.loadInternships();
   }
 
   goToPage(page: number) {
     if (page < 0 || page >= this.totalPages()) return;
     this.filters.page = page;
-    this.loadInternships();
+    this.closeDetail(); this.loadInternships();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 }

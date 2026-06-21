@@ -3,6 +3,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { DatePipe } from '@angular/common';
 import { ApplicationService } from '../../../core/services/application';
 import { ApplicationResponse } from '../../../core/models/application';
+import { FileUploadService } from '../../../core/services/file-upload';
 
 @Component({
   selector: 'app-application-detail',
@@ -17,7 +18,8 @@ export class ApplicationDetail implements OnInit {
 
   constructor(
     private route: ActivatedRoute,
-    private applicationService: ApplicationService
+    private applicationService: ApplicationService,
+    public fileUploadService: FileUploadService
   ) {}
 
   ngOnInit() {

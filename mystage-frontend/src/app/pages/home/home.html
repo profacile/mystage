@@ -4,15 +4,15 @@
 
 <!-- HERO ÉTUDIANT / visiteur -->
 @if (authService.currentRole() !== 'COMPANY') {
-<section class="bg-gradient-to-br from-blue-600 to-blue-800 text-white py-20 px-4">
-  <div class="max-w-4xl mx-auto text-center">
-    <h1 class="text-4xl md:text-5xl font-bold mb-4">
+<section class="bg-gradient-to-br from-blue-600 to-blue-800 text-white py-28 px-4">
+  <div class="max-w-screen-2xl mx-auto text-center">
+    <h1 class="text-5xl md:text-6xl lg:text-7xl font-bold mb-6">
       Trouve ton stage idéal en Belgique
     </h1>
-    <p class="text-blue-100 text-lg mb-10 max-w-2xl mx-auto">
+    <p class="text-blue-100 text-xl md:text-2xl mb-10 max-w-screen-2xl mx-auto">
       mystage.be connecte les étudiants avec les entreprises belges qui proposent des stages de qualité.
     </p>
-    <div class="bg-white rounded-2xl p-2 flex flex-col md:flex-row gap-2 max-w-2xl mx-auto shadow-lg">
+    <div class="bg-white rounded-2xl p-2 flex flex-col md:flex-row gap-2 max-w-screen-xl mx-auto shadow-lg">
       <input type="text" [(ngModel)]="keyword" placeholder="Titre, mot-clé..."
              class="flex-1 px-4 py-3 text-gray-800 text-sm rounded-xl focus:outline-none"/>
       <input type="text" [(ngModel)]="location" placeholder="Localisation"
@@ -29,7 +29,7 @@
 <!-- HERO ENTREPRISE -->
 @if (authService.currentRole() === 'COMPANY') {
 <section class="bg-gradient-to-br from-purple-700 to-purple-900 text-white py-20 px-4">
-  <div class="max-w-4xl mx-auto text-center">
+  <div class="max-w-screen-2xl mx-auto text-center">
 
     <div class="inline-flex items-center gap-2 bg-purple-600 bg-opacity-50 text-purple-100 text-sm font-medium px-4 py-1.5 rounded-full mb-6">
       <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21"/></svg>
@@ -39,7 +39,7 @@
     <h1 class="text-4xl md:text-5xl font-bold mb-4">
       Trouvez les talents de demain
     </h1>
-    <p class="text-purple-100 text-lg mb-10 max-w-2xl mx-auto">
+    <p class="text-purple-100 text-lg mb-10 max-w-screen-xl mx-auto">
       Publiez vos offres de stage et connectez-vous avec les meilleurs étudiants belges. Simple, rapide, efficace.
     </p>
 
@@ -63,7 +63,7 @@
      STATS
      ═══════════════════════════════════════════════════════ -->
 <section class="bg-white border-b border-gray-100 py-8">
-  <div class="max-w-4xl mx-auto px-4 grid grid-cols-3 gap-4 text-center">
+  <div class="max-w-screen-2xl mx-auto px-4 grid grid-cols-3 gap-4 text-center">
     <div>
       <p class="text-3xl font-bold text-blue-600">500+</p>
       <p class="text-sm text-gray-500 mt-1">Offres de stage</p>
@@ -83,7 +83,7 @@
      SECTION ENTREPRISE — avantages + actions rapides
      ═══════════════════════════════════════════════════════ -->
 @if (authService.currentRole() === 'COMPANY') {
-<section class="max-w-6xl mx-auto px-4 py-12">
+<section class="max-w-screen-2xl mx-auto px-4 py-12">
   <h2 class="text-2xl font-bold text-gray-900 mb-8">Tout ce dont vous avez besoin</h2>
   <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
 
@@ -122,7 +122,7 @@
      DERNIÈRES OFFRES — étudiant / visiteur seulement
      ═══════════════════════════════════════════════════════ -->
 @if (authService.currentRole() !== 'COMPANY') {
-<section class="max-w-6xl mx-auto px-4 py-12">
+<section class="max-w-screen-2xl mx-auto px-4 py-12">
   <div class="flex justify-between items-center mb-6">
     <h2 class="text-2xl font-bold text-gray-900">Dernières offres</h2>
     <a routerLink="/internships" class="text-sm text-blue-600 hover:underline font-medium">

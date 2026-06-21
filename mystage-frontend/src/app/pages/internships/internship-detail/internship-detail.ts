@@ -8,6 +8,7 @@ import { ApplicationService } from '../../../core/services/application';
 import { AuthService } from '../../../core/services/auth';
 import { ToastService } from '../../../core/services/toast';
 import { FileUploadService } from '../../../core/services/file-upload';
+import { SeoService } from '../../../core/services/seo';
 import { extractErrorMessage } from '../../../core/utils/error.utils';
 import { InternshipResponse } from '../../../core/models/internship';
 import { ApplyRequest } from '../../../core/models/application';
@@ -36,7 +37,8 @@ export class InternshipDetail implements OnInit {
     private applicationService: ApplicationService,
     public authService: AuthService,
     private toast: ToastService,
-    private fileUploadService: FileUploadService
+    private fileUploadService: FileUploadService,
+    private seo: SeoService
   ) {}
 
   ngOnInit() {
@@ -44,11 +46,12 @@ export class InternshipDetail implements OnInit {
     this.internshipService.getById(id).subscribe({
       next: (res) => {
         this.internship.set(res);
+        this.seo.setInternship(res.title, res.companyName, res.location);
         this.loading.set(false);
       },
       error: () => this.loading.set(false)
     });
-   if (this.authService.currentRole() === 'STUDENT') {
+    if (this.authService.currentRole() === 'STUDENT') {
       this.applicationService.getMyApplications().subscribe({
         next: (res) => {
           const alreadyApplied = res.content.some(a => a.internshipId === id);
@@ -61,48 +64,25 @@ export class InternshipDetail implements OnInit {
   onCvSelected(event: Event) {
     const file = (event.target as HTMLInputElement).files?.[0];
     if (!file) return;
-    if (file.type !== 'application/pdf') {
-      this.toast.error('Seuls les fichiers PDF sont acceptés');
-      return;
-    }
-    if (file.size > 5 * 1024 * 1024) {
-      this.toast.error('Le fichier ne doit pas dépasser 5MB');
-      return;
-    }
+    if (file.type !== 'application/pdf') { this.toast.error('Seuls les fichiers PDF sont acceptés'); return; }
+    if (file.size > 5 * 1024 * 1024) { this.toast.error('Le fichier ne doit pas dépasser 5MB'); return; }
     this.cvUploading.set(true);
     this.fileUploadService.uploadPdf(file).subscribe({
-      next: (res) => {
-        this.applyForm.cvUrl = res.url;
-        this.cvFileName.set(file.name);
-        this.cvUploading.set(false);
-        this.toast.success('CV uploadé !');
-      },
+      next: (res) => { this.applyForm.cvUrl = res.url; this.cvFileName.set(file.name); this.cvUploading.set(false); this.toast.success('CV uploadé !'); },
       error: () => this.cvUploading.set(false)
     });
   }
 
-  removeCv() {
-    this.applyForm.cvUrl = '';
-    this.cvFileName.set('');
-  }
+  removeCv() { this.applyForm.cvUrl = ''; this.cvFileName.set(''); }
 
   apply() {
     const i = this.internship();
     if (!i) return;
     this.applying.set(true);
     this.errorMessage.set('');
-
     this.applicationService.apply(i.id, this.applyForm).subscribe({
-      next: () => {
-        this.applying.set(false);
-        this.applied.set(true);
-        this.toast.success('Candidature envoyée ! Bonne chance 🎉');
-      },
-      error: (err) => {
-        this.applying.set(false);
-        // ✅ Message backend affiché inline + toast géré par l'intercepteur
-        this.errorMessage.set(extractErrorMessage(err));
-      }
+      next: () => { this.applying.set(false); this.applied.set(true); this.toast.success('Candidature envoyée ! Bonne chance 🎉'); },
+      error: (err) => { this.applying.set(false); this.errorMessage.set(extractErrorMessage(err)); }
     });
   }
 }

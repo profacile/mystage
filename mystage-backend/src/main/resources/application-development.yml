@@ -1,0 +1,34 @@
+spring:
+  config:
+    activate:
+      on-profile: development
+
+  datasource:
+    url: jdbc:postgresql://localhost:5433/mystage
+    username: ${DB_USERNAME:mystage}
+    password: ${DB_PASSWORD:mystage}
+    driver-class-name: org.postgresql.Driver
+
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: ${MAIL_USERNAME}
+    password: ${MAIL_PASSWORD}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+
+server:
+  error:
+    include-message: always
+
+app:
+  frontend-base-url: ${FRONTEND_BASE_URL:http://localhost:4200}
+
+logging:
+  level:
+    be.smc.education.mystage: DEBUG

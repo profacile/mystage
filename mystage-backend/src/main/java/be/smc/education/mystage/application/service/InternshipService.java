@@ -12,7 +12,7 @@ public interface InternshipService {
     PageResponse<InternshipResponse> search(InternshipSearchRequest filters, int page, int size);
 
     /** Détail d'une offre de stage */
-    InternshipResponse getById(Long id);
+    InternshipResponse getById(Long id, Long userId);
 
     /** Toutes les offres de l'entreprise connectée */
     PageResponse<InternshipResponse> getMyInternships(Long userId, int page, int size);

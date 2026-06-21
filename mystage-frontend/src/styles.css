@@ -1,3 +1,18 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  html {
+    font-size: 18px;
+  }
+
+  h1 { font-size: clamp(2.5rem, 5vw, 5rem); }
+  h2 { font-size: clamp(1.75rem, 3vw, 3rem); }
+  h3 { font-size: clamp(1.25rem, 2vw, 2rem); }
+
+  body {
+    font-size: clamp(1rem, 1.2vw, 1.25rem);
+    overflow-x: hidden;
+  }
+}

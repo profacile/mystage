@@ -1,6 +1,6 @@
 <nav class="sticky top-0 z-50 bg-white border-b border-gray-100 shadow-sm">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex items-center justify-between h-16 gap-6">
+  <div class="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16 gap-4">
 
       <!-- Logo -->
       <a routerLink="/" class="flex items-center flex-shrink-0 gap-0.5">
@@ -17,7 +17,7 @@
         }
       </a>
 
-      <!-- Nav links (centre) -->
+      <!-- Nav links centre (desktop) -->
       <div class="hidden md:flex items-center gap-1 flex-1 justify-center">
 
         @if (!authService.isLoggedIn()) {
@@ -72,16 +72,14 @@
 
       </div>
 
-      <!-- Right side -->
+      <!-- Right side (desktop) -->
       <div class="flex items-center gap-2.5 flex-shrink-0">
 
+        <!-- NON CONNECTÉ -->
         @if (!authService.isLoggedIn()) {
-
-        <!-- Référence fantôme sur /company pour détecter si on est dans l'espace entreprise -->
-        <span routerLink="/company/login" #companyLink="routerLinkActive" routerLinkActive
+        <span routerLink="/company" #companyLink="routerLinkActive" routerLinkActive
               [routerLinkActiveOptions]="{exact: false}" class="hidden"></span>
 
-        <!-- Espace étudiant : visible seulement sur /company/* -->
         @if (companyLink.isActive) {
         <a routerLink="/login"
            class="hidden sm:flex items-center gap-1.5 text-sm font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 px-4 py-2 rounded-xl transition-colors">
@@ -91,7 +89,6 @@
           Espace étudiant
         </a>
         } @else {
-        <!-- Espace entreprise : visible sur toutes les autres routes -->
         <a routerLink="/company/login"
            class="hidden sm:flex items-center gap-1.5 text-sm font-semibold text-purple-700 bg-purple-50 hover:bg-purple-100 border border-purple-200 px-4 py-2 rounded-xl transition-colors">
           <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
@@ -102,19 +99,31 @@
         }
 
         <div class="hidden sm:block w-px h-6 bg-gray-200"></div>
+
+        @if (companyLink.isActive) {
+        <a routerLink="/company/login"
+           class="hidden sm:block text-sm font-medium text-gray-600 hover:text-purple-600 transition-colors px-3 py-2">
+          Connexion
+        </a>
+        <a routerLink="/company/register"
+           class="hidden sm:block text-sm font-semibold text-white bg-purple-600 hover:bg-purple-700 transition-colors px-4 py-2 rounded-lg">
+          S'inscrire
+        </a>
+        } @else {
         <a routerLink="/login"
-           class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors px-3 py-2">
+           class="hidden sm:block text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors px-3 py-2">
           Connexion
         </a>
         <a routerLink="/register"
-           class="text-sm font-semibold text-white bg-gray-900 hover:bg-gray-700 transition-colors px-4 py-2 rounded-lg">
+           class="hidden sm:block text-sm font-semibold text-white bg-gray-900 hover:bg-gray-700 transition-colors px-4 py-2 rounded-lg">
           S'inscrire
         </a>
         }
+        }
 
-        <!-- Connecté -->
+        <!-- CONNECTÉ avatar dropdown -->
         @if (authService.isLoggedIn()) {
-        <div class="relative">
+        <div class="relative hidden md:block">
           <button (click)="toggleDropdown()"
                   class="flex items-center gap-2 px-2.5 py-1.5 rounded-xl hover:bg-gray-50 transition-colors">
             <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold text-white flex-shrink-0"
@@ -135,7 +144,6 @@
           @if (dropdownOpen()) {
           <div class="absolute right-0 mt-2 w-56 bg-white border border-gray-200 rounded-2xl shadow-xl py-1 z-50"
                (mouseleave)="closeDropdown()">
-
             <div class="px-4 py-3 border-b border-gray-100">
               <p class="text-sm font-semibold text-gray-900 truncate">{{ authService.currentName() }}</p>
               <p class="text-xs text-gray-400 mt-0.5">
@@ -145,63 +153,178 @@
             </div>
 
             @if (authService.currentRole() === 'STUDENT') {
-            <a routerLink="/profile" (click)="closeDropdown()"
-               class="flex items-center gap-2.5 px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors no-underline">
+            <a routerLink="/profile" (click)="closeDropdown()" class="flex items-center gap-2.5 px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors no-underline">
               <svg class="w-4 h-4 text-gray-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/></svg>
               Mon profil
             </a>
-            <a routerLink="/my-applications" (click)="closeDropdown()"
-               class="flex items-center gap-2.5 px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors no-underline">
+            <a routerLink="/my-applications" (click)="closeDropdown()" class="flex items-center gap-2.5 px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors no-underline">
               <svg class="w-4 h-4 text-gray-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25z"/></svg>
               Mes candidatures
             </a>
-            <a routerLink="/internships" (click)="closeDropdown()"
-               class="flex items-center gap-2.5 px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors no-underline">
+            <a routerLink="/internships" (click)="closeDropdown()" class="flex items-center gap-2.5 px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors no-underline">
               <svg class="w-4 h-4 text-gray-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 15.803 7.5 7.5 0 0015.803 15.803z"/></svg>
               Offres de stage
             </a>
             }
 
             @if (authService.currentRole() === 'COMPANY') {
-            <a routerLink="/company/profile" (click)="closeDropdown()"
-               class="flex items-center gap-2.5 px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors no-underline">
+            <a routerLink="/company/profile" (click)="closeDropdown()" class="flex items-center gap-2.5 px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors no-underline">
               <svg class="w-4 h-4 text-gray-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21"/></svg>
               Mon profil entreprise
             </a>
-            <a routerLink="/company/internships" (click)="closeDropdown()"
-               class="flex items-center gap-2.5 px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors no-underline">
+            <a routerLink="/company/internships" (click)="closeDropdown()" class="flex items-center gap-2.5 px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors no-underline">
               <svg class="w-4 h-4 text-gray-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25z"/></svg>
               Mes offres publiées
             </a>
             }
 
             @if (authService.currentRole() === 'ADMIN') {
-            <a routerLink="/admin" (click)="closeDropdown()"
-               class="flex items-center gap-2.5 px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors no-underline">
+            <a routerLink="/admin" (click)="closeDropdown()" class="flex items-center gap-2.5 px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors no-underline">
               <svg class="w-4 h-4 text-gray-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"/></svg>
               Dashboard
             </a>
-            <a routerLink="/admin/users" (click)="closeDropdown()"
-               class="flex items-center gap-2.5 px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors no-underline">
+            <a routerLink="/admin/users" (click)="closeDropdown()" class="flex items-center gap-2.5 px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors no-underline">
               <svg class="w-4 h-4 text-gray-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z"/></svg>
               Utilisateurs
             </a>
             }
 
             <div class="border-t border-gray-100 mt-1 pt-1">
-              <button (click)="logout()"
-                      class="flex items-center gap-2.5 w-full px-4 py-2.5 text-sm font-medium text-red-500 hover:bg-red-50 hover:text-red-600 transition-colors">
+              <button (click)="logout()" class="flex items-center gap-2.5 w-full px-4 py-2.5 text-sm font-medium text-red-500 hover:bg-red-50 hover:text-red-600 transition-colors">
                 <svg class="w-4 h-4 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9"/></svg>
                 Déconnexion
               </button>
             </div>
-
           </div>
           }
         </div>
         }
 
+        <!-- Bouton hamburger (mobile uniquement) -->
+        <button (click)="toggleMobile()"
+                class="md:hidden flex items-center justify-center w-9 h-9 rounded-lg hover:bg-gray-100 transition-colors">
+          @if (mobileOpen()) {
+          <svg class="w-5 h-5 text-gray-700" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+          } @else {
+          <svg class="w-5 h-5 text-gray-700" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/>
+          </svg>
+          }
+        </button>
+
       </div>
     </div>
   </div>
+
+  <!-- Menu mobile -->
+  @if (mobileOpen()) {
+  <div class="md:hidden border-t border-gray-100 bg-white px-4 py-4 space-y-1">
+
+    <!-- Liens selon rôle -->
+    @if (!authService.isLoggedIn()) {
+    <a routerLink="/internships" (click)="closeMobile()"
+       class="flex items-center gap-2 px-3 py-3 rounded-xl text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 transition-colors">
+      <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+      Offres de stage
+    </a>
+    }
+
+    @if (authService.currentRole() === 'STUDENT') {
+    <a routerLink="/internships" (click)="closeMobile()"
+       class="flex items-center gap-2 px-3 py-3 rounded-xl text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 transition-colors">
+      Offres de stage
+    </a>
+    <a routerLink="/my-applications" (click)="closeMobile()"
+       class="flex items-center gap-2 px-3 py-3 rounded-xl text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+      Mes candidatures
+    </a>
+    <a routerLink="/profile" (click)="closeMobile()"
+       class="flex items-center gap-2 px-3 py-3 rounded-xl text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+      Mon profil
+    </a>
+    }
+
+    @if (authService.currentRole() === 'COMPANY') {
+    <a routerLink="/company/internships" (click)="closeMobile()"
+       class="flex items-center gap-2 px-3 py-3 rounded-xl text-sm font-medium text-gray-700 hover:bg-purple-50 hover:text-purple-600 transition-colors">
+      Mes offres
+    </a>
+    <a routerLink="/company/profile" (click)="closeMobile()"
+       class="flex items-center gap-2 px-3 py-3 rounded-xl text-sm font-medium text-gray-700 hover:bg-purple-50 hover:text-purple-600 transition-colors">
+      Mon profil entreprise
+    </a>
+    }
+
+    @if (authService.currentRole() === 'ADMIN') {
+    <a routerLink="/admin" (click)="closeMobile()"
+       class="flex items-center gap-2 px-3 py-3 rounded-xl text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+      Dashboard
+    </a>
+    <a routerLink="/admin/users" (click)="closeMobile()"
+       class="flex items-center gap-2 px-3 py-3 rounded-xl text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+      Utilisateurs
+    </a>
+    }
+
+    <div class="border-t border-gray-100 pt-3 mt-3">
+
+      <!-- Non connecté -->
+      @if (!authService.isLoggedIn()) {
+      <span routerLink="/company" #companyLinkMobile="routerLinkActive" routerLinkActive
+            [routerLinkActiveOptions]="{exact: false}" class="hidden"></span>
+
+      @if (companyLinkMobile.isActive) {
+      <a routerLink="/login" (click)="closeMobile()"
+         class="block px-3 py-3 rounded-xl text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+        Connexion étudiant
+      </a>
+      <a routerLink="/company/register" (click)="closeMobile()"
+         class="block mt-1 px-3 py-3 rounded-xl text-sm font-semibold text-white bg-purple-600 hover:bg-purple-700 transition-colors text-center">
+        S'inscrire — Espace entreprise
+      </a>
+      } @else {
+      <a routerLink="/login" (click)="closeMobile()"
+         class="block px-3 py-3 rounded-xl text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+        Connexion
+      </a>
+      <a routerLink="/register" (click)="closeMobile()"
+         class="block mt-1 px-3 py-3 rounded-xl text-sm font-semibold text-white bg-gray-900 hover:bg-gray-700 transition-colors text-center">
+        S'inscrire
+      </a>
+      <a routerLink="/company/login" (click)="closeMobile()"
+         class="block mt-1 px-3 py-3 rounded-xl text-sm font-semibold text-purple-700 bg-purple-50 hover:bg-purple-100 transition-colors text-center">
+        Espace entreprise
+      </a>
+      }
+      }
+
+      <!-- Connecté -->
+      @if (authService.isLoggedIn()) {
+      <div class="flex items-center gap-3 px-3 py-3 mb-2">
+        <div class="w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold text-white flex-shrink-0"
+             [class]="authService.currentRole() === 'COMPANY' ? 'bg-purple-600' :
+                          authService.currentRole() === 'ADMIN'   ? 'bg-red-600'    : 'bg-blue-600'">
+          {{ getInitials() }}
+        </div>
+        <div>
+          <p class="text-sm font-semibold text-gray-900">{{ authService.currentName() }}</p>
+          <p class="text-xs text-gray-400">
+            {{ authService.currentRole() === 'COMPANY' ? 'Entreprise' :
+            authService.currentRole() === 'ADMIN'   ? 'Administrateur' : 'Étudiant' }}
+          </p>
+        </div>
+      </div>
+      <button (click)="logout()"
+              class="w-full flex items-center gap-2 px-3 py-3 rounded-xl text-sm font-medium text-red-500 hover:bg-red-50 transition-colors">
+        <svg class="w-4 h-4 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9"/></svg>
+        Déconnexion
+      </button>
+      }
+
+    </div>
+  </div>
+  }
+
 </nav>

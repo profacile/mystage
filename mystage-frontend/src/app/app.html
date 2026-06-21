@@ -1,6 +1,8 @@
-<app-navbar />
-<main class="min-h-screen bg-gray-50">
-  <router-outlet />
-</main>
-<app-footer />
+<div class="min-h-screen flex flex-col">
+  <app-navbar />
+  <main class="flex-1">
+    <router-outlet />
+  </main>
+  <app-footer />
+</div>
 <app-toast />

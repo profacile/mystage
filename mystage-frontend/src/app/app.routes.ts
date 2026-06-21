@@ -15,6 +15,14 @@ export const routes: Routes = [
     path: 'register',
     loadComponent: () => import('./pages/auth/register/register').then(m => m.Register)
   },
+  {
+    path: 'forgot-password',
+    loadComponent: () => import('./pages/auth/forgot-password/forgot-password').then(m => m.ForgotPassword)
+  },
+  {
+    path: 'reset-password',
+    loadComponent: () => import('./pages/auth/reset-password/reset-password').then(m => m.ResetPassword)
+  },
   // ── Auth entreprise ────────────────────────────────────────────
   {
     path: 'company/login',
@@ -75,6 +83,19 @@ export const routes: Routes = [
     path: 'admin/users',
     canActivate: [authGuard, roleGuard(['ADMIN'])],
     loadComponent: () => import('./pages/admin/user-list/user-list').then(m => m.UserList)
+  },
+  // ── Pages légales ──────────────────────────────────────────────
+  {
+    path: 'mentions-legales',
+    loadComponent: () => import('./pages/legal/mentions-legales/mentions-legales').then(m => m.MentionsLegales)
+  },
+  {
+    path: 'confidentialite',
+    loadComponent: () => import('./pages/legal/confidentialite/confidentialite').then(m => m.Confidentialite)
+  },
+  {
+    path: 'cgu',
+    loadComponent: () => import('./pages/legal/cgu/cgu').then(m => m.Cgu)
   },
   // ── 404 ────────────────────────────────────────────────────────
   {

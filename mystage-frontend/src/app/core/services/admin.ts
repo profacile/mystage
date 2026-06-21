@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { PageResponse } from '../models/user';
+import { environment } from '../../../environments/environment';
 
 export interface UserResponse {
   id: number;
@@ -18,7 +19,7 @@ export interface UpdateUserRequest {
 @Injectable({ providedIn: 'root' })
 export class AdminService {
 
-  private readonly API = 'http://localhost:8080/api/v1/users';
+  private readonly API = `${environment.apiBaseUrl}/users`;
 
   constructor(private http: HttpClient) {}
 

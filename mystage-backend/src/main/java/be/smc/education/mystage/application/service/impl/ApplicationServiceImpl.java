@@ -90,6 +90,10 @@ public class ApplicationServiceImpl implements ApplicationService {
                 .orElseThrow(() -> new ResourceNotFoundException(
                         "Stage non trouvé avec l'ID: " + internshipId));
 
+        if (!isOwnedByCompanyUser(internship, userId)) {
+            throw new ResourceNotFoundException("Stage non trouvé avec l'ID: " + internshipId);
+        }
+
         Pageable pageable = PageRequest.of(page, size);
         return PageResponse.from(
                 applicationRepository.findByInternshipId(internship.getId(), pageable)
@@ -102,6 +106,13 @@ public class ApplicationServiceImpl implements ApplicationService {
         Application application = applicationRepository.findById(applicationId)
                 .orElseThrow(() -> new ResourceNotFoundException(
                         "Candidature non trouvée avec l'ID: " + applicationId));
+
+        if (!isOwnedByStudentUser(application, userId)
+                && !isOwnedByCompanyUser(application.getInternship(), userId)) {
+            throw new ResourceNotFoundException(
+                    "Candidature non trouvée avec l'ID: " + applicationId);
+        }
+
         return applicationMapper.toResponse(application);
     }
 
@@ -111,6 +122,11 @@ public class ApplicationServiceImpl implements ApplicationService {
         Application application = applicationRepository.findById(applicationId)
                 .orElseThrow(() -> new ResourceNotFoundException(
                         "Candidature non trouvée avec l'ID: " + applicationId));
+
+        if (!isOwnedByCompanyUser(application.getInternship(), userId)) {
+            throw new ResourceNotFoundException(
+                    "Candidature non trouvée avec l'ID: " + applicationId);
+        }
 
         application.setStatus(newStatus);
         Application saved = applicationRepository.save(application);
@@ -137,10 +153,23 @@ public class ApplicationServiceImpl implements ApplicationService {
                 .orElseThrow(() -> new ResourceNotFoundException(
                         "Candidature non trouvée avec l'ID: " + applicationId));
 
+        if (!isOwnedByStudentUser(application, userId)) {
+            throw new ResourceNotFoundException(
+                    "Candidature non trouvée avec l'ID: " + applicationId);
+        }
+
         if (application.getStatus() != ApplicationStatus.PENDING) {
             throw new IllegalStateException("Seule une candidature en attente peut être retirée");
         }
 
         applicationRepository.delete(application);
+    }
+
+    private boolean isOwnedByStudentUser(Application application, Long userId) {
+        return application.getStudent().getUser().getId().equals(userId);
+    }
+
+    private boolean isOwnedByCompanyUser(Internship internship, Long userId) {
+        return internship.getCompany().getUser().getId().equals(userId);
     }
 }

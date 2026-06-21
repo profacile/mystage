@@ -1,4 +1,4 @@
-<div class="max-w-6xl mx-auto px-4 py-10">
+<div class="max-w-screen-2xl mx-auto px-4 py-10">
 
   <!-- Header -->
   <div class="mb-8">
@@ -49,49 +49,184 @@
   </div>
   }
 
-  <!-- Grid -->
-  @if (!loading()) {
-  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-    @for (internship of internships(); track internship.id) {
-    <a [routerLink]="['/internships', internship.id]"
-       class="bg-white border border-gray-200 rounded-xl p-5 hover:shadow-md hover:border-blue-200 transition-all block">
+  <!-- Layout : liste + panneau latéral -->
+  @if (!loading() && internships().length > 0) {
+  <div class="flex gap-6 items-start">
 
-      <div class="flex items-center gap-2 mb-3">
-        <div class="w-9 h-9 bg-blue-100 rounded-lg flex items-center justify-center text-blue-600 font-bold text-sm">
-          {{ internship.companyName.charAt(0) }}
+    <!-- Grille offres -->
+    <div [class]="selectedInternship()
+          ? 'w-full md:w-1/2 grid grid-cols-1 gap-3'
+          : 'w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4'">
+
+      @for (internship of internships(); track internship.id) {
+      <div class="bg-white border rounded-xl p-5 transition-all cursor-pointer relative"
+           [class]="selectedInternship()?.id === internship.id
+                   ? 'border-blue-400 shadow-md'
+                   : 'border-gray-200 hover:shadow-md hover:border-blue-200'"
+           (click)="openDetail(internship)">
+
+        <!-- Bouton favori -->
+        @if (authService.currentRole() === 'STUDENT') {
+        <button (click)="toggleSave(internship.id, $event)"
+                class="absolute top-3 right-3 w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100 transition-colors z-10"
+                [title]="savedIds().has(internship.id) ? 'Retirer des favoris' : 'Sauvegarder'">
+          @if (savedIds().has(internship.id)) {
+          <svg class="w-5 h-5 text-red-500" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+          } @else {
+          <svg class="w-5 h-5 text-gray-400 hover:text-red-400" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/>
+          </svg>
+          }
+        </button>
+        }
+
+        <div class="flex items-center gap-2 mb-3">
+          <div class="w-9 h-9 bg-blue-100 rounded-lg flex items-center justify-center text-blue-600 font-bold text-sm flex-shrink-0">
+            {{ internship.companyName.charAt(0) }}
+          </div>
+          <div>
+            <p class="text-sm font-medium text-gray-700">{{ internship.companyName }}</p>
+            @if (internship.sector) {
+            <p class="text-xs text-gray-400">{{ internship.sector }}</p>
+            }
+          </div>
         </div>
-        <div>
-          <p class="text-sm font-medium text-gray-700">{{ internship.companyName }}</p>
-          @if (internship.sector) {
-          <p class="text-xs text-gray-400">{{ internship.sector }}</p>
+
+        <h3 class="font-semibold text-gray-900 mb-2 line-clamp-2 pr-8">{{ internship.title }}</h3>
+        <p class="text-sm text-gray-500 line-clamp-2 mb-3">{{ internship.description }}</p>
+
+        <div class="flex flex-wrap gap-2">
+          @if (internship.location) {
+          <span class="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded-full">
+                  📍 {{ internship.location }}
+                </span>
+          }
+          <span class="text-xs px-2 py-1 rounded-full"
+                [class]="internship.remote === 'FULL'   ? 'bg-green-100 text-green-700' :
+                             internship.remote === 'HYBRID' ? 'bg-amber-100 text-amber-700' :
+                             'bg-gray-100 text-gray-600'">
+                {{ internship.remote === 'FULL' ? '🏠 Full remote' :
+                   internship.remote === 'HYBRID' ? '🔀 Hybride' : '🏢 Présentiel' }}
+              </span>
+          @if (internship.durationWeeks) {
+          <span class="text-xs bg-purple-50 text-purple-600 px-2 py-1 rounded-full">
+                  ⏱ {{ internship.durationWeeks }} semaines
+                </span>
           }
         </div>
       </div>
+      }
+    </div>
 
-      <h3 class="font-semibold text-gray-900 mb-3 line-clamp-2">{{ internship.title }}</h3>
-      <p class="text-sm text-gray-500 line-clamp-2 mb-3">{{ internship.description }}</p>
+    <!-- Panneau détail -->
+    @if (selectedInternship()) {
+    <div class="hidden md:block w-1/2 sticky top-20">
+      <div class="bg-white border border-gray-200 rounded-2xl p-6 overflow-y-auto max-h-[calc(100vh-120px)]">
 
-      <div class="flex flex-wrap gap-2">
-        @if (internship.location) {
-        <span class="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded-full">
-                📍 {{ internship.location }}
+        <div class="flex items-start justify-between mb-5">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center text-blue-600 font-bold text-lg flex-shrink-0">
+              {{ selectedInternship()!.companyName.charAt(0) }}
+            </div>
+            <div>
+              <h2 class="text-xl font-bold text-gray-900">{{ selectedInternship()!.title }}</h2>
+              <p class="text-sm text-gray-500">{{ selectedInternship()!.companyName }}</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            @if (authService.currentRole() === 'STUDENT') {
+            <button (click)="toggleSave(selectedInternship()!.id, $event)"
+                    class="w-9 h-9 flex items-center justify-center rounded-full hover:bg-gray-100 transition-colors"
+                    [title]="savedIds().has(selectedInternship()!.id) ? 'Retirer des favoris' : 'Sauvegarder'">
+              @if (savedIds().has(selectedInternship()!.id)) {
+              <svg class="w-5 h-5 text-red-500" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+              } @else {
+              <svg class="w-5 h-5 text-gray-400 hover:text-red-400" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/>
+              </svg>
+              }
+            </button>
+            }
+            <button (click)="closeDetail()"
+                    class="text-gray-400 hover:text-gray-600 transition-colors text-lg font-bold">✕</button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2 mb-5">
+          @if (selectedInternship()!.location) {
+          <span class="text-xs bg-gray-100 text-gray-600 px-3 py-1.5 rounded-full">
+                  📍 {{ selectedInternship()!.location }}
+                </span>
+          }
+          <span class="text-xs px-3 py-1.5 rounded-full"
+                [class]="selectedInternship()!.remote === 'FULL'   ? 'bg-green-100 text-green-700' :
+                             selectedInternship()!.remote === 'HYBRID' ? 'bg-amber-100 text-amber-700' :
+                             'bg-gray-100 text-gray-600'">
+                {{ selectedInternship()!.remote === 'FULL' ? '🏠 Full remote' :
+                   selectedInternship()!.remote === 'HYBRID' ? '🔀 Hybride' : '🏢 Présentiel' }}
               </span>
+          @if (selectedInternship()!.sector) {
+          <span class="text-xs bg-blue-50 text-blue-600 px-3 py-1.5 rounded-full">
+                  {{ selectedInternship()!.sector }}
+                </span>
+          }
+          @if (selectedInternship()!.durationWeeks) {
+          <span class="text-xs bg-purple-50 text-purple-600 px-3 py-1.5 rounded-full">
+                  ⏱ {{ selectedInternship()!.durationWeeks }} semaines
+                </span>
+          }
+          @if (selectedInternship()!.startDate) {
+          <span class="text-xs bg-gray-100 text-gray-600 px-3 py-1.5 rounded-full">
+                  📅 Début : {{ selectedInternship()!.startDate | date:'dd/MM/yyyy' }}
+                </span>
+          }
+        </div>
+
+        <div class="mb-5">
+          <p class="text-xs font-semibold text-gray-400 uppercase mb-2">Description</p>
+          <p class="text-sm text-gray-600 leading-relaxed whitespace-pre-line">
+            {{ selectedInternship()!.description }}
+          </p>
+        </div>
+
+        @if (selectedInternship()!.requiredSkills && selectedInternship()!.requiredSkills.length > 0) {
+        <div class="mb-5">
+          <p class="text-xs font-semibold text-gray-400 uppercase mb-2">Compétences requises</p>
+          <div class="flex flex-wrap gap-2">
+            @for (skill of selectedInternship()!.requiredSkills; track skill) {
+            <span class="bg-blue-50 text-blue-700 px-2.5 py-1 rounded-full text-xs font-medium">{{ skill }}</span>
+            }
+          </div>
+        </div>
         }
-        <span class="text-xs px-2 py-1 rounded-full"
-              [class]="internship.remote === 'FULL'   ? 'bg-green-100 text-green-700' :
-                       internship.remote === 'HYBRID' ? 'bg-amber-100 text-amber-700' :
-                       'bg-gray-100 text-gray-600'">
-              {{ internship.remote === 'FULL'   ? '🏠 Full remote' :
-                 internship.remote === 'HYBRID' ? '🔀 Hybride' : '🏢 Présentiel' }}
-            </span>
-        @if (internship.durationWeeks) {
-        <span class="text-xs bg-purple-50 text-purple-600 px-2 py-1 rounded-full">
-                ⏱ {{ internship.durationWeeks }} semaines
-              </span>
-        }
+
+        <div class="border-t border-gray-100 pt-4 mt-4 flex gap-3">
+          <a [routerLink]="['/internships', selectedInternship()!.id]"
+             class="flex-1 text-center text-sm font-medium text-blue-600 border border-blue-200 hover:bg-blue-50 px-4 py-2.5 rounded-xl transition-colors">
+            Voir la page complète
+          </a>
+          @if (authService.currentRole() === 'STUDENT') {
+          <a [routerLink]="['/internships', selectedInternship()!.id]"
+             class="flex-1 text-center text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 px-4 py-2.5 rounded-xl transition-colors">
+            Postuler
+          </a>
+          }
+          @if (!authService.isLoggedIn()) {
+          <a routerLink="/login"
+             class="flex-1 text-center text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 px-4 py-2.5 rounded-xl transition-colors">
+            Se connecter pour postuler
+          </a>
+          }
+        </div>
+
       </div>
-    </a>
+    </div>
     }
+
   </div>
   }
 
@@ -105,8 +240,8 @@
     @for (p of pages(); track p) {
     <button (click)="goToPage(p)"
             [class]="p === currentPage()
-            ? 'px-4 py-2 rounded-lg text-sm bg-blue-600 text-white font-medium'
-            : 'px-4 py-2 rounded-lg text-sm border border-gray-200 hover:bg-gray-50 transition-colors'">
+                    ? 'px-4 py-2 rounded-lg text-sm bg-blue-600 text-white font-medium'
+                    : 'px-4 py-2 rounded-lg text-sm border border-gray-200 hover:bg-gray-50 transition-colors'">
       {{ p + 1 }}
     </button>
     }

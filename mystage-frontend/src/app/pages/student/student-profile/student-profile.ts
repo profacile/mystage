@@ -5,6 +5,8 @@ import { forkJoin } from 'rxjs';
 import { StudentService } from '../../../core/services/student';
 import { ApplicationService } from '../../../core/services/application';
 import { ToastService } from '../../../core/services/toast';
+import { SeoService } from '../../../core/services/seo';
+import { FileUploadService } from '../../../core/services/file-upload';
 import { StudentResponse, UpdateStudentRequest } from '../../../core/models/student';
 import { ApplicationResponse } from '../../../core/models/application';
 
@@ -28,10 +30,13 @@ export class StudentProfile implements OnInit {
   constructor(
     private studentService: StudentService,
     private applicationService: ApplicationService,
-    private toast: ToastService
+    private toast: ToastService,
+    public fileUploadService: FileUploadService,
+    private seo: SeoService
   ) {}
 
   ngOnInit() {
+    this.seo.setPage('Mon profil');
     forkJoin({
       profile:      this.studentService.getMyProfile(),
       applications: this.applicationService.getMyApplications()
@@ -55,14 +60,10 @@ export class StudentProfile implements OnInit {
 
   initForm(p: StudentResponse) {
     this.form = {
-      firstName:      p.firstName,
-      lastName:       p.lastName,
-      school:         p.school,
-      fieldOfStudy:   p.fieldOfStudy,
-      graduationYear: p.graduationYear,
-      bio:            p.bio,
-      cvUrl:          p.cvUrl,
-      skills:         [...p.skills]
+      firstName: p.firstName, lastName: p.lastName,
+      school: p.school, fieldOfStudy: p.fieldOfStudy,
+      graduationYear: p.graduationYear, bio: p.bio,
+      cvUrl: p.cvUrl, skills: [...p.skills]
     };
     this.skillsInput = p.skills.join(', ');
   }
@@ -70,7 +71,6 @@ export class StudentProfile implements OnInit {
   saveProfile() {
     this.saving.set(true);
     this.form.skills = this.skillsInput.split(',').map(s => s.trim()).filter(s => s);
-
     this.studentService.updateProfile(this.form).subscribe({
       next: (res) => {
         this.profile.set(res);
@@ -79,10 +79,7 @@ export class StudentProfile implements OnInit {
         this.successMessage.set('Profil mis à jour !');
         this.toast.success('Profil mis à jour !');
       },
-      error: () => {
-        this.saving.set(false);
-        this.toast.error('Erreur lors de la mise à jour');
-      }
+      error: () => { this.saving.set(false); this.toast.error('Erreur lors de la mise à jour'); }
     });
   }
 }

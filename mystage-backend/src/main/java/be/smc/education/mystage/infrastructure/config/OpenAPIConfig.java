@@ -7,21 +7,14 @@ import io.swagger.v3.oas.models.info.Info;
 import io.swagger.v3.oas.models.info.License;
 import io.swagger.v3.oas.models.security.SecurityRequirement;
 import io.swagger.v3.oas.models.security.SecurityScheme;
-import io.swagger.v3.oas.models.servers.Server;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-
-import java.util.List;
 
 @Configuration
 public class OpenAPIConfig {
 
     @Bean
     public OpenAPI myStageAPI() {
-        Server devServer = new Server();
-        devServer.setUrl("http://localhost:8080");
-        devServer.setDescription("Development server");
-
         Contact contact = new Contact();
         contact.setEmail("contact@profacile.be");
         contact.setName("Profacile SRL");
@@ -47,7 +40,6 @@ public class OpenAPIConfig {
 
         return new OpenAPI()
                 .info(info)
-                .servers(List.of(devServer))
                 .components(new Components().addSecuritySchemes("bearerAuth", bearerScheme))
                 .addSecurityItem(new SecurityRequirement().addList("bearerAuth"));
     }

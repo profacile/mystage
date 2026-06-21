@@ -7,11 +7,12 @@ import {
   InternshipSearchRequest
 } from '../models/internship';
 import { PageResponse } from '../models/user';
+import { environment } from '../../../environments/environment';
 
 @Injectable({ providedIn: 'root' })
 export class InternshipService {
 
-  private readonly API = 'http://localhost:8080/api/v1/internships';
+  private readonly API = `${environment.apiBaseUrl}/internships`;
 
   constructor(private http: HttpClient) {}
 

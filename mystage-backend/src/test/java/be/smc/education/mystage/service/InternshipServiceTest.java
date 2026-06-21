@@ -96,8 +96,52 @@ class InternshipServiceTest {
     void getById_notFound_throwsException() {
         when(internshipRepository.findById(99L)).thenReturn(Optional.empty());
 
-        assertThatThrownBy(() -> internshipService.getById(99L))
+        assertThatThrownBy(() -> internshipService.getById(99L, null))
                 .isInstanceOf(ResourceNotFoundException.class);
+    }
+
+    @Test
+    void getById_publishedInternship_isPublic() {
+        Internship internship = buildInternship(
+                1L, buildCompany(1L, 10L), InternshipStatus.PUBLISHED);
+        when(internshipRepository.findById(1L)).thenReturn(Optional.of(internship));
+
+        internshipService.getById(1L, null);
+
+        verify(internshipMapper).toResponse(internship);
+    }
+
+    @Test
+    void getById_draftInternship_isHiddenFromPublic() {
+        Internship internship = buildInternship(
+                1L, buildCompany(1L, 10L), InternshipStatus.DRAFT);
+        when(internshipRepository.findById(1L)).thenReturn(Optional.of(internship));
+
+        assertThatThrownBy(() -> internshipService.getById(1L, null))
+                .isInstanceOf(ResourceNotFoundException.class);
+
+        verify(internshipMapper, never()).toResponse(internship);
+    }
+
+    @Test
+    void getById_closedInternship_isHiddenFromAnotherCompany() {
+        Internship internship = buildInternship(
+                1L, buildCompany(1L, 10L), InternshipStatus.CLOSED);
+        when(internshipRepository.findById(1L)).thenReturn(Optional.of(internship));
+
+        assertThatThrownBy(() -> internshipService.getById(1L, 99L))
+                .isInstanceOf(ResourceNotFoundException.class);
+    }
+
+    @Test
+    void getById_nonPublishedInternship_isVisibleToOwner() {
+        Internship internship = buildInternship(
+                1L, buildCompany(1L, 10L), InternshipStatus.DRAFT);
+        when(internshipRepository.findById(1L)).thenReturn(Optional.of(internship));
+
+        internshipService.getById(1L, 10L);
+
+        verify(internshipMapper).toResponse(internship);
     }
 
     // ── Helpers ─────────────────────────────

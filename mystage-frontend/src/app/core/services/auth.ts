@@ -9,11 +9,12 @@ import {
   RegisterCompanyRequest
 } from '../models/auth';
 import { Role } from '../models/user';
+import { environment } from '../../../environments/environment';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
 
-  private readonly API       = 'http://localhost:8080/api/v1/auth';
+  private readonly API       = `${environment.apiBaseUrl}/auth`;
   private readonly TOKEN_KEY = 'access_token';
   private readonly ROLE_KEY  = 'role';
   private readonly NAME_KEY  = 'display_name';
@@ -56,6 +57,15 @@ export class AuthService {
       tap(res => this.saveSession(res))
     );
   }
+
+forgotPassword(email: string) {
+  return this.http.post(`${this.API}/forgot-password`, { email });
+}
+
+resetPassword(token: string, newPassword: string) {
+  return this.http.post(`${this.API}/reset-password`, { token, newPassword });
+}
+
 
   logout() {
     localStorage.removeItem(this.TOKEN_KEY);

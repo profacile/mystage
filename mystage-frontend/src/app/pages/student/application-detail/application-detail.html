@@ -1,4 +1,4 @@
-<div class="max-w-3xl mx-auto px-4 py-10">
+<div class="max-w-screen-2xl mx-auto px-4 py-10">
 
   <a routerLink="/my-applications"
      class="text-sm text-gray-400 hover:text-gray-600 transition-colors mb-6 inline-block">
@@ -46,7 +46,7 @@
   @if (application()!.cvUrl) {
   <div class="bg-white border border-gray-200 rounded-2xl p-6">
     <h2 class="text-sm font-medium text-gray-400 uppercase mb-3">CV</h2>
-    <a [href]="'http://localhost:8080' + application()!.cvUrl" target="_blank"
+    <a href="" (click)="fileUploadService.openPdf(application()!.cvUrl); $event.preventDefault()"
        class="inline-flex items-center gap-2 text-blue-600 hover:underline text-sm">
       📄 Télécharger mon CV
     </a>

@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { InternshipService } from '../../core/services/internship';
 import { AuthService } from '../../core/services/auth';
+import { SeoService } from '../../core/services/seo';
 import { InternshipResponse } from '../../core/models/internship';
 
 @Component({
@@ -22,10 +23,13 @@ export class Home implements OnInit {
   constructor(
     private internshipService: InternshipService,
     private router: Router,
-    public authService: AuthService
+    public authService: AuthService,
+    private seo: SeoService
   ) {}
 
   ngOnInit() {
+    this.seo.setDefault();
+
     this.internshipService.search({ page: 0, size: 6 }).subscribe({
       next: (res) => {
         this.internships.set(res.content);
