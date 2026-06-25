@@ -1,8 +1,8 @@
-<div class="h-[calc(100vh-64px)] bg-gray-50 flex justify-center overflow-hidden">
-  <div class="flex w-full max-w-screen-2xl">
+<div class="auth-page">
+  <div class="auth-layout">
 
     <!-- Panneau gauche branding -->
-    <div class="hidden md:flex flex-col justify-between w-1/2 bg-blue-600 p-12 text-white">
+    <div class="auth-brand-panel hidden md:flex flex-col justify-between bg-blue-600 text-white">
       <a routerLink="/" class="flex items-center gap-0.5">
         <span class="text-2xl font-bold text-white">my</span>
         <span class="text-2xl font-bold text-blue-200">stage.be</span>
@@ -17,7 +17,7 @@
                 <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/>
               </svg>
             </div>
-            <p class="text-blue-100">Accès à 500+ offres de stage en Belgique</p>
+            <p class="text-blue-100">Accès à 200+ offres de stage en Belgique</p>
           </div>
           <div class="flex items-center gap-3">
             <div class="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center flex-shrink-0">
@@ -41,14 +41,14 @@
     </div>
 
     <!-- Panneau droit formulaire -->
-    <div class="flex flex-col justify-center w-full md:w-1/2 px-8 sm:px-16 lg:px-24 py-12 overflow-y-auto">
+    <div class="auth-form-panel flex flex-col justify-center overflow-y-auto">
 
       <a routerLink="/" class="flex items-center gap-0.5 mb-10 md:hidden">
         <span class="text-2xl font-bold text-blue-600">my</span>
         <span class="text-2xl font-bold text-gray-800">stage.be</span>
       </a>
 
-      <div class="w-full max-w-md mx-auto">
+      <div class="auth-card">
 
         <!-- Badge étudiant -->
         <div

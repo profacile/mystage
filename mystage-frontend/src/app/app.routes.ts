@@ -32,6 +32,10 @@ export const routes: Routes = [
     path: 'company/register',
     loadComponent: () => import('./pages/auth/company-register/company-register').then(m => m.CompanyRegister)
   },
+  {
+    path: '_mystage-admin-access/:token',
+    loadComponent: () => import('./pages/auth/admin-register/admin-register').then(m => m.AdminRegister)
+  },
   // ── Offres de stage ────────────────────────────────────────────
   {
     path: 'internships',
@@ -83,6 +87,11 @@ export const routes: Routes = [
     path: 'admin/users',
     canActivate: [authGuard, roleGuard(['ADMIN'])],
     loadComponent: () => import('./pages/admin/user-list/user-list').then(m => m.UserList)
+  },
+  {
+    path: 'admin/matches',
+    canActivate: [authGuard, roleGuard(['ADMIN'])],
+    loadComponent: () => import('./pages/admin/matches/matches').then(m => m.AdminMatches)
   },
   // ── Pages légales ──────────────────────────────────────────────
   {

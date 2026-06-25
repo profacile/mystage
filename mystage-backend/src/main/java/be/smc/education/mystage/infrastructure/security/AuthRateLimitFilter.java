@@ -41,6 +41,7 @@ public class AuthRateLimitFilter extends OncePerRequestFilter {
                 "login", new Limit(loginMaxAttempts, loginWindowSeconds),
                 "register/student", new Limit(registrationMaxAttempts, registrationWindowSeconds),
                 "register/company", new Limit(registrationMaxAttempts, registrationWindowSeconds),
+                "register/admin", new Limit(registrationMaxAttempts, registrationWindowSeconds),
                 "forgot-password", new Limit(passwordResetMaxAttempts, passwordResetWindowSeconds),
                 "reset-password", new Limit(passwordResetMaxAttempts, passwordResetWindowSeconds)
         );

@@ -1,4 +1,4 @@
-<div class="max-w-screen-2xl mx-auto px-4 py-10">
+<div class="app-container py-10">
 
   <!-- Header -->
   <div class="mb-8">
@@ -12,8 +12,15 @@
            class="flex-1 px-4 py-2 rounded-lg border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"/>
     <input type="text" [(ngModel)]="filters.location" placeholder="Localisation..."
            class="flex-1 px-4 py-2 rounded-lg border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"/>
-    <input type="text" [(ngModel)]="filters.sector" placeholder="Secteur..."
+    <input type="text" [(ngModel)]="filters.company" placeholder="Entreprise..."
            class="flex-1 px-4 py-2 rounded-lg border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"/>
+    <select [(ngModel)]="filters.sector"
+            class="flex-1 px-4 py-2 rounded-lg border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-600 bg-white">
+      <option value="">Tous les secteurs</option>
+      @for (sector of sectorOptions; track sector.value) {
+      <option [value]="sector.value">{{ sector.label }}</option>
+      }
+    </select>
     <select [(ngModel)]="filters.remote"
             class="px-4 py-2 rounded-lg border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-600">
       <option value="">Tous les types</option>
@@ -55,11 +62,11 @@
 
     <!-- Grille offres -->
     <div [class]="selectedInternship()
-          ? 'w-full md:w-1/2 grid grid-cols-1 gap-3'
-          : 'w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4'">
+          ? 'w-full md:w-3/5 grid grid-cols-1 xl:grid-cols-2 gap-4'
+          : 'wide-offer-grid w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5'">
 
       @for (internship of internships(); track internship.id) {
-      <div class="bg-white border rounded-xl p-5 transition-all cursor-pointer relative"
+      <div class="wide-offer-card bg-white border rounded-xl p-5 transition-all cursor-pointer relative"
            [class]="selectedInternship()?.id === internship.id
                    ? 'border-blue-400 shadow-md'
                    : 'border-gray-200 hover:shadow-md hover:border-blue-200'"
@@ -82,9 +89,15 @@
         </button>
         }
 
-        <div class="flex items-center gap-2 mb-3">
-          <div class="w-9 h-9 bg-blue-100 rounded-lg flex items-center justify-center text-blue-600 font-bold text-sm flex-shrink-0">
+        <div class="mb-4">
+          <div class="wide-logo-frame w-full h-32 bg-white border border-blue-100 rounded-xl flex items-center justify-center text-blue-600 font-bold text-3xl overflow-hidden mb-3">
+            @if (companyLogoUrl(internship)) {
+            <img [src]="companyLogoUrl(internship)"
+                 [alt]="'Logo ' + internship.companyName"
+                 class="w-full h-full object-contain bg-white p-1"/>
+            } @else {
             {{ internship.companyName.charAt(0) }}
+            }
           </div>
           <div>
             <p class="text-sm font-medium text-gray-700">{{ internship.companyName }}</p>
@@ -94,7 +107,7 @@
           </div>
         </div>
 
-        <h3 class="font-semibold text-gray-900 mb-2 line-clamp-2 pr-8">{{ internship.title }}</h3>
+        <h3 class="wide-offer-title font-semibold text-gray-900 mb-2 line-clamp-2 pr-8">{{ internship.title }}</h3>
         <p class="text-sm text-gray-500 line-clamp-2 mb-3">{{ internship.description }}</p>
 
         <div class="flex flex-wrap gap-2">
@@ -122,13 +135,19 @@
 
     <!-- Panneau détail -->
     @if (selectedInternship()) {
-    <div class="hidden md:block w-1/2 sticky top-20">
+    <div class="hidden md:block w-2/5 sticky top-20">
       <div class="bg-white border border-gray-200 rounded-2xl p-6 overflow-y-auto max-h-[calc(100vh-120px)]">
 
         <div class="flex items-start justify-between mb-5">
           <div class="flex items-center gap-3">
-            <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center text-blue-600 font-bold text-lg flex-shrink-0">
+            <div class="w-20 h-16 bg-white border border-blue-100 rounded-xl flex items-center justify-center text-blue-600 font-bold text-xl flex-shrink-0 overflow-hidden">
+              @if (companyLogoUrl(selectedInternship()!)) {
+              <img [src]="companyLogoUrl(selectedInternship()!)"
+                   [alt]="'Logo ' + selectedInternship()!.companyName"
+                   class="w-full h-full object-contain bg-white p-3"/>
+              } @else {
               {{ selectedInternship()!.companyName.charAt(0) }}
+              }
             </div>
             <div>
               <h2 class="text-xl font-bold text-gray-900">{{ selectedInternship()!.title }}</h2>

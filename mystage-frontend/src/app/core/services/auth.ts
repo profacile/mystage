@@ -6,7 +6,8 @@ import {
   AuthResponse,
   LoginRequest,
   RegisterStudentRequest,
-  RegisterCompanyRequest
+  RegisterCompanyRequest,
+  RegisterAdminRequest
 } from '../models/auth';
 import { Role } from '../models/user';
 import { environment } from '../../../environments/environment';
@@ -52,6 +53,12 @@ export class AuthService {
     );
   }
 
+  registerAdmin(request: RegisterAdminRequest) {
+    return this.http.post<AuthResponse>(`${this.API}/register/admin`, request).pipe(
+      tap(res => this.saveSession(res, '/admin'))
+    );
+  }
+
   login(request: LoginRequest) {
     return this.http.post<AuthResponse>(`${this.API}/login`, request).pipe(
       tap(res => this.saveSession(res))
@@ -81,14 +88,14 @@ resetPassword(token: string, newPassword: string) {
     return localStorage.getItem(this.TOKEN_KEY);
   }
 
-  private saveSession(res: AuthResponse) {
+  private saveSession(res: AuthResponse, redirectTo = '/') {
     localStorage.setItem(this.TOKEN_KEY, res.accessToken);
     localStorage.setItem(this.ROLE_KEY, res.role);
     localStorage.setItem(this.NAME_KEY, res.name);
     this.isLoggedIn.set(true);
     this.currentRole.set(res.role as Role);
     this.currentName.set(res.name);
-    this.router.navigate(['/']);
+    this.router.navigate([redirectTo]);
   }
 
   private hasToken(): boolean {

@@ -42,7 +42,7 @@
   }
 
   <!-- Actions rapides -->
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
     <a routerLink="/admin/users"
        class="bg-white border border-gray-200 rounded-2xl p-6 hover:shadow-md hover:border-blue-200 transition-all block">
       <div class="flex items-center gap-4">
@@ -52,6 +52,18 @@
           <p class="text-sm text-gray-500 mt-0.5">Voir, modifier, désactiver les comptes</p>
         </div>
         <span class="ml-auto text-gray-300 text-xl">→</span>
+      </div>
+    </a>
+
+    <a routerLink="/admin/matches"
+       class="bg-white border border-gray-200 rounded-2xl p-6 hover:shadow-md hover:border-emerald-200 transition-all block">
+      <div class="flex items-center gap-4">
+        <div class="w-12 h-12 bg-emerald-100 rounded-xl flex items-center justify-center text-2xl">OK</div>
+        <div>
+          <h3 class="font-semibold text-gray-900">Suivi des stages</h3>
+          <p class="text-sm text-gray-500 mt-0.5">Verifier les documents et conventions</p>
+        </div>
+        <span class="ml-auto text-gray-300 text-xl">-&gt;</span>
       </div>
     </a>
 

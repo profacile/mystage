@@ -22,6 +22,8 @@ import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
+
 @Service
 @RequiredArgsConstructor
 @Transactional(readOnly = true)
@@ -38,6 +40,7 @@ public class InternshipServiceImpl implements InternshipService {
         // Specification.where() déprécié → on part directement de hasStatus (toujours non-null)
         Specification<Internship> spec = hasStatus(InternshipStatus.PUBLISHED)
                 .and(hasKeyword(filters.keyword()))
+                .and(hasCompany(filters.company()))
                 .and(hasSector(filters.sector()))
                 .and(hasLocation(filters.location()))
                 .and(hasRemote(filters.remote()));
@@ -173,7 +176,16 @@ public class InternshipServiceImpl implements InternshipService {
 
     private Specification<Internship> hasSector(String sector) {
         if (sector == null || sector.isBlank()) return null;
-        return (root, query, cb) -> cb.equal(cb.lower(root.get("sector")), sector.toLowerCase());
+        List<String> aliases = sectorAliases(sector);
+        return (root, query, cb) -> cb.lower(root.get("sector")).in(aliases);
+    }
+
+    private Specification<Internship> hasCompany(String company) {
+        if (company == null || company.isBlank()) return null;
+        return (root, query, cb) -> cb.like(
+                cb.lower(root.join("company").get("name")),
+                "%" + company.toLowerCase() + "%"
+        );
     }
 
     private Specification<Internship> hasLocation(String location) {
@@ -184,5 +196,26 @@ public class InternshipServiceImpl implements InternshipService {
     private Specification<Internship> hasRemote(RemoteType remote) {
         if (remote == null) return null;
         return (root, query, cb) -> cb.equal(root.get("remote"), remote);
+    }
+
+    private List<String> sectorAliases(String sector) {
+        String normalized = sector.trim().toLowerCase();
+        return switch (normalized) {
+            case "informatique / it", "it", "ict", "informatique", "software", "developpement", "développement" ->
+                    List.of("informatique / it", "it", "ict", "informatique", "software", "developpement", "développement");
+            case "comptabilite / finance", "comptabilité / finance", "finance", "comptabilite", "comptabilité", "comptable", "accounting" ->
+                    List.of("comptabilite / finance", "comptabilité / finance", "finance", "comptabilite", "comptabilité", "comptable", "accounting");
+            case "marketing / communication", "marketing", "communication" ->
+                    List.of("marketing / communication", "marketing", "communication");
+            case "vente / commerce", "vente", "commerce", "commercial" ->
+                    List.of("vente / commerce", "vente", "commerce", "commercial");
+            case "administration / secretariat", "administration / secrétariat", "administration", "secretariat", "secrétariat" ->
+                    List.of("administration / secretariat", "administration / secrétariat", "administration", "secretariat", "secrétariat");
+            case "logistique / supply chain", "logistique", "supply chain" ->
+                    List.of("logistique / supply chain", "logistique", "supply chain");
+            case "ingenierie / technique", "ingénierie / technique", "ingenierie", "ingénierie", "technique" ->
+                    List.of("ingenierie / technique", "ingénierie / technique", "ingenierie", "ingénierie", "technique");
+            default -> List.of(normalized);
+        };
     }
 }

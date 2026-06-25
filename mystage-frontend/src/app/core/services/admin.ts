@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { PageResponse } from '../models/user';
+import { ApplicationAdminStatus, ApplicationResponse } from '../models/application';
 import { environment } from '../../../environments/environment';
 
 export interface UserResponse {
@@ -16,10 +17,16 @@ export interface UpdateUserRequest {
   enabled?: boolean;
 }
 
+export interface UpdateApplicationAdminRequest {
+  adminStatus?: ApplicationAdminStatus;
+  adminNotes?: string;
+}
+
 @Injectable({ providedIn: 'root' })
 export class AdminService {
 
   private readonly API = `${environment.apiBaseUrl}/users`;
+  private readonly APPLICATIONS_API = `${environment.apiBaseUrl}/applications`;
 
   constructor(private http: HttpClient) {}
 
@@ -39,5 +46,18 @@ export class AdminService {
 
   deleteUser(id: number) {
     return this.http.delete<void>(`${this.API}/${id}`);
+  }
+
+  getMatches(page = 0, size = 50) {
+    return this.http.get<PageResponse<ApplicationResponse>>(
+      `${this.APPLICATIONS_API}/admin/matches`, { params: { page, size } }
+    );
+  }
+
+  updateApplicationFollowUp(applicationId: number, request: UpdateApplicationAdminRequest) {
+    return this.http.patch<ApplicationResponse>(
+      `${this.APPLICATIONS_API}/${applicationId}/admin-follow-up`,
+      request
+    );
   }
 }

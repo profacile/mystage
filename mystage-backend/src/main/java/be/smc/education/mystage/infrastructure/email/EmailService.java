@@ -56,6 +56,42 @@ public class EmailService {
         );
     }
 
+    @Async
+    public void sendApplicationConfirmedToCompany(
+            String companyEmail, String companyName,
+            String studentName, String internshipTitle) {
+        sendEmail(
+                companyEmail,
+                "Match confirme - " + internshipTitle,
+                buildStudentConfirmedTemplate(companyName, studentName, internshipTitle)
+        );
+    }
+
+    @Async
+    public void sendApplicationDeclinedToCompany(
+            String companyEmail, String companyName,
+            String studentName, String internshipTitle) {
+        sendEmail(
+                companyEmail,
+                "Candidature declinee par l'etudiant - " + internshipTitle,
+                buildStudentDeclinedTemplate(companyName, studentName, internshipTitle)
+        );
+    }
+
+    @Async
+    public void sendMatchConfirmedToAdmin(
+            String adminEmail,
+            String studentName,
+            String companyName,
+            String internshipTitle,
+            Long applicationId) {
+        sendEmail(
+                adminEmail,
+                "Nouveau match confirme - " + internshipTitle,
+                buildAdminMatchConfirmedTemplate(studentName, companyName, internshipTitle, applicationId)
+        );
+    }
+
     // ── Envoi ──────────────────────────────────
 
     private void sendEmail(String to, String subject, String htmlBody) {
@@ -81,21 +117,22 @@ public class EmailService {
                   <div style="background:#1a56db;padding:24px;border-radius:8px;text-align:center;margin-bottom:24px">
                     <h1 style="color:white;margin:0;font-size:24px">mystage.be</h1>
                   </div>
-                  <h2 style="color:#111827">🎉 Félicitations, %s !</h2>
+                  <h2 style="color:#111827">Felicitations, %s !</h2>
                   <p style="color:#374151;line-height:1.6">
                     Votre candidature pour le stage <strong>%s</strong> chez <strong>%s</strong>
-                    a été <span style="color:#065f46;font-weight:bold">acceptée</span>.
+                    a ete <span style="color:#065f46;font-weight:bold">acceptee par l'entreprise</span>.
                   </p>
                   <p style="color:#374151;line-height:1.6">
-                    L'entreprise va prochainement vous contacter pour la suite du processus.
+                    Connectez-vous a MyStage pour confirmer votre interet.
+                    MyStage prevenira ensuite l'entreprise et suivra la partie documents et convention de stage.
                   </p>
-                  <a href="https://mystage.be/profile"
+                  <a href="%s/my-applications"
                     style="display:inline-block;background:#1a56db;color:white;padding:12px 24px;border-radius:8px;text-decoration:none;margin-top:16px;font-weight:bold">
                     Voir mes candidatures
                   </a>
                   <p style="color:#9ca3af;font-size:12px;margin-top:32px">mystage.be — La plateforme de stages belge</p>
                 </div>
-                """.formatted(studentName, internshipTitle, companyName);
+                """.formatted(studentName, internshipTitle, companyName, frontendBaseUrl);
     }
 
     private String buildRejectedTemplate(String studentName, String companyName, String internshipTitle) {
@@ -141,6 +178,78 @@ public class EmailService {
                   <p style="color:#9ca3af;font-size:12px;margin-top:32px">mystage.be — La plateforme de stages belge</p>
                 </div>
                 """.formatted(companyName, studentName, internshipTitle);
+    }
+
+    private String buildStudentConfirmedTemplate(String companyName, String studentName, String internshipTitle) {
+        return """
+                <div style="font-family:Arial,sans-serif;max-width:600px;margin:auto;padding:32px;background:#f9fafb;border-radius:12px">
+                  <div style="background:#1a56db;padding:24px;border-radius:8px;text-align:center;margin-bottom:24px">
+                    <h1 style="color:white;margin:0;font-size:24px">mystage.be</h1>
+                  </div>
+                  <h2 style="color:#111827">Match confirme</h2>
+                  <p style="color:#374151;line-height:1.6">Bonjour <strong>%s</strong>,</p>
+                  <p style="color:#374151;line-height:1.6">
+                    <strong>%s</strong> a confirme son interet pour votre offre <strong>%s</strong>.
+                  </p>
+                  <p style="color:#374151;line-height:1.6">
+                    L'equipe MyStage va maintenant prendre le relais: contact des deux parties, verification des documents,
+                    convention de stage et dates de demarrage.
+                  </p>
+                  <a href="%s/company/internships"
+                    style="display:inline-block;background:#1a56db;color:white;padding:12px 24px;border-radius:8px;text-decoration:none;margin-top:16px;font-weight:bold">
+                    Confirmer mon interet
+                  </a>
+                  <p style="color:#9ca3af;font-size:12px;margin-top:32px">mystage.be - La plateforme de stages belge</p>
+                </div>
+                """.formatted(companyName, studentName, internshipTitle, frontendBaseUrl);
+    }
+
+    private String buildStudentDeclinedTemplate(String companyName, String studentName, String internshipTitle) {
+        return """
+                <div style="font-family:Arial,sans-serif;max-width:600px;margin:auto;padding:32px;background:#f9fafb;border-radius:12px">
+                  <div style="background:#1a56db;padding:24px;border-radius:8px;text-align:center;margin-bottom:24px">
+                    <h1 style="color:white;margin:0;font-size:24px">mystage.be</h1>
+                  </div>
+                  <h2 style="color:#111827">Candidature declinee</h2>
+                  <p style="color:#374151;line-height:1.6">Bonjour <strong>%s</strong>,</p>
+                  <p style="color:#374151;line-height:1.6">
+                    <strong>%s</strong> a decline votre proposition pour le stage <strong>%s</strong>.
+                  </p>
+                  <p style="color:#374151;line-height:1.6">
+                    Vous pouvez continuer le traitement des autres candidatures depuis votre espace entreprise.
+                  </p>
+                  <p style="color:#9ca3af;font-size:12px;margin-top:32px">mystage.be - La plateforme de stages belge</p>
+                </div>
+                """.formatted(companyName, studentName, internshipTitle);
+    }
+
+    private String buildAdminMatchConfirmedTemplate(String studentName, String companyName, String internshipTitle, Long applicationId) {
+        return """
+                <div style="font-family:Arial,sans-serif;max-width:600px;margin:auto;padding:32px;background:#f9fafb;border-radius:12px">
+                  <div style="background:#1a56db;padding:24px;border-radius:8px;text-align:center;margin-bottom:24px">
+                    <h1 style="color:white;margin:0;font-size:24px">mystage.be</h1>
+                  </div>
+                  <h2 style="color:#111827">Nouveau match confirme</h2>
+                  <p style="color:#374151;line-height:1.6">
+                    Les deux parties ont confirme leur interet pour un stage.
+                  </p>
+                  <ul style="color:#374151;line-height:1.8">
+                    <li><strong>Etudiant:</strong> %s</li>
+                    <li><strong>Entreprise:</strong> %s</li>
+                    <li><strong>Stage:</strong> %s</li>
+                    <li><strong>Candidature:</strong> #%d</li>
+                  </ul>
+                  <p style="color:#374151;line-height:1.6">
+                    Action recommandee: contacter l'etudiant et l'entreprise, puis suivre les documents,
+                    la convention de stage et la date de demarrage.
+                  </p>
+                  <a href="%s/admin/matches"
+                    style="display:inline-block;background:#1a56db;color:white;padding:12px 24px;border-radius:8px;text-decoration:none;margin-top:16px;font-weight:bold">
+                    Ouvrir le suivi admin
+                  </a>
+                  <p style="color:#9ca3af;font-size:12px;margin-top:32px">mystage.be - La plateforme de stages belge</p>
+                </div>
+                """.formatted(studentName, companyName, internshipTitle, applicationId, frontendBaseUrl);
     }
 
     @Async

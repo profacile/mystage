@@ -43,6 +43,25 @@ public class FileUploadController {
         return ResponseEntity.ok(Map.of("url", url));
     }
 
+    @PostMapping("/upload-image")
+    @SecurityRequirement(name = "bearerAuth")
+    public ResponseEntity<Map<String, String>> uploadImage(
+            @RequestParam("file") MultipartFile file) {
+
+        if (file.isEmpty()) {
+            return ResponseEntity.badRequest().build();
+        }
+
+        String contentType = file.getContentType();
+        if (contentType == null || !contentType.matches("image/(png|jpeg|webp)")) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("error", "Seules les images PNG, JPG ou WebP sont acceptées"));
+        }
+
+        String url = fileStorageService.storeImage(file);
+        return ResponseEntity.ok(Map.of("url", url));
+    }
+
     @GetMapping("/{filename}")
     public ResponseEntity<Resource> getFile(@PathVariable String filename) {
         try {
@@ -53,13 +72,28 @@ public class FileUploadController {
                 return ResponseEntity.notFound().build();
             }
 
+            MediaType mediaType = mediaTypeFor(filename);
             return ResponseEntity.ok()
-                    .contentType(MediaType.APPLICATION_PDF)
+                    .contentType(mediaType)
                     .header(HttpHeaders.CONTENT_DISPOSITION,
                             "inline; filename=\"" + resource.getFilename() + "\"")
                     .body(resource);
         } catch (MalformedURLException e) {
             return ResponseEntity.badRequest().build();
         }
+    }
+
+    private MediaType mediaTypeFor(String filename) {
+        String lower = filename.toLowerCase();
+        if (lower.endsWith(".png")) {
+            return MediaType.IMAGE_PNG;
+        }
+        if (lower.endsWith(".jpg") || lower.endsWith(".jpeg")) {
+            return MediaType.IMAGE_JPEG;
+        }
+        if (lower.endsWith(".webp")) {
+            return MediaType.parseMediaType("image/webp");
+        }
+        return MediaType.APPLICATION_PDF;
     }
 }

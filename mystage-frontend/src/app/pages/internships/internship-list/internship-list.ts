@@ -7,8 +7,10 @@ import { InternshipService } from '../../../core/services/internship';
 import { AuthService } from '../../../core/services/auth';
 import { SeoService } from '../../../core/services/seo';
 import { SavedInternshipService } from '../../../core/services/saved-internship';
+import { FileUploadService } from '../../../core/services/file-upload';
 import { InternshipResponse, InternshipSearchRequest } from '../../../core/models/internship';
 import { PageResponse } from '../../../core/models/user';
+import { SECTOR_OPTIONS } from '../../../core/models/sector';
 
 @Component({
   selector: 'app-internship-list',
@@ -27,9 +29,10 @@ export class InternshipList implements OnInit {
   pages              = signal<number[]>([]);
   selectedInternship = signal<InternshipResponse | null>(null);
   savedIds           = signal<Set<number>>(new Set());
+  sectorOptions      = SECTOR_OPTIONS;
 
   filters: InternshipSearchRequest = {
-    keyword: '', sector: '', location: '', remote: undefined, page: 0, size: 9
+    keyword: '', company: '', sector: '', location: '', remote: undefined, page: 0, size: 9
   };
 
   constructor(
@@ -37,13 +40,15 @@ export class InternshipList implements OnInit {
     private route: ActivatedRoute,
     public authService: AuthService,
     private seo: SeoService,
-    private savedService: SavedInternshipService
+    private savedService: SavedInternshipService,
+    private fileUploadService: FileUploadService
   ) {}
 
   ngOnInit() {
-    this.seo.setPage('Offres de stage', 'Trouvez votre stage idéal parmi 500+ offres en Belgique.');
+    this.seo.setPage('Offres de stage', 'Trouvez votre stage idéal parmi 200+ offres en Belgique.');
     this.route.queryParams.subscribe(params => {
       if (params['keyword'])  this.filters.keyword  = params['keyword'];
+      if (params['company'])  this.filters.company  = params['company'];
       if (params['location']) this.filters.location = params['location'];
       this.loadInternships();
     });
@@ -92,9 +97,13 @@ export class InternshipList implements OnInit {
   openDetail(internship: InternshipResponse) { this.selectedInternship.set(internship); }
   closeDetail() { this.selectedInternship.set(null); }
 
+  companyLogoUrl(internship: InternshipResponse): string {
+    return this.fileUploadService.resolveFileUrl(internship.companyLogoUrl || '');
+  }
+
   applyFilters() { this.filters.page = 0; this.closeDetail(); this.loadInternships(); }
   resetFilters() {
-    this.filters = { keyword: '', sector: '', location: '', remote: undefined, page: 0, size: 9 };
+    this.filters = { keyword: '', company: '', sector: '', location: '', remote: undefined, page: 0, size: 9 };
     this.closeDetail(); this.loadInternships();
   }
 

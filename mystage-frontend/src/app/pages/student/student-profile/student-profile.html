@@ -184,13 +184,16 @@
               <p class="text-xs text-gray-400 mt-0.5">{{ app.appliedAt | date:'dd/MM/yyyy' }}</p>
             </div>
             <span class="text-xs font-medium px-3 py-1.5 rounded-full flex-shrink-0"
-                  [class]="app.status === 'ACCEPTED' ? 'bg-green-100 text-green-700' :
+                  [class]="app.status === 'ACCEPTED_BY_COMPANY' || app.status === 'MATCH_CONFIRMED' ? 'bg-green-100 text-green-700' :
                                app.status === 'REJECTED' ? 'bg-red-100 text-red-600' :
+                               app.status === 'DECLINED_BY_STUDENT' ? 'bg-orange-100 text-orange-700' :
                                app.status === 'REVIEWED' ? 'bg-blue-100 text-blue-700' :
                                'bg-gray-100 text-gray-600'">
-                  {{ app.status === 'ACCEPTED' ? '✅ Accepté' :
-                     app.status === 'REJECTED' ? '❌ Refusé' :
-                     app.status === 'REVIEWED' ? '👀 En cours' : '⏳ En attente' }}
+                  {{ app.status === 'MATCH_CONFIRMED' ? 'Match confirmé' :
+                     app.status === 'ACCEPTED_BY_COMPANY' ? 'Accepté par l entreprise' :
+                     app.status === 'REJECTED' ? 'Refusé' :
+                     app.status === 'DECLINED_BY_STUDENT' ? 'Décliné' :
+                     app.status === 'REVIEWED' ? 'En cours' : 'En attente' }}
                 </span>
           </div>
           }

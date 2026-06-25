@@ -1,6 +1,7 @@
 package be.smc.education.mystage.application.service.impl;
 
 import be.smc.education.mystage.api.dto.request.LoginRequest;
+import be.smc.education.mystage.api.dto.request.RegisterAdminRequest;
 import be.smc.education.mystage.api.dto.request.RegisterCompanyRequest;
 import be.smc.education.mystage.api.dto.request.RegisterStudentRequest;
 import be.smc.education.mystage.api.dto.response.AuthResponse;
@@ -16,6 +17,7 @@ import be.smc.education.mystage.infrastructure.persistence.UserRepository;
 
 import be.smc.education.mystage.infrastructure.security.JwtService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -36,6 +38,9 @@ public class AuthServiceImpl implements AuthService {
     private final JwtService jwtService;
     private final AuthenticationManager authenticationManager;
     private final EmailService emailService;
+
+    @Value("${app.admin.registration-token:}")
+    private String adminRegistrationToken;
 
     @Override
     @Transactional
@@ -92,6 +97,35 @@ public class AuthServiceImpl implements AuthService {
     }
 
     @Override
+    @Transactional
+    public AuthResponse registerAdmin(RegisterAdminRequest request) {
+        if (adminRegistrationToken == null || adminRegistrationToken.isBlank()) {
+            throw new IllegalStateException("L'inscription administrateur n'est pas activee");
+        }
+
+        if (!adminRegistrationToken.equals(request.setupToken())) {
+            throw new IllegalArgumentException("Token administrateur invalide");
+        }
+
+        if (userRepository.existsByEmail(request.email())) {
+            throw new IllegalArgumentException("Email deja utilise");
+        }
+
+        User user = userRepository.save(User.builder()
+                .email(request.email())
+                .password(passwordEncoder.encode(request.password()))
+                .role(Role.ADMIN)
+                .build());
+
+        return new AuthResponse(
+                jwtService.generateToken(user),
+                "Bearer",
+                user.getRole().name(),
+                request.name()
+        );
+    }
+
+    @Override
     public AuthResponse login(LoginRequest request) {
         authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(
@@ -103,13 +137,15 @@ public class AuthServiceImpl implements AuthService {
         User user = userRepository.findByEmail(request.email())
                 .orElseThrow(() -> new IllegalArgumentException("Utilisateur non trouvé"));
 
-        String displayName = user.getRole() == Role.STUDENT
-                ? studentRepository.findByUserId(user.getId())
-                .map(s -> s.getFirstName() + " " + s.getLastName())
-                .orElse(user.getEmail())
-                : companyRepository.findByUserId(user.getId())
-                .map(Company::getName)
-                .orElse(user.getEmail());
+        String displayName = switch (user.getRole()) {
+            case STUDENT -> studentRepository.findByUserId(user.getId())
+                    .map(s -> s.getFirstName() + " " + s.getLastName())
+                    .orElse(user.getEmail());
+            case COMPANY -> companyRepository.findByUserId(user.getId())
+                    .map(Company::getName)
+                    .orElse(user.getEmail());
+            case ADMIN -> user.getEmail();
+        };
 
         return new AuthResponse(
                 jwtService.generateToken(user), "Bearer",

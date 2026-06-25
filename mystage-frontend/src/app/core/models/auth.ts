@@ -25,3 +25,10 @@ export interface RegisterCompanyRequest {
   size?: string;
   website?: string;
 }
+
+export interface RegisterAdminRequest {
+  setupToken: string;
+  email: string;
+  password: string;
+  name: string;
+}

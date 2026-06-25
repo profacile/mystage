@@ -30,6 +30,18 @@ export class ApplicationService {
     );
   }
 
+  confirmByStudent(applicationId: number) {
+    return this.http.patch<ApplicationResponse>(
+      `${this.API}/applications/${applicationId}/confirm`, null
+    );
+  }
+
+  declineByStudent(applicationId: number) {
+    return this.http.patch<ApplicationResponse>(
+      `${this.API}/applications/${applicationId}/decline`, null
+    );
+  }
+
   getApplicationsForInternship(internshipId: number, page = 0, size = 20) {
     return this.http.get<PageResponse<ApplicationResponse>>(
       `${this.API}/internships/${internshipId}/applications`,

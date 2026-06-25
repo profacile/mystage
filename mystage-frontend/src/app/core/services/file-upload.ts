@@ -16,6 +16,17 @@ export class FileUploadService {
     return this.http.post<{ url: string }>(`${this.API}/upload`, formData);
   }
 
+  uploadImage(file: File): Observable<{ url: string }> {
+    const formData = new FormData();
+    formData.append('file', file);
+    return this.http.post<{ url: string }>(`${this.API}/upload-image`, formData);
+  }
+
+  resolveFileUrl(url: string): string {
+    if (!url) return '';
+    return url.startsWith('/api/v1/files/') ? `${environment.backendOrigin}${url}` : url;
+  }
+
   openPdf(url: string): void {
     if (!url.startsWith('/api/v1/files/')) {
       window.open(url, '_blank', 'noopener,noreferrer');

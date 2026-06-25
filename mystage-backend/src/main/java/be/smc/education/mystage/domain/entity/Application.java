@@ -1,6 +1,7 @@
 package be.smc.education.mystage.domain.entity;
 
 import be.smc.education.mystage.domain.enums.ApplicationStatus;
+import be.smc.education.mystage.domain.enums.ApplicationAdminStatus;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -38,6 +39,14 @@ public class Application extends BaseEntity {
     @Column(nullable = false)
     @Builder.Default
     private ApplicationStatus status = ApplicationStatus.PENDING;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    @Builder.Default
+    private ApplicationAdminStatus adminStatus = ApplicationAdminStatus.NOT_STARTED;
+
+    @Column(columnDefinition = "TEXT")
+    private String adminNotes;
 
     @Column(nullable = false, updatable = false)
     @Builder.Default

@@ -55,8 +55,10 @@ export class MyApplications implements OnInit {
     const map: Record<ApplicationStatus, string> = {
       PENDING:  '⏳ En attente',
       REVIEWED: '👀 En cours',
-      ACCEPTED: '✅ Accepté',
-      REJECTED: '❌ Refusé'
+      ACCEPTED_BY_COMPANY: 'Accepte par l entreprise',
+      MATCH_CONFIRMED: 'Match confirme',
+      REJECTED: 'Refuse',
+      DECLINED_BY_STUDENT: 'Decline'
     };
     return map[status];
   }
@@ -65,8 +67,10 @@ export class MyApplications implements OnInit {
     const map: Record<ApplicationStatus, string> = {
       PENDING:  'bg-gray-100 text-gray-600',
       REVIEWED: 'bg-blue-100 text-blue-700',
-      ACCEPTED: 'bg-green-100 text-green-700',
-      REJECTED: 'bg-red-100 text-red-600'
+      ACCEPTED_BY_COMPANY: 'bg-green-100 text-green-700',
+      MATCH_CONFIRMED: 'bg-emerald-100 text-emerald-700',
+      REJECTED: 'bg-red-100 text-red-600',
+      DECLINED_BY_STUDENT: 'bg-orange-100 text-orange-700'
     };
     return map[status];
   }

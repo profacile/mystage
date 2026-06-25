@@ -70,8 +70,8 @@
               Marquer lu
             </button>
             }
-            @if (app.status !== 'ACCEPTED' && app.status !== 'REJECTED') {
-            <button (click)="updateStatus(app.id, 'ACCEPTED'); $event.stopPropagation()"
+            @if (app.status !== 'ACCEPTED_BY_COMPANY' && app.status !== 'MATCH_CONFIRMED' && app.status !== 'REJECTED' && app.status !== 'DECLINED_BY_STUDENT') {
+            <button (click)="updateStatus(app.id, 'ACCEPTED_BY_COMPANY'); $event.stopPropagation()"
                     class="text-xs px-3 py-1.5 rounded-lg bg-green-600 hover:bg-green-700 text-white transition-colors">
               Accepter
             </button>
@@ -177,10 +177,38 @@
         </a>
         }
 
+        @if (selectedApp()!.status === 'ACCEPTED_BY_COMPANY') {
+        <div class="mt-5 rounded-xl border border-green-200 bg-green-50 p-4">
+          <p class="text-sm font-semibold text-green-900">Candidature accept&eacute;e: suite &agrave; donner</p>
+          <ul class="mt-3 space-y-2 text-sm text-green-800 list-disc list-inside">
+            <li>Contacter l'&eacute;tudiant pour confirmer son accord.</li>
+            <li>Planifier l'entretien final ou l'appel de cadrage.</li>
+            <li>Partager les informations utiles pour la convention de stage.</li>
+            <li>Confirmer la date de d&eacute;marrage et le ma&icirc;tre de stage.</li>
+          </ul>
+          @if (selectedStudent()!.email) {
+          <a [href]="selectedStudentMailto()"
+             class="mt-4 inline-flex w-full items-center justify-center rounded-xl bg-green-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-green-800 transition-colors">
+            Contacter l'&eacute;tudiant
+          </a>
+          }
+        </div>
+        }
+
         <!-- Actions statut -->
-        @if (selectedApp()!.status !== 'ACCEPTED' && selectedApp()!.status !== 'REJECTED') {
+        @if (selectedApp()!.status === 'MATCH_CONFIRMED') {
+        <div class="mt-5 rounded-xl border border-emerald-200 bg-emerald-50 p-4">
+          <p class="text-sm font-semibold text-emerald-900">Match confirm&eacute;</p>
+          <p class="mt-2 text-sm text-emerald-800">
+            L'&eacute;tudiant a confirm&eacute; son int&eacute;r&ecirc;t. MyStage prend maintenant le relais pour contacter
+            les deux parties, verifier les documents, la convention, les dates et la validation &eacute;cole.
+          </p>
+        </div>
+        }
+
+        @if (selectedApp()!.status !== 'ACCEPTED_BY_COMPANY' && selectedApp()!.status !== 'MATCH_CONFIRMED' && selectedApp()!.status !== 'REJECTED' && selectedApp()!.status !== 'DECLINED_BY_STUDENT') {
         <div class="flex gap-2 mt-3">
-          <button (click)="updateStatus(selectedApp()!.id, 'ACCEPTED')"
+          <button (click)="updateStatus(selectedApp()!.id, 'ACCEPTED_BY_COMPANY')"
                   class="flex-1 bg-green-600 hover:bg-green-700 text-white font-semibold text-sm py-2.5 rounded-xl transition-colors">
             ✓ Accepter
           </button>

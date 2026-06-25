@@ -15,6 +15,7 @@ import be.smc.education.mystage.infrastructure.email.EmailService;
 import be.smc.education.mystage.infrastructure.persistence.ApplicationRepository;
 import be.smc.education.mystage.infrastructure.persistence.InternshipRepository;
 import be.smc.education.mystage.infrastructure.persistence.StudentRepository;
+import be.smc.education.mystage.infrastructure.persistence.UserRepository;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -23,9 +24,11 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.data.domain.Pageable;
 
 import java.util.Optional;
+import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -36,6 +39,7 @@ class ApplicationServiceTest {
     @Mock ApplicationRepository applicationRepository;
     @Mock StudentRepository studentRepository;
     @Mock InternshipRepository internshipRepository;
+    @Mock UserRepository userRepository;
     @Mock ApplicationMapper applicationMapper;
     @Mock EmailService emailService;
     @InjectMocks ApplicationServiceImpl applicationService;
@@ -85,8 +89,46 @@ class ApplicationServiceTest {
         Application application = buildApplication(10L, 20L);
         when(applicationRepository.findById(1L)).thenReturn(Optional.of(application));
 
-        assertThatThrownBy(() -> applicationService.updateStatus(99L, 1L, ApplicationStatus.ACCEPTED))
+        assertThatThrownBy(() -> applicationService.updateStatus(99L, 1L, ApplicationStatus.ACCEPTED_BY_COMPANY))
                 .isInstanceOf(ResourceNotFoundException.class);
+
+        verify(applicationRepository, never()).save(any());
+    }
+
+    @Test
+    void confirmByStudent_afterCompanyAccepts_confirmsMatchAndNotifiesCompanyAndAdmin() {
+        Application application = buildApplication(10L, 20L);
+        application.setStatus(ApplicationStatus.ACCEPTED_BY_COMPANY);
+        User admin = buildUser(30L, Role.ADMIN);
+
+        when(applicationRepository.findById(1L)).thenReturn(Optional.of(application));
+        when(applicationRepository.save(application)).thenReturn(application);
+        when(userRepository.findByRoleAndEnabledTrue(Role.ADMIN)).thenReturn(List.of(admin));
+
+        applicationService.confirmByStudent(10L, 1L);
+
+        verify(emailService).sendApplicationConfirmedToCompany(
+                eq("company@test.com"),
+                eq("Test Company"),
+                eq("Alice Test"),
+                eq("Stage Dev")
+        );
+        verify(emailService).sendMatchConfirmedToAdmin(
+                eq("admin@test.com"),
+                eq("Alice Test"),
+                eq("Test Company"),
+                eq("Stage Dev"),
+                eq(1L)
+        );
+    }
+
+    @Test
+    void confirmByStudent_beforeCompanyAccepts_isRejected() {
+        Application application = buildApplication(10L, 20L);
+        when(applicationRepository.findById(1L)).thenReturn(Optional.of(application));
+
+        assertThatThrownBy(() -> applicationService.confirmByStudent(10L, 1L))
+                .isInstanceOf(IllegalStateException.class);
 
         verify(applicationRepository, never()).save(any());
     }

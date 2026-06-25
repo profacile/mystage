@@ -4,6 +4,7 @@ import { RouterLink } from '@angular/router';
 import { InternshipService } from '../../../core/services/internship';
 import { ToastService } from '../../../core/services/toast';
 import { InternshipResponse, CreateInternshipRequest, UpdateInternshipRequest } from '../../../core/models/internship';
+import { SECTOR_OPTIONS } from '../../../core/models/sector';
 
 @Component({
   selector: 'app-internship-manage',
@@ -19,6 +20,7 @@ export class InternshipManage implements OnInit {
   saving       = signal(false);
   errorMessage = signal('');
   skillsInput  = '';
+  sectorOptions = SECTOR_OPTIONS;
 
   // ── Edition ──────────────────────────────
   editingId      = signal<number | null>(null);

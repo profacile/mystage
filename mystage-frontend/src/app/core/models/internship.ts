@@ -30,6 +30,7 @@ export interface CreateInternshipRequest {
 
 export interface InternshipSearchRequest {
   keyword?: string;
+  company?: string;
   sector?: string;
   location?: string;
   remote?: RemoteType;

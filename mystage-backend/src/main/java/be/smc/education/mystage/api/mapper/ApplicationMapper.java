@@ -18,5 +18,7 @@ public interface ApplicationMapper {
     @Mapping(source = "student.cvUrl", target = "studentCvUrl")
     @Mapping(source = "internship.id", target = "internshipId")
     @Mapping(source = "internship.title", target = "internshipTitle")
+    @Mapping(source = "internship.company.name", target = "companyName")
+    @Mapping(source = "internship.company.user.email", target = "companyEmail")
     ApplicationResponse toResponse(Application application);
 }

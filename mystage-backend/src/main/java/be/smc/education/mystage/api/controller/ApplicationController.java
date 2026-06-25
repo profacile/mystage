@@ -1,11 +1,12 @@
 package be.smc.education.mystage.api.controller;
 
 import be.smc.education.mystage.api.dto.request.ApplyRequest;
+import be.smc.education.mystage.api.dto.request.UpdateApplicationAdminRequest;
 import be.smc.education.mystage.api.dto.response.ApplicationResponse;
 import be.smc.education.mystage.api.dto.response.PageResponse;
+import be.smc.education.mystage.application.service.ApplicationService;
 import be.smc.education.mystage.domain.entity.User;
 import be.smc.education.mystage.domain.enums.ApplicationStatus;
-import be.smc.education.mystage.application.service.ApplicationService;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
@@ -45,6 +46,15 @@ public class ApplicationController {
         return applicationService.getMyApplications(user.getId(), page, size);
     }
 
+    @GetMapping("/applications/admin/matches")
+    @PreAuthorize("hasRole('ADMIN')")
+    public PageResponse<ApplicationResponse> getAdminMatches(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "20") int size
+    ) {
+        return applicationService.getAdminMatches(page, size);
+    }
+
     @GetMapping("/internships/{internshipId}/applications")
     @PreAuthorize("hasRole('COMPANY')")
     public PageResponse<ApplicationResponse> getApplicationsForInternship(
@@ -72,6 +82,33 @@ public class ApplicationController {
             @RequestParam ApplicationStatus status
     ) {
         return applicationService.updateStatus(user.getId(), id, status);
+    }
+
+    @PatchMapping("/applications/{id}/confirm")
+    @PreAuthorize("hasRole('STUDENT')")
+    public ApplicationResponse confirmByStudent(
+            @AuthenticationPrincipal User user,
+            @PathVariable Long id
+    ) {
+        return applicationService.confirmByStudent(user.getId(), id);
+    }
+
+    @PatchMapping("/applications/{id}/decline")
+    @PreAuthorize("hasRole('STUDENT')")
+    public ApplicationResponse declineByStudent(
+            @AuthenticationPrincipal User user,
+            @PathVariable Long id
+    ) {
+        return applicationService.declineByStudent(user.getId(), id);
+    }
+
+    @PatchMapping("/applications/{id}/admin-follow-up")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ApplicationResponse updateAdminFollowUp(
+            @PathVariable Long id,
+            @RequestBody UpdateApplicationAdminRequest request
+    ) {
+        return applicationService.updateAdminFollowUp(id, request);
     }
 
     @DeleteMapping("/applications/{id}")

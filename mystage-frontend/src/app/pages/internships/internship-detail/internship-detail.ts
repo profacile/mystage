@@ -75,6 +75,10 @@ export class InternshipDetail implements OnInit {
 
   removeCv() { this.applyForm.cvUrl = ''; this.cvFileName.set(''); }
 
+  companyLogoUrl(): string {
+    return this.fileUploadService.resolveFileUrl(this.internship()?.companyLogoUrl || '');
+  }
+
   apply() {
     const i = this.internship();
     if (!i) return;

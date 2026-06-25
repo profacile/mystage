@@ -1,6 +1,7 @@
 package be.smc.education.mystage.api.controller;
 
 import be.smc.education.mystage.api.dto.request.LoginRequest;
+import be.smc.education.mystage.api.dto.request.RegisterAdminRequest;
 import be.smc.education.mystage.api.dto.request.RegisterCompanyRequest;
 import be.smc.education.mystage.api.dto.request.RegisterStudentRequest;
 import be.smc.education.mystage.api.dto.response.AuthResponse;
@@ -35,6 +36,13 @@ public class AuthController {
     @Operation(summary = "Inscription entreprise")
     public AuthResponse registerCompany(@Valid @RequestBody RegisterCompanyRequest request) {
         return authService.registerCompany(request);
+    }
+
+    @PostMapping("/register/admin")
+    @ResponseStatus(HttpStatus.CREATED)
+    @Operation(summary = "Inscription administrateur protegee par token")
+    public AuthResponse registerAdmin(@Valid @RequestBody RegisterAdminRequest request) {
+        return authService.registerAdmin(request);
     }
 
     @PostMapping("/login")

@@ -19,6 +19,7 @@ export class InternshipService {
   search(filters: InternshipSearchRequest) {
     let params = new HttpParams();
     if (filters.keyword)  params = params.set('keyword',  filters.keyword);
+    if (filters.company)  params = params.set('company',  filters.company);
     if (filters.sector)   params = params.set('sector',   filters.sector);
     if (filters.location) params = params.set('location', filters.location);
     if (filters.remote)   params = params.set('remote',   filters.remote);

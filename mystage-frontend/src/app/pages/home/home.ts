@@ -5,6 +5,7 @@ import { Router } from '@angular/router';
 import { InternshipService } from '../../core/services/internship';
 import { AuthService } from '../../core/services/auth';
 import { SeoService } from '../../core/services/seo';
+import { FileUploadService } from '../../core/services/file-upload';
 import { InternshipResponse } from '../../core/models/internship';
 
 @Component({
@@ -18,13 +19,15 @@ export class Home implements OnInit {
   internships = signal<InternshipResponse[]>([]);
   loading     = signal(true);
   keyword     = '';
+  company     = '';
   location    = '';
 
   constructor(
     private internshipService: InternshipService,
     private router: Router,
     public authService: AuthService,
-    private seo: SeoService
+    private seo: SeoService,
+    private fileUploadService: FileUploadService
   ) {}
 
   ngOnInit() {
@@ -43,8 +46,13 @@ export class Home implements OnInit {
     this.router.navigate(['/internships'], {
       queryParams: {
         keyword:  this.keyword  || null,
+        company:  this.company  || null,
         location: this.location || null
       }
     });
+  }
+
+  companyLogoUrl(internship: InternshipResponse): string {
+    return this.fileUploadService.resolveFileUrl(internship.companyLogoUrl || '');
   }
 }
