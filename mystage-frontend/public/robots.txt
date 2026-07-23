@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /company/internships
+Disallow: /my-applications
+
+Sitemap: https://www.mystage.be/sitemap.xml

@@ -1,0 +1,16 @@
+﻿<svg width="720" height="180" viewBox="0 0 720 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="720" height="180" rx="36" fill="#F8FAFC"/>
+  <g transform="translate(52 38)">
+    <rect width="104" height="104" rx="28" fill="#2563EB"/>
+    <path d="M31 62.5C39.2 50.7 47.7 44.8 56.4 44.8C67.9 44.8 73.6 51.5 73.6 64.9V76H61.7V66.5C61.7 59.1 58.8 55.4 53 55.4C47.2 55.4 41.2 60.7 35.1 71.3L31 78V62.5Z" fill="white"/>
+    <path d="M31 29H42.7V76H31V29Z" fill="white"/>
+    <path d="M77.4 29H89.1V76H77.4V29Z" fill="white" opacity="0.85"/>
+    <circle cx="83.3" cy="21.5" r="6.5" fill="white" opacity="0.85"/>
+  </g>
+  <text x="186" y="92" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="58" font-weight="800" letter-spacing="-2">
+    <tspan fill="#2563EB">my</tspan><tspan fill="#111827">stage.be</tspan>
+  </text>
+  <text x="190" y="126" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22" font-weight="500" fill="#64748B">
+    Plateforme de mise en relation entre étudiants et entreprises
+  </text>
+</svg>

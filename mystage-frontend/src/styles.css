@@ -1,0 +1,271 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-size: 18px;
+  }
+
+  h1 { font-size: clamp(2.5rem, 5vw, 5rem); }
+  h2 { font-size: clamp(1.75rem, 3vw, 3rem); }
+  h3 { font-size: clamp(1.25rem, 2vw, 2rem); }
+
+  body {
+    font-size: clamp(1rem, 1.2vw, 1.25rem);
+    overflow-x: hidden;
+  }
+}
+
+@layer components {
+  .app-container {
+    width: min(100% - 2rem, 1900px);
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  @media (min-width: 640px) {
+    .app-container {
+      width: min(100% - 3rem, 1900px);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .app-container {
+      width: min(100% - 5rem, 1900px);
+    }
+  }
+
+  @media (min-width: 1536px) {
+    .app-container {
+      width: min(100% - 7rem, 1900px);
+    }
+  }
+
+  @media (min-width: 1920px) {
+    .app-container {
+      width: min(100% - 8rem, 2100px);
+    }
+
+    .home-hero {
+      padding-top: 8.5rem;
+      padding-bottom: 8.5rem;
+    }
+
+    .home-search {
+      max-width: 1650px;
+    }
+
+    .wide-offer-grid {
+      gap: 1.75rem;
+    }
+
+    .wide-offer-card {
+      padding: 1.75rem;
+      border-radius: 1rem;
+    }
+
+    .wide-logo-frame {
+      height: 10rem;
+    }
+
+    .wide-offer-title {
+      font-size: 1.45rem;
+      line-height: 1.95rem;
+    }
+  }
+
+  .home-hero {
+    position: relative;
+    overflow: hidden;
+    background: #2739a8;
+    min-height: 31rem;
+    display: flex;
+    align-items: center;
+    padding-bottom: 9rem;
+  }
+
+  .home-hero::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -7.5rem;
+    width: 130vw;
+    height: 14rem;
+    transform: translateX(-50%);
+    background: white;
+    border-radius: 0 0 50% 50% / 0 0 100% 100%;
+  }
+
+  .home-hero-content {
+    position: relative;
+    z-index: 1;
+  }
+
+  .home-title {
+    max-width: 58rem;
+    margin-left: auto;
+    margin-right: auto;
+    font-size: clamp(2.8rem, 4.2vw, 4.8rem);
+    line-height: 1.08;
+  }
+
+  .home-subtitle {
+    max-width: 56rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .home-offers-section {
+    max-width: 1500px;
+  }
+
+  .home-offer-card {
+    min-height: 18rem;
+  }
+
+  .auth-page {
+    min-height: calc(100vh - 64px);
+    background: #f9fafb;
+  }
+
+  .auth-layout {
+    width: 100%;
+    min-height: calc(100vh - 64px);
+    display: flex;
+  }
+
+  .auth-brand-panel {
+    width: 52%;
+    padding: clamp(3rem, 4vw, 6rem);
+  }
+
+  .auth-form-panel {
+    width: 48%;
+    padding: clamp(2rem, 4vw, 6rem);
+  }
+
+  .auth-card {
+    width: min(100%, 42rem);
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .auth-card input,
+  .auth-card select,
+  .auth-card button,
+  .auth-card a {
+    font-size: 1rem;
+  }
+
+  .auth-card input,
+  .auth-card select {
+    min-height: 3.25rem;
+  }
+
+  .auth-card h1 {
+    font-size: clamp(2rem, 2.4vw, 3rem);
+    line-height: 1.1;
+  }
+
+  .auth-brand-title {
+    font-size: clamp(2.4rem, 3vw, 4rem);
+    line-height: 1.08;
+  }
+
+  .auth-brand-panel h2 {
+    font-size: clamp(2.4rem, 3vw, 4rem);
+    line-height: 1.08;
+  }
+
+  .auth-brand-panel p,
+  .auth-brand-panel li {
+    font-size: clamp(1rem, 1.1vw, 1.25rem);
+  }
+
+  @media (max-width: 767px) {
+    .auth-layout {
+      min-height: auto;
+    }
+
+    .auth-form-panel {
+      width: 100%;
+      min-height: calc(100vh - 64px);
+      padding: 2rem 1.25rem;
+    }
+  }
+
+  @media (min-width: 1536px) {
+    .home-offer-card {
+      min-height: 20rem;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .home-hero {
+      min-height: auto;
+      padding-top: 5rem;
+      padding-bottom: 7rem;
+    }
+
+    .home-hero::after {
+      bottom: -9rem;
+      height: 12rem;
+      width: 150vw;
+    }
+  }
+}
+
+@layer utilities {
+  @media (min-width: 1920px) {
+    .wide-offer-grid {
+      gap: 2rem !important;
+    }
+
+    .wide-offer-card {
+      padding: 2rem !important;
+      border-radius: 1.1rem !important;
+      min-height: 22rem;
+    }
+
+    .wide-logo-frame {
+      height: 11rem !important;
+    }
+
+    .wide-offer-title {
+      font-size: 1.55rem !important;
+      line-height: 2.05rem !important;
+    }
+
+    .home-hero {
+      min-height: 34rem;
+      padding-top: 8rem;
+      padding-bottom: 11rem !important;
+    }
+
+    .home-search {
+      max-width: 1650px !important;
+    }
+
+    .auth-brand-panel {
+      width: 54%;
+      padding-left: 7rem;
+      padding-right: 7rem;
+    }
+
+    .auth-form-panel {
+      width: 46%;
+      padding-left: 6rem;
+      padding-right: 8rem;
+    }
+
+    .auth-card {
+      width: min(100%, 48rem);
+    }
+
+    .auth-card input,
+    .auth-card select {
+      min-height: 3.6rem;
+    }
+  }
+}
