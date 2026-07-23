@@ -2,6 +2,7 @@ package be.smc.education.mystage.api.controller;
 
 import be.smc.education.mystage.api.dto.request.ApplyRequest;
 import be.smc.education.mystage.api.dto.request.UpdateApplicationAdminRequest;
+import be.smc.education.mystage.api.dto.request.UpdateConventionRequest;
 import be.smc.education.mystage.api.dto.response.ApplicationResponse;
 import be.smc.education.mystage.api.dto.response.PageResponse;
 import be.smc.education.mystage.application.service.ApplicationService;
@@ -109,6 +110,26 @@ public class ApplicationController {
             @RequestBody UpdateApplicationAdminRequest request
     ) {
         return applicationService.updateAdminFollowUp(id, request);
+    }
+
+    @PatchMapping("/applications/{id}/student-convention")
+    @PreAuthorize("hasRole('STUDENT')")
+    public ApplicationResponse uploadStudentConvention(
+            @AuthenticationPrincipal User user,
+            @PathVariable Long id,
+            @RequestBody UpdateConventionRequest request
+    ) {
+        return applicationService.uploadStudentConvention(user.getId(), id, request);
+    }
+
+    @PatchMapping("/applications/{id}/company-convention")
+    @PreAuthorize("hasRole('COMPANY')")
+    public ApplicationResponse uploadCompanyConvention(
+            @AuthenticationPrincipal User user,
+            @PathVariable Long id,
+            @RequestBody UpdateConventionRequest request
+    ) {
+        return applicationService.uploadCompanyConvention(user.getId(), id, request);
     }
 
     @DeleteMapping("/applications/{id}")

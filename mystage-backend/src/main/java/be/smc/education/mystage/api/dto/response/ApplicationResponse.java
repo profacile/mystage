@@ -20,5 +20,7 @@ public record ApplicationResponse(
         ApplicationStatus status,
         ApplicationAdminStatus adminStatus,
         String adminNotes,
+        String conventionUrl,
+        String companyCompletedConventionUrl,
         LocalDateTime appliedAt
 ) {}

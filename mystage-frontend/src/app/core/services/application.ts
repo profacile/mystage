@@ -1,6 +1,13 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { ApplicationResponse, ApplyRequest } from '../models/application';
+import {
+  ApplicationResponse,
+  ApplyRequest,
+  CreateInternshipTaskRequest,
+  InternshipTaskResponse,
+  ReviewInternshipTaskRequest,
+  SubmitInternshipTaskRequest
+} from '../models/application';
 import { PageResponse } from '../models/user';
 import { environment } from '../../../environments/environment';
 
@@ -51,6 +58,40 @@ export class ApplicationService {
 
   getById(id: number) {
     return this.http.get<ApplicationResponse>(`${this.API}/applications/${id}`);
+  }
+
+  getTasks(applicationId: number) {
+    return this.http.get<InternshipTaskResponse[]>(`${this.API}/applications/${applicationId}/tasks`);
+  }
+
+  createTask(applicationId: number, request: CreateInternshipTaskRequest) {
+    return this.http.post<InternshipTaskResponse>(`${this.API}/applications/${applicationId}/tasks`, request);
+  }
+
+  submitTask(taskId: number, request: SubmitInternshipTaskRequest) {
+    return this.http.patch<InternshipTaskResponse>(`${this.API}/tasks/${taskId}/submit`, request);
+  }
+
+  reviewTask(taskId: number, request: ReviewInternshipTaskRequest) {
+    return this.http.patch<InternshipTaskResponse>(`${this.API}/tasks/${taskId}/review`, request);
+  }
+
+  uploadStudentConvention(applicationId: number, conventionUrl: string) {
+    return this.http.patch<ApplicationResponse>(
+      `${this.API}/applications/${applicationId}/student-convention`,
+      { conventionUrl }
+    );
+  }
+
+  uploadCompanyConvention(applicationId: number, conventionUrl: string) {
+    return this.http.patch<ApplicationResponse>(
+      `${this.API}/applications/${applicationId}/company-convention`,
+      { conventionUrl }
+    );
+  }
+
+  deleteTask(taskId: number) {
+    return this.http.delete<void>(`${this.API}/tasks/${taskId}`);
   }
 
   withdraw(applicationId: number) {

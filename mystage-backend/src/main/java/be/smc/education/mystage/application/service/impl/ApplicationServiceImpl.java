@@ -2,6 +2,7 @@ package be.smc.education.mystage.application.service.impl;
 
 import be.smc.education.mystage.api.dto.request.ApplyRequest;
 import be.smc.education.mystage.api.dto.request.UpdateApplicationAdminRequest;
+import be.smc.education.mystage.api.dto.request.UpdateConventionRequest;
 import be.smc.education.mystage.api.dto.response.ApplicationResponse;
 import be.smc.education.mystage.api.dto.response.PageResponse;
 import be.smc.education.mystage.api.mapper.ApplicationMapper;
@@ -250,6 +251,35 @@ public class ApplicationServiceImpl implements ApplicationService {
 
     @Override
     @Transactional
+    public ApplicationResponse uploadStudentConvention(Long userId, Long applicationId, UpdateConventionRequest request) {
+        Application application = findOwnedStudentApplication(userId, applicationId);
+        ensureMatchConfirmed(application);
+        validateConventionUrl(request.conventionUrl());
+
+        application.setConventionUrl(request.conventionUrl().trim());
+        return applicationMapper.toResponse(applicationRepository.save(application));
+    }
+
+    @Override
+    @Transactional
+    public ApplicationResponse uploadCompanyConvention(Long userId, Long applicationId, UpdateConventionRequest request) {
+        Application application = applicationRepository.findById(applicationId)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Candidature non trouvee avec l'ID: " + applicationId));
+
+        if (!isOwnedByCompanyUser(application.getInternship(), userId)) {
+            throw new ResourceNotFoundException(
+                    "Candidature non trouvee avec l'ID: " + applicationId);
+        }
+        ensureMatchConfirmed(application);
+        validateConventionUrl(request.conventionUrl());
+
+        application.setCompanyCompletedConventionUrl(request.conventionUrl().trim());
+        return applicationMapper.toResponse(applicationRepository.save(application));
+    }
+
+    @Override
+    @Transactional
     public void withdraw(Long userId, Long applicationId) {
         Application application = findOwnedStudentApplication(userId, applicationId);
 
@@ -286,5 +316,20 @@ public class ApplicationServiceImpl implements ApplicationService {
         }
 
         return application;
+    }
+
+    private void ensureMatchConfirmed(Application application) {
+        if (application.getStatus() != ApplicationStatus.MATCH_CONFIRMED) {
+            throw new IllegalStateException("Les documents de stage sont disponibles uniquement apres confirmation du match");
+        }
+    }
+
+    private void validateConventionUrl(String conventionUrl) {
+        if (conventionUrl == null || conventionUrl.isBlank()) {
+            throw new IllegalArgumentException("Le document de convention est obligatoire");
+        }
+        if (!conventionUrl.startsWith("/api/v1/files/") && !conventionUrl.startsWith("https://") && !conventionUrl.startsWith("http://")) {
+            throw new IllegalArgumentException("URL de document invalide");
+        }
     }
 }

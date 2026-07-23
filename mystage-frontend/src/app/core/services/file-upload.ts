@@ -39,4 +39,9 @@ export class FileUploadService {
       setTimeout(() => URL.revokeObjectURL(objectUrl), 60_000);
     });
   }
+
+  openFile(url: string): void {
+    if (!url) return;
+    window.open(this.resolveFileUrl(url), '_blank', 'noopener,noreferrer');
+  }
 }

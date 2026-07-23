@@ -48,6 +48,10 @@ public class Application extends BaseEntity {
     @Column(columnDefinition = "TEXT")
     private String adminNotes;
 
+    private String conventionUrl;
+
+    private String companyCompletedConventionUrl;
+
     @Column(nullable = false, updatable = false)
     @Builder.Default
     private LocalDateTime appliedAt = LocalDateTime.now();

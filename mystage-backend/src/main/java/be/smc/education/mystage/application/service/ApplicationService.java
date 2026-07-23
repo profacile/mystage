@@ -2,6 +2,7 @@ package be.smc.education.mystage.application.service;
 
 import be.smc.education.mystage.api.dto.request.ApplyRequest;
 import be.smc.education.mystage.api.dto.request.UpdateApplicationAdminRequest;
+import be.smc.education.mystage.api.dto.request.UpdateConventionRequest;
 import be.smc.education.mystage.api.dto.response.ApplicationResponse;
 import be.smc.education.mystage.api.dto.response.PageResponse;
 import be.smc.education.mystage.domain.enums.ApplicationStatus;
@@ -25,6 +26,10 @@ public interface ApplicationService {
     ApplicationResponse declineByStudent(Long userId, Long applicationId);
 
     ApplicationResponse updateAdminFollowUp(Long applicationId, UpdateApplicationAdminRequest request);
+
+    ApplicationResponse uploadStudentConvention(Long userId, Long applicationId, UpdateConventionRequest request);
+
+    ApplicationResponse uploadCompanyConvention(Long userId, Long applicationId, UpdateConventionRequest request);
 
     void withdraw(Long userId, Long applicationId);
 }
