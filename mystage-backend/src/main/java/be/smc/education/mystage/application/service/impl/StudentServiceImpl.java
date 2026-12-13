@@ -3,8 +3,10 @@ package be.smc.education.mystage.application.service.impl;
 import be.smc.education.mystage.api.dto.request.UpdateStudentRequest;
 import be.smc.education.mystage.api.dto.response.StudentResponse;
 import be.smc.education.mystage.api.mapper.StudentMapper;
+import be.smc.education.mystage.domain.entity.School;
 import be.smc.education.mystage.domain.entity.Student;
 import be.smc.education.mystage.exception.ResourceNotFoundException;
+import be.smc.education.mystage.infrastructure.persistence.SchoolRepository;
 import be.smc.education.mystage.infrastructure.persistence.StudentRepository;
 import be.smc.education.mystage.application.service.StudentService;
 import lombok.RequiredArgsConstructor;
@@ -18,6 +20,7 @@ public class StudentServiceImpl implements StudentService {
 
     private final StudentRepository studentRepository;
     private final StudentMapper studentMapper;
+    private final SchoolRepository schoolRepository;
 
     @Override
     public StudentResponse getById(Long id) {
@@ -44,6 +47,33 @@ public class StudentServiceImpl implements StudentService {
 
         studentMapper.updateEntityFromRequest(request, student);
 
+        return studentMapper.toResponse(studentRepository.save(student));
+    }
+
+    @Override
+    @Transactional
+    public StudentResponse joinSchool(Long userId, String joinCode) {
+        Student student = studentRepository.findByUserId(userId)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Profil étudiant non trouvé pour l'utilisateur: " + userId));
+        String code = joinCode == null ? "" : joinCode.trim();
+        School school = schoolRepository.findByJoinCodeIgnoreCase(code)
+                .orElseThrow(() -> new IllegalArgumentException("Code école invalide"));
+
+        student.setLinkedSchool(school);
+        if (student.getSchool() == null || student.getSchool().isBlank()) {
+            student.setSchool(school.getName());
+        }
+        return studentMapper.toResponse(studentRepository.save(student));
+    }
+
+    @Override
+    @Transactional
+    public StudentResponse leaveSchool(Long userId) {
+        Student student = studentRepository.findByUserId(userId)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Profil étudiant non trouvé pour l'utilisateur: " + userId));
+        student.setLinkedSchool(null);
         return studentMapper.toResponse(studentRepository.save(student));
     }
 

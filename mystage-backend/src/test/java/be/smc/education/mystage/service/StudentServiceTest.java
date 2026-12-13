@@ -27,6 +27,7 @@ class StudentServiceTest {
 
     @Mock StudentRepository studentRepository;
     @Mock StudentMapper studentMapper;
+    @Mock be.smc.education.mystage.infrastructure.persistence.SchoolRepository schoolRepository;
     @InjectMocks StudentServiceImpl studentService;
 
     @Test
@@ -34,7 +35,7 @@ class StudentServiceTest {
     void getById_existingStudent_returnsResponse() {
         Student student = buildStudent(1L, "alice@example.com");
         StudentResponse response = new StudentResponse(1L, "alice@example.com", "Alice", "Test",
-                null, null, null, null, null, null);
+                null, null, null, null, null, null, null, null);
 
         when(studentRepository.findById(1L)).thenReturn(Optional.of(student));
         when(studentMapper.toResponse(student)).thenReturn(response);
@@ -59,7 +60,7 @@ class StudentServiceTest {
     void getMyProfile_existingUser_returnsResponse() {
         Student student = buildStudent(1L, "alice@example.com");
         StudentResponse response = new StudentResponse(1L, "alice@example.com", "Alice", "Test",
-                null, null, null, null, null, null);
+                null, null, null, null, null, null, null, null);
 
         when(studentRepository.findByUserId(1L)).thenReturn(Optional.of(student));
         when(studentMapper.toResponse(student)).thenReturn(response);
@@ -75,7 +76,7 @@ class StudentServiceTest {
     void updateProfile_validRequest_returnsUpdated() {
         Student student = buildStudent(1L, "alice@example.com");
         StudentResponse response = new StudentResponse(1L, "alice@example.com", "Alice", "Updated",
-                null, null, null, null, null, null);
+                null, null, null, null, null, null, null, null);
         UpdateStudentRequest request = new UpdateStudentRequest(
                 "Alice", "Updated", null, null, null, null, null, null
         );

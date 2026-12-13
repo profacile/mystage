@@ -23,6 +23,9 @@ export class InternshipService {
     if (filters.sector)   params = params.set('sector',   filters.sector);
     if (filters.location) params = params.set('location', filters.location);
     if (filters.remote)   params = params.set('remote',   filters.remote);
+    if (filters.internshipType)   params = params.set('internshipType', filters.internshipType);
+    if (filters.paidOnly)         params = params.set('paidOnly', true);
+    if (filters.maxDurationWeeks) params = params.set('maxDurationWeeks', filters.maxDurationWeeks);
     params = params.set('page', filters.page  ?? 0);
     params = params.set('size', filters.size  ?? 20);
     return this.http.get<PageResponse<InternshipResponse>>(this.API, { params });

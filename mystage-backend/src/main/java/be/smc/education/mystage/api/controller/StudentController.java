@@ -1,5 +1,6 @@
 package be.smc.education.mystage.api.controller;
 
+import be.smc.education.mystage.api.dto.request.JoinSchoolRequest;
 import be.smc.education.mystage.api.dto.request.UpdateStudentRequest;
 import be.smc.education.mystage.api.dto.response.StudentResponse;
 import be.smc.education.mystage.domain.entity.User;
@@ -40,6 +41,21 @@ public class StudentController {
             @Valid @RequestBody UpdateStudentRequest request
     ) {
         return studentService.updateProfile(user.getId(), request);
+    }
+
+    @PostMapping("/me/school")
+    @PreAuthorize("hasRole('STUDENT')")
+    public StudentResponse joinSchool(
+            @AuthenticationPrincipal User user,
+            @Valid @RequestBody JoinSchoolRequest request
+    ) {
+        return studentService.joinSchool(user.getId(), request.joinCode());
+    }
+
+    @DeleteMapping("/me/school")
+    @PreAuthorize("hasRole('STUDENT')")
+    public StudentResponse leaveSchool(@AuthenticationPrincipal User user) {
+        return studentService.leaveSchool(user.getId());
     }
 
     @DeleteMapping("/me")

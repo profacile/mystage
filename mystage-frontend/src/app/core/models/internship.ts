@@ -1,5 +1,12 @@
 export type RemoteType = 'FULL' | 'HYBRID' | 'ON_SITE';
 export type InternshipStatus = 'DRAFT' | 'PUBLISHED' | 'CLOSED';
+export type InternshipType = 'ACADEMIC' | 'PROFESSIONAL' | 'WORK_STUDY';
+
+export const INTERNSHIP_TYPE_LABELS: Record<InternshipType, string> = {
+  ACADEMIC: 'Stage académique',
+  PROFESSIONAL: 'Stage professionnel',
+  WORK_STUDY: 'Alternance'
+};
 
 export interface InternshipResponse {
   id: number;
@@ -15,6 +22,9 @@ export interface InternshipResponse {
   companyName: string;
   companyLogoUrl: string;
   status: InternshipStatus;
+  internshipType: InternshipType;
+  paid: boolean;
+  monthlyCompensation?: number | null;
 }
 
 export interface CreateInternshipRequest {
@@ -26,6 +36,9 @@ export interface CreateInternshipRequest {
   durationWeeks?: number;
   sector?: string;
   requiredSkills?: string[];
+  internshipType?: InternshipType;
+  paid?: boolean;
+  monthlyCompensation?: number | null;
 }
 
 export interface InternshipSearchRequest {
@@ -34,6 +47,9 @@ export interface InternshipSearchRequest {
   sector?: string;
   location?: string;
   remote?: RemoteType;
+  internshipType?: InternshipType;
+  paidOnly?: boolean;
+  maxDurationWeeks?: number;
   page?: number;
   size?: number;
 }
@@ -47,4 +63,7 @@ export interface UpdateInternshipRequest {
   durationWeeks?: number;
   sector?: string;
   requiredSkills?: string[];
+  internshipType?: InternshipType;
+  paid?: boolean;
+  monthlyCompensation?: number | null;
 }

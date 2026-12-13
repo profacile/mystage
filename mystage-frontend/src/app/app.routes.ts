@@ -77,6 +77,21 @@ export const routes: Routes = [
     canActivate: [authGuard, roleGuard(['COMPANY'])],
     loadComponent: () => import('./pages/company/applications/applications').then(m => m.Applications)
   },
+  // ── École ──────────────────────────────────────────────────────
+  {
+    path: 'school/register',
+    loadComponent: () => import('./pages/auth/school-register/school-register').then(m => m.SchoolRegister)
+  },
+  {
+    path: 'school',
+    canActivate: [authGuard, roleGuard(['SCHOOL'])],
+    loadComponent: () => import('./pages/school/dashboard/dashboard').then(m => m.SchoolDashboard)
+  },
+  {
+    path: 'school/applications/:id',
+    canActivate: [authGuard, roleGuard(['SCHOOL'])],
+    loadComponent: () => import('./pages/school/application-detail/application-detail').then(m => m.SchoolApplicationDetail)
+  },
   // ── Admin ──────────────────────────────────────────────────────
   {
     path: 'admin',

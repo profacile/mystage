@@ -1,0 +1,104 @@
+<div class="auth-page">
+  <div class="auth-layout">
+
+    <!-- Panneau gauche -->
+    <div class="auth-brand-panel hidden md:flex flex-col justify-between bg-teal-700 text-white">
+      <a routerLink="/" class="flex items-center gap-0.5">
+        <span class="text-2xl font-bold text-white">Stage</span>
+        <span class="text-2xl font-bold text-teal-200">Facile</span>
+      </a>
+      <div>
+        <h2 class="text-4xl font-bold leading-tight mb-4">Suivez les stages<br/>de vos étudiants</h2>
+        <p class="text-teal-100 text-lg">Un tableau de bord pour les coordinateurs de stage : qui cherche encore, qui a trouvé,
+          où en sont les conventions et les livrables.</p>
+        <div class="mt-10 space-y-4">
+          @for (point of points; track point) {
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-full bg-teal-600 flex items-center justify-center flex-shrink-0">
+              <svg class="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/>
+              </svg>
+            </div>
+            <p class="text-teal-50">{{ point }}</p>
+          </div>
+          }
+        </div>
+      </div>
+      <p class="text-teal-300 text-sm">© 2026 StageFacile</p>
+    </div>
+
+    <!-- Formulaire -->
+    <div class="auth-form-panel flex flex-col justify-center overflow-y-auto">
+
+      <a routerLink="/" class="flex items-center gap-0.5 mb-10 md:hidden">
+        <span class="text-2xl font-bold text-blue-600">Stage</span>
+        <span class="text-2xl font-bold text-gray-800">Facile</span>
+      </a>
+
+      <div class="auth-card">
+        <div class="inline-flex items-center gap-1.5 bg-teal-50 text-teal-700 text-xs font-semibold px-3 py-1.5 rounded-full mb-5">
+          Espace école
+        </div>
+
+        <h1 class="text-3xl font-bold text-gray-900 mb-1">Créer un compte établissement</h1>
+        <p class="text-gray-500 text-sm mb-8">Gratuit. Vos étudiants vous rejoignent avec votre code école.</p>
+
+        <form (ngSubmit)="onSubmit()" #registerForm="ngForm" class="space-y-4">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1.5">Nom de l'établissement</label>
+            <input type="text" name="name" [(ngModel)]="form.name" required maxlength="255"
+                   placeholder="Haute École de Mons"
+                   class="w-full px-4 py-3 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent"/>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1.5">Ville</label>
+              <input type="text" name="city" [(ngModel)]="form.city" maxlength="120" placeholder="Mons"
+                     class="w-full px-4 py-3 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent"/>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1.5">Coordinateur·rice</label>
+              <input type="text" name="contactName" [(ngModel)]="form.contactName" maxlength="160" placeholder="Prénom Nom"
+                     class="w-full px-4 py-3 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent"/>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1.5">Email professionnel</label>
+            <input type="email" name="email" [(ngModel)]="form.email" required email placeholder="stages@ecole.be"
+                   class="w-full px-4 py-3 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent"/>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1.5">Mot de passe</label>
+            <div class="relative">
+              <input [type]="showPassword() ? 'text' : 'password'" name="password" [(ngModel)]="form.password"
+                     required minlength="8" placeholder="••••••••"
+                     class="w-full px-4 py-3 pr-20 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent"/>
+              <button type="button" (click)="showPassword.set(!showPassword())"
+                      class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-medium text-gray-500 hover:text-gray-700">
+                {{ showPassword() ? 'Masquer' : 'Afficher' }}
+              </button>
+            </div>
+            <p class="text-xs text-gray-400 mt-1.5">Minimum 8 caractères</p>
+          </div>
+
+          @if (errorMessage) {
+          <div class="bg-red-50 border border-red-200 text-red-600 text-sm rounded-xl px-4 py-3">{{ errorMessage }}</div>
+          }
+
+          <button type="submit" [disabled]="loading || registerForm.invalid"
+                  class="w-full bg-teal-600 hover:bg-teal-700 disabled:bg-teal-300 text-white font-semibold py-3 rounded-xl transition-colors text-sm">
+            @if (loading) { Inscription en cours... } @else { Créer mon compte école }
+          </button>
+        </form>
+
+        <p class="text-center text-sm text-gray-500 mt-6">
+          Déjà inscrit ?
+          <a routerLink="/login" class="text-teal-600 hover:underline font-semibold">Se connecter</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>

@@ -33,13 +33,87 @@
   </div>
   }
 
+  <!-- Barre d'outils : vue + tri -->
+  @if (!loading() && applications().length > 0) {
+  <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+    <div class="inline-flex rounded-lg border border-gray-200 bg-white p-1 text-sm">
+      <button (click)="viewMode.set('list')"
+              class="px-3 py-1.5 rounded-md font-medium"
+              [class]="viewMode() === 'list' ? 'bg-purple-600 text-white' : 'text-gray-600 hover:bg-gray-50'">Liste</button>
+      <button (click)="viewMode.set('board'); closeStudent()"
+              class="px-3 py-1.5 rounded-md font-medium"
+              [class]="viewMode() === 'board' ? 'bg-purple-600 text-white' : 'text-gray-600 hover:bg-gray-50'">Colonnes</button>
+    </div>
+    <label class="flex items-center gap-2 text-sm text-gray-600">
+      Trier par
+      <select [ngModel]="sortBy()" (ngModelChange)="sortBy.set($event)" name="sortBy"
+              class="px-3 py-1.5 rounded-lg border border-gray-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-purple-500">
+        <option value="date">Date de candidature</option>
+        <option value="score">Compatibilité</option>
+      </select>
+    </label>
+  </div>
+  }
+
+  <!-- Vue en colonnes -->
+  @if (!loading() && viewMode() === 'board' && applications().length > 0) {
+  <p class="text-xs text-gray-500 mb-3">Glissez une carte vers « En examen », « Acceptées » ou « Refusées ». Accepter ou refuser envoie un e-mail à l'étudiant.</p>
+  <div class="flex gap-4 overflow-x-auto pb-4">
+    @for (column of columns; track column.id) {
+    <div class="flex-shrink-0 w-64 rounded-xl p-3 transition-colors"
+         [class]="dropTarget() === column.id ? 'bg-purple-50 ring-2 ring-purple-300' : 'bg-gray-50'"
+         (dragover)="onDragOver(column, $event)"
+         (dragleave)="dropTarget.set(null)"
+         (drop)="onDrop(column, $event)">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-sm font-semibold text-gray-700">{{ column.title }}</h2>
+        <span class="text-xs font-medium bg-white border border-gray-200 text-gray-500 px-2 py-0.5 rounded-full">{{ columnApps(column).length }}</span>
+      </div>
+      <div class="space-y-2 min-h-16">
+        @for (app of columnApps(column); track app.id) {
+        <div class="bg-white border border-gray-200 rounded-lg p-3 shadow-sm"
+             [class.cursor-grab]="canDrag(app)"
+             [class.opacity-50]="draggedId() === app.id"
+             [attr.draggable]="canDrag(app)"
+             (dragstart)="onDragStart(app, $event)"
+             (dragend)="onDragEnd()">
+          <p class="text-sm font-semibold text-gray-900">{{ app.studentFirstName }} {{ app.studentLastName }}</p>
+          <p class="text-xs text-gray-400">{{ app.appliedAt | date:'dd/MM/yyyy' }}</p>
+          @if (matchScores().get(app.id); as match) {
+          <span class="inline-flex mt-2 text-[11px] font-semibold px-2 py-0.5 rounded-full" [class]="matchClass(match.score)"
+                [title]="matchTooltip(match)">{{ match.score }} %</span>
+          }
+          @if (app.status === 'DECLINED_BY_STUDENT') {
+          <p class="text-[11px] text-orange-600 mt-1">Déclinée par l'étudiant</p>
+          }
+          <div class="flex items-center justify-between mt-2">
+            <button (click)="openFromBoard(app)" class="text-xs font-semibold text-purple-700 hover:underline">Voir le profil</button>
+            @if (canDrag(app)) {
+            <!-- Alternative au glisser-déposer (clavier, mobile) -->
+            <select (change)="moveTo(app, $any($event.target).value); $any($event.target).value = ''"
+                    class="text-[11px] border border-gray-200 rounded px-1 py-0.5 text-gray-500 bg-white" aria-label="Déplacer">
+              <option value="">Déplacer…</option>
+              @if (app.status !== 'REVIEWED') { <option value="REVIEWED">En examen</option> }
+              @if (app.status !== 'ACCEPTED_BY_COMPANY') { <option value="ACCEPTED_BY_COMPANY">Accepter</option> }
+              @if (app.status !== 'REJECTED') { <option value="REJECTED">Refuser</option> }
+            </select>
+            }
+          </div>
+        </div>
+        }
+      </div>
+    </div>
+    }
+  </div>
+  }
+
   <!-- Layout deux colonnes quand un profil est ouvert -->
-  @if (!loading()) {
+  @if (!loading() && viewMode() === 'list') {
   <div class="flex gap-6" [class.flex-col]="!selectedStudent()">
 
     <!-- Liste candidatures -->
     <div [class]="selectedStudent() ? 'w-full md:w-1/2 space-y-3' : 'w-full space-y-4'">
-      @for (app of applications(); track app.id) {
+      @for (app of sortedApplications(); track app.id) {
       <div class="bg-white border rounded-xl p-5 transition-all cursor-pointer"
            [class]="selectedApp()?.id === app.id
                  ? 'border-purple-300 shadow-md'
@@ -56,6 +130,12 @@
             <div>
               <p class="font-semibold text-gray-900">{{ app.studentFirstName }} {{ app.studentLastName }}</p>
               <p class="text-xs text-gray-400">Postulé le {{ app.appliedAt | date:'dd/MM/yyyy à HH:mm' }}</p>
+              @if (matchScores().get(app.id); as match) {
+              <span class="inline-flex mt-1 text-[11px] font-semibold px-2 py-0.5 rounded-full" [class]="matchClass(match.score)"
+                    [title]="matchTooltip(match)">
+                {{ match.score }} % · {{ matchLabel(match.score) }}{{ match.profileIncomplete ? ' (profil incomplet)' : '' }}
+              </span>
+              }
             </div>
           </div>
 

@@ -1,0 +1,167 @@
+<div class="max-w-screen-xl mx-auto px-4 py-10">
+
+  @if (loading()) {
+  <div class="space-y-4 animate-pulse">
+    <div class="bg-gray-100 h-32 rounded-2xl"></div>
+    <div class="bg-gray-100 h-80 rounded-2xl"></div>
+  </div>
+  }
+
+  @if (!loading() && school()) {
+  <!-- En-tête -->
+  <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6 mb-8">
+    <div>
+      <span class="inline-flex text-xs font-semibold px-3 py-1 rounded-full bg-teal-50 text-teal-700 mb-3">Espace école</span>
+      <h1 class="text-3xl font-bold text-gray-900">{{ school()!.name }}</h1>
+      <p class="text-gray-500 mt-1">
+        {{ school()!.studentCount }} étudiant{{ school()!.studentCount > 1 ? 's' : '' }} rattaché{{ school()!.studentCount > 1 ? 's' : '' }}
+        @if (school()!.city) { · {{ school()!.city }} }
+      </p>
+      <button (click)="toggleEdit()" class="mt-3 text-sm font-medium text-teal-700 hover:underline">
+        {{ editing() ? 'Fermer' : 'Modifier le profil de l\'établissement' }}
+      </button>
+    </div>
+
+    <!-- Code école -->
+    <div class="bg-teal-700 text-white rounded-2xl p-6 lg:w-96">
+      <p class="text-sm text-teal-100">Code à transmettre à vos étudiants</p>
+      <div class="flex items-center gap-3 mt-2">
+        <span class="text-3xl font-mono font-bold tracking-widest select-all">{{ school()!.joinCode }}</span>
+        <button (click)="copyCode()" class="text-xs font-semibold bg-white/15 hover:bg-white/25 px-3 py-1.5 rounded-lg">Copier</button>
+      </div>
+      <p class="text-xs text-teal-100 mt-3">L'étudiant le saisit dans « Mon profil ». Il peut se retirer à tout moment.</p>
+      <button (click)="regenerateCode()" class="text-xs text-teal-100 hover:text-white underline mt-2">Générer un nouveau code</button>
+    </div>
+  </div>
+
+  @if (editing()) {
+  <form (ngSubmit)="saveProfile()" class="bg-white border border-gray-200 rounded-2xl p-6 mb-8 grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div>
+      <label class="block text-sm font-medium text-gray-700 mb-1.5">Nom de l'établissement</label>
+      <input type="text" name="name" [(ngModel)]="form.name" required maxlength="255"
+             class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"/>
+    </div>
+    <div>
+      <label class="block text-sm font-medium text-gray-700 mb-1.5">Ville</label>
+      <input type="text" name="city" [(ngModel)]="form.city" maxlength="120"
+             class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"/>
+    </div>
+    <div>
+      <label class="block text-sm font-medium text-gray-700 mb-1.5">Coordinateur·rice</label>
+      <input type="text" name="contactName" [(ngModel)]="form.contactName" maxlength="160"
+             class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"/>
+    </div>
+    <div>
+      <label class="block text-sm font-medium text-gray-700 mb-1.5">Téléphone</label>
+      <input type="tel" name="phone" [(ngModel)]="form.phone" maxlength="40"
+             class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"/>
+    </div>
+    <div class="md:col-span-2">
+      <label class="block text-sm font-medium text-gray-700 mb-1.5">Site web</label>
+      <input type="url" name="website" [(ngModel)]="form.website" maxlength="500"
+             class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"/>
+    </div>
+    <div class="md:col-span-2">
+      <button type="submit" [disabled]="saving()"
+              class="bg-teal-600 hover:bg-teal-700 disabled:bg-teal-300 text-white font-semibold px-6 py-2.5 rounded-xl text-sm">
+        @if (saving()) { Sauvegarde... } @else { Enregistrer }
+      </button>
+    </div>
+  </form>
+  }
+
+  <!-- Indicateurs (cliquables = filtres) -->
+  <div class="grid grid-cols-2 md:grid-cols-5 gap-3 mb-6">
+    <button (click)="filter.set('ALL')"
+            class="text-left bg-white border rounded-2xl p-4 transition-colors"
+            [class]="filter() === 'ALL' ? 'border-teal-500 ring-1 ring-teal-500' : 'border-gray-200 hover:border-gray-300'">
+      <p class="text-2xl font-bold text-gray-900">{{ students().length }}</p>
+      <p class="text-xs text-gray-500 mt-1">Tous</p>
+    </button>
+    @for (stage of stages; track stage) {
+    <button (click)="filter.set(stage)"
+            class="text-left bg-white border rounded-2xl p-4 transition-colors"
+            [class]="filter() === stage ? 'border-teal-500 ring-1 ring-teal-500' : 'border-gray-200 hover:border-gray-300'">
+      <p class="text-2xl font-bold text-gray-900">{{ counts()[stage] }}</p>
+      <p class="text-xs text-gray-500 mt-1">{{ stageLabels[stage] }}</p>
+    </button>
+    }
+  </div>
+
+  @if (tasksToReview() > 0) {
+  <p class="text-sm text-amber-700 bg-amber-50 border border-amber-200 rounded-xl px-4 py-3 mb-6">
+    {{ tasksToReview() }} livrable{{ tasksToReview() > 1 ? 's' : '' }} en attente de validation par les tuteurs en entreprise.
+  </p>
+  }
+
+  <!-- Liste -->
+  <div class="bg-white border border-gray-200 rounded-2xl">
+    <div class="p-4 border-b border-gray-100">
+      <input type="search" [ngModel]="search()" (ngModelChange)="search.set($event)" name="search"
+             placeholder="Rechercher un étudiant, une filière, une entreprise..."
+             class="w-full md:w-96 px-4 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"/>
+    </div>
+
+    @if (students().length === 0) {
+    <div class="text-center py-16 px-4 text-gray-500">
+      <p class="font-semibold text-gray-700">Aucun étudiant rattaché pour l'instant</p>
+      <p class="text-sm mt-1">Transmettez le code <span class="font-mono font-semibold">{{ school()!.joinCode }}</span> à vos étudiants :
+        ils le saisissent dans leur profil StageFacile.</p>
+    </div>
+    } @else if (filteredRows().length === 0) {
+    <p class="text-center py-12 text-sm text-gray-500">Aucun étudiant ne correspond à ce filtre.</p>
+    }
+
+    <div class="divide-y divide-gray-100">
+      @for (row of filteredRows(); track row.student.id) {
+      <div class="p-4 flex flex-col md:flex-row md:items-center gap-4">
+        <div class="md:w-1/4 min-w-0">
+          <p class="font-semibold text-gray-900 truncate">{{ row.student.firstName }} {{ row.student.lastName }}</p>
+          <p class="text-xs text-gray-500 truncate">
+            {{ row.student.fieldOfStudy || 'Filière non renseignée' }}
+            @if (row.student.graduationYear) { · {{ row.student.graduationYear }} }
+          </p>
+          <span class="inline-flex mt-1.5 text-[11px] font-semibold px-2.5 py-0.5 rounded-full" [class]="stageClasses[row.stage]">
+            {{ stageLabels[row.stage] }}
+          </span>
+        </div>
+
+        <div class="flex-1 min-w-0 text-sm">
+          @if (row.main) {
+          <p class="font-medium text-gray-800 truncate">{{ row.main.internshipTitle }}</p>
+          <p class="text-xs text-gray-500 truncate">
+            {{ row.main.companyName }} · {{ statusLabels[row.main.status] }}
+            @if (row.main.startDate) { · début {{ row.main.startDate | date:'dd/MM/yyyy' }} }
+          </p>
+          @if (row.student.applications.length > 1) {
+          <p class="text-xs text-gray-400">{{ row.student.applications.length }} candidatures au total</p>
+          }
+          } @else {
+          <p class="text-xs text-gray-400">Pas encore de candidature</p>
+          }
+        </div>
+
+        <div class="md:w-56 text-xs text-gray-600 space-y-1">
+          @if (row.main?.status === 'MATCH_CONFIRMED') {
+          <p>Convention :
+            <span class="font-semibold" [class]="row.main!.conventionCompleted ? 'text-green-700' : row.main!.conventionSent ? 'text-amber-700' : 'text-gray-500'">
+              {{ row.main!.conventionCompleted ? 'complétée' : row.main!.conventionSent ? 'envoyée' : 'non déposée' }}
+            </span>
+          </p>
+          <p>Livrables : <span class="font-semibold">{{ row.main!.tasksApproved }}/{{ row.main!.tasksTotal }}</span> validés</p>
+          }
+        </div>
+
+        <div class="flex items-center gap-2 md:justify-end">
+          @if (row.main) {
+          <a [routerLink]="['/school/applications', row.main.id]"
+             class="text-sm font-semibold text-teal-700 bg-teal-50 hover:bg-teal-100 px-3 py-2 rounded-lg">Suivi</a>
+          }
+          <button (click)="removeStudent(row)" class="text-xs text-gray-400 hover:text-red-600 px-2 py-2">Retirer</button>
+        </div>
+      </div>
+      }
+    </div>
+  </div>
+  }
+</div>

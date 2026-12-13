@@ -7,7 +7,8 @@ import {
   LoginRequest,
   RegisterStudentRequest,
   RegisterCompanyRequest,
-  RegisterAdminRequest
+  RegisterAdminRequest,
+  RegisterSchoolRequest
 } from '../models/auth';
 import { Role } from '../models/user';
 import { environment } from '../../../environments/environment';
@@ -53,6 +54,12 @@ export class AuthService {
     );
   }
 
+  registerSchool(request: RegisterSchoolRequest) {
+    return this.http.post<AuthResponse>(`${this.API}/register/school`, request).pipe(
+      tap(res => this.saveSession(res))
+    );
+  }
+
   registerAdmin(request: RegisterAdminRequest) {
     return this.http.post<AuthResponse>(`${this.API}/register/admin`, request).pipe(
       tap(res => this.saveSession(res, '/admin'))
@@ -88,7 +95,7 @@ resetPassword(token: string, newPassword: string) {
     return localStorage.getItem(this.TOKEN_KEY);
   }
 
-  private saveSession(res: AuthResponse, redirectTo = '/') {
+  private saveSession(res: AuthResponse, redirectTo = res.role === 'SCHOOL' ? '/school' : '/') {
     localStorage.setItem(this.TOKEN_KEY, res.accessToken);
     localStorage.setItem(this.ROLE_KEY, res.role);
     localStorage.setItem(this.NAME_KEY, res.name);

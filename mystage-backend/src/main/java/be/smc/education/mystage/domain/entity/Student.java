@@ -27,6 +27,11 @@ public class Student extends BaseEntity {
     private String lastName;
 
     private String school;
+
+    /** Établissement auquel l'étudiant s'est rattaché avec le code école. */
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "school_id")
+    private School linkedSchool;
     private String fieldOfStudy;
     private Integer graduationYear;
 

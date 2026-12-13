@@ -10,7 +10,7 @@ import { ToastService } from '../../../core/services/toast';
 import { FileUploadService } from '../../../core/services/file-upload';
 import { SeoService } from '../../../core/services/seo';
 import { extractErrorMessage } from '../../../core/utils/error.utils';
-import { InternshipResponse } from '../../../core/models/internship';
+import { INTERNSHIP_TYPE_LABELS, InternshipResponse } from '../../../core/models/internship';
 import { ApplyRequest } from '../../../core/models/application';
 
 @Component({
@@ -21,6 +21,7 @@ import { ApplyRequest } from '../../../core/models/application';
 })
 export class InternshipDetail implements OnInit {
 
+  readonly typeLabels = INTERNSHIP_TYPE_LABELS;
   internship   = signal<InternshipResponse | null>(null);
   loading      = signal(true);
   applying     = signal(false);

@@ -10,6 +10,8 @@ public record StudentResponse(
         Integer graduationYear,
         String bio,
         String cvUrl,
-        java.util.List<String> skills
+        java.util.List<String> skills,
+        Long linkedSchoolId,
+        String linkedSchoolName
 ) {
 }

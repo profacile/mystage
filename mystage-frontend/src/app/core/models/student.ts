@@ -9,6 +9,8 @@ export interface StudentResponse {
   bio: string;
   cvUrl: string;
   skills: string[];
+  linkedSchoolId?: number | null;
+  linkedSchoolName?: string | null;
 }
 
 export interface UpdateStudentRequest {

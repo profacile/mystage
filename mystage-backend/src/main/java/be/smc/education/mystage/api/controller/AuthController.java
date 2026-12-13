@@ -38,6 +38,13 @@ public class AuthController {
         return authService.registerCompany(request);
     }
 
+    @PostMapping("/register/school")
+    @ResponseStatus(HttpStatus.CREATED)
+    @Operation(summary = "Inscription école / établissement")
+    public AuthResponse registerSchool(@Valid @RequestBody be.smc.education.mystage.api.dto.request.RegisterSchoolRequest request) {
+        return authService.registerSchool(request);
+    }
+
     @PostMapping("/register/admin")
     @ResponseStatus(HttpStatus.CREATED)
     @Operation(summary = "Inscription administrateur protegee par token")

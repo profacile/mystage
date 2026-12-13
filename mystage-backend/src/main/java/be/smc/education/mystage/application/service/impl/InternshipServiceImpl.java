@@ -14,6 +14,7 @@ import be.smc.education.mystage.domain.enums.RemoteType;
 import be.smc.education.mystage.exception.ResourceNotFoundException;
 import be.smc.education.mystage.infrastructure.persistence.CompanyRepository;
 import be.smc.education.mystage.infrastructure.persistence.InternshipRepository;
+import be.smc.education.mystage.infrastructure.persistence.spec.InternshipSpecifications;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.PageRequest;
@@ -37,13 +38,7 @@ public class InternshipServiceImpl implements InternshipService {
     public PageResponse<InternshipResponse> search(InternshipSearchRequest filters, int page, int size) {
         Pageable pageable = PageRequest.of(page, size);
 
-        // Specification.where() déprécié → on part directement de hasStatus (toujours non-null)
-        Specification<Internship> spec = hasStatus(InternshipStatus.PUBLISHED)
-                .and(hasKeyword(filters.keyword()))
-                .and(hasCompany(filters.company()))
-                .and(hasSector(filters.sector()))
-                .and(hasLocation(filters.location()))
-                .and(hasRemote(filters.remote()));
+        Specification<Internship> spec = InternshipSpecifications.publishedMatching(filters);
 
         return PageResponse.from(
                 internshipRepository.findAll(spec, pageable)
@@ -87,6 +82,7 @@ public class InternshipServiceImpl implements InternshipService {
 
         Internship internship = internshipMapper.toEntity(request);
         internship.setCompany(company);
+        normalizeTypeAndCompensation(internship);
 
         return internshipMapper.toResponse(internshipRepository.save(internship));
     }
@@ -96,6 +92,7 @@ public class InternshipServiceImpl implements InternshipService {
     public InternshipResponse update(Long userId, Long internshipId, UpdateInternshipRequest request) {
         Internship internship = getOwnedInternship(userId, internshipId);
         internshipMapper.updateEntityFromRequest(request, internship);
+        normalizeTypeAndCompensation(internship);
         return internshipMapper.toResponse(internshipRepository.save(internship));
     }
 
@@ -109,6 +106,7 @@ public class InternshipServiceImpl implements InternshipService {
         }
 
         internship.setStatus(InternshipStatus.PUBLISHED);
+        internship.setPublishedAt(java.time.LocalDateTime.now());
         return internshipMapper.toResponse(internshipRepository.save(internship));
     }
 
@@ -160,62 +158,16 @@ public class InternshipServiceImpl implements InternshipService {
                 && internship.getCompany().getUser().getId().equals(userId);
     }
 
-    // ── Specifications ───────────────────────
-
-    private Specification<Internship> hasStatus(InternshipStatus status) {
-        return (root, query, cb) -> cb.equal(root.get("status"), status);
-    }
-
-    private Specification<Internship> hasKeyword(String keyword) {
-        if (keyword == null || keyword.isBlank()) return null;
-        return (root, query, cb) -> cb.or(
-                cb.like(cb.lower(root.get("title")), "%" + keyword.toLowerCase() + "%"),
-                cb.like(cb.lower(root.get("description")), "%" + keyword.toLowerCase() + "%")
-        );
-    }
-
-    private Specification<Internship> hasSector(String sector) {
-        if (sector == null || sector.isBlank()) return null;
-        List<String> aliases = sectorAliases(sector);
-        return (root, query, cb) -> cb.lower(root.get("sector")).in(aliases);
-    }
-
-    private Specification<Internship> hasCompany(String company) {
-        if (company == null || company.isBlank()) return null;
-        return (root, query, cb) -> cb.like(
-                cb.lower(root.join("company").get("name")),
-                "%" + company.toLowerCase() + "%"
-        );
-    }
-
-    private Specification<Internship> hasLocation(String location) {
-        if (location == null || location.isBlank()) return null;
-        return (root, query, cb) -> cb.like(cb.lower(root.get("location")), "%" + location.toLowerCase() + "%");
-    }
-
-    private Specification<Internship> hasRemote(RemoteType remote) {
-        if (remote == null) return null;
-        return (root, query, cb) -> cb.equal(root.get("remote"), remote);
-    }
-
-    private List<String> sectorAliases(String sector) {
-        String normalized = sector.trim().toLowerCase();
-        return switch (normalized) {
-            case "informatique / it", "it", "ict", "informatique", "software", "developpement", "développement" ->
-                    List.of("informatique / it", "it", "ict", "informatique", "software", "developpement", "développement");
-            case "comptabilite / finance", "comptabilité / finance", "finance", "comptabilite", "comptabilité", "comptable", "accounting" ->
-                    List.of("comptabilite / finance", "comptabilité / finance", "finance", "comptabilite", "comptabilité", "comptable", "accounting");
-            case "marketing / communication", "marketing", "communication" ->
-                    List.of("marketing / communication", "marketing", "communication");
-            case "vente / commerce", "vente", "commerce", "commercial" ->
-                    List.of("vente / commerce", "vente", "commerce", "commercial");
-            case "administration / secretariat", "administration / secrétariat", "administration", "secretariat", "secrétariat" ->
-                    List.of("administration / secretariat", "administration / secrétariat", "administration", "secretariat", "secrétariat");
-            case "logistique / supply chain", "logistique", "supply chain" ->
-                    List.of("logistique / supply chain", "logistique", "supply chain");
-            case "ingenierie / technique", "ingénierie / technique", "ingenierie", "ingénierie", "technique" ->
-                    List.of("ingenierie / technique", "ingénierie / technique", "ingenierie", "ingénierie", "technique");
-            default -> List.of(normalized);
-        };
+    /** Valeurs par défaut et cohérence : pas d'indemnité sur un stage non rémunéré. */
+    private void normalizeTypeAndCompensation(Internship internship) {
+        if (internship.getInternshipType() == null) {
+            internship.setInternshipType(be.smc.education.mystage.domain.enums.InternshipType.ACADEMIC);
+        }
+        if (internship.getPaid() == null) {
+            internship.setPaid(internship.getMonthlyCompensation() != null && internship.getMonthlyCompensation() > 0);
+        }
+        if (!internship.getPaid()) {
+            internship.setMonthlyCompensation(null);
+        }
     }
 }

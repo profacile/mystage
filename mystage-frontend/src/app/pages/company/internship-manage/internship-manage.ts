@@ -3,7 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { InternshipService } from '../../../core/services/internship';
 import { ToastService } from '../../../core/services/toast';
-import { InternshipResponse, CreateInternshipRequest, UpdateInternshipRequest } from '../../../core/models/internship';
+import { InternshipResponse, CreateInternshipRequest, UpdateInternshipRequest, InternshipType, INTERNSHIP_TYPE_LABELS } from '../../../core/models/internship';
 import { SECTOR_OPTIONS } from '../../../core/models/sector';
 
 @Component({
@@ -23,13 +23,16 @@ export class InternshipManage implements OnInit {
   sectorOptions = SECTOR_OPTIONS;
 
   // ── Edition ──────────────────────────────
+  readonly internshipTypes: InternshipType[] = ['ACADEMIC', 'PROFESSIONAL', 'WORK_STUDY'];
+  readonly typeLabels = INTERNSHIP_TYPE_LABELS;
+
   editingId      = signal<number | null>(null);
   editForm: UpdateInternshipRequest = {};
   editSkillsInput = '';
   editSaving     = signal(false);
 
   form: CreateInternshipRequest = {
-    title: '', description: '', remote: 'ON_SITE'
+    title: '', description: '', remote: 'ON_SITE', internshipType: 'ACADEMIC', paid: false
   };
 
   constructor(
@@ -83,7 +86,10 @@ export class InternshipManage implements OnInit {
       startDate:     internship.startDate,
       durationWeeks: internship.durationWeeks,
       sector:        internship.sector,
-      requiredSkills: [...internship.requiredSkills]
+      requiredSkills: [...internship.requiredSkills],
+      internshipType: internship.internshipType,
+      paid:          internship.paid,
+      monthlyCompensation: internship.monthlyCompensation
     };
     this.editSkillsInput = internship.requiredSkills.join(', ');
     // Fermer le formulaire de création si ouvert
@@ -151,7 +157,7 @@ export class InternshipManage implements OnInit {
   }
 
   resetForm() {
-    this.form = { title: '', description: '', remote: 'ON_SITE' };
+    this.form = { title: '', description: '', remote: 'ON_SITE', internshipType: 'ACADEMIC', paid: false };
     this.skillsInput = '';
   }
 }

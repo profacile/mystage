@@ -10,4 +10,6 @@ public interface InternshipTaskRepository extends JpaRepository<InternshipTask, 
     List<InternshipTask> findByApplicationIdOrderByPositionAscCreatedAtAsc(Long applicationId);
 
     int countByApplicationId(Long applicationId);
+
+    List<InternshipTask> findByApplicationIdIn(java.util.Collection<Long> applicationIds);
 }

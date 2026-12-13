@@ -52,6 +52,47 @@
         }
       </div>
 
+      <!-- Card établissement -->
+      <div class="bg-white border border-gray-200 rounded-2xl p-6">
+        <h3 class="text-sm font-semibold text-gray-700 mb-3">Mon établissement</h3>
+        @if (profile()!.linkedSchoolName) {
+        <p class="text-sm text-gray-800">Rattaché·e à <span class="font-semibold">{{ profile()!.linkedSchoolName }}</span></p>
+        <p class="text-xs text-gray-500 mt-1">Votre coordinateur de stage voit vos candidatures, votre convention et vos livrables.
+          Il ne voit pas vos lettres de motivation.</p>
+        <button (click)="leaveSchool()" class="mt-3 text-xs text-gray-500 hover:text-red-600 underline">Quitter cet établissement</button>
+        } @else {
+        <p class="text-xs text-gray-500 mb-3">Saisissez le code transmis par votre école pour que votre coordinateur de stage suive votre parcours.</p>
+        <form (ngSubmit)="joinSchool()" class="flex gap-2">
+          <input type="text" name="joinCode" [(ngModel)]="joinCode" maxlength="12" placeholder="Code école"
+                 class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-gray-300 text-sm uppercase font-mono tracking-wider focus:outline-none focus:ring-2 focus:ring-teal-500"/>
+          <button type="submit" [disabled]="joiningSchool() || !joinCode.trim()"
+                  class="bg-teal-600 hover:bg-teal-700 disabled:bg-teal-300 text-white text-sm font-semibold px-4 py-2 rounded-xl">
+            Rejoindre
+          </button>
+        </form>
+        }
+      </div>
+
+      <!-- Card alertes e-mail -->
+      <div class="bg-white border border-gray-200 rounded-2xl p-6">
+        <h3 class="text-sm font-semibold text-gray-700 mb-3">Mes alertes e-mail</h3>
+        @if (alerts().length === 0) {
+        <p class="text-xs text-gray-500">Aucune alerte. Depuis la page <a routerLink="/internships" class="text-blue-600 hover:underline">Offres de stage</a>,
+          filtrez puis cliquez sur « Créer une alerte » pour recevoir les nouvelles offres.</p>
+        }
+        <ul class="space-y-2">
+          @for (alert of alerts(); track alert.id) {
+          <li class="flex items-start justify-between gap-2 text-sm border border-gray-100 rounded-xl px-3 py-2">
+            <div class="min-w-0">
+              <p class="font-medium text-gray-800 truncate">{{ alertText(alert) }}</p>
+              <p class="text-xs text-gray-400">{{ alert.frequency === 'DAILY' ? 'Chaque jour' : 'Chaque semaine' }}</p>
+            </div>
+            <button (click)="deleteAlert(alert)" class="text-xs text-gray-400 hover:text-red-600 flex-shrink-0">Supprimer</button>
+          </li>
+          }
+        </ul>
+      </div>
+
       <!-- Card CV -->
       <div class="bg-white border border-gray-200 rounded-2xl p-6">
         <h3 class="text-sm font-semibold text-gray-700 mb-3">Mon CV</h3>

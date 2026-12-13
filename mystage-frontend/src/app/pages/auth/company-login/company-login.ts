@@ -24,7 +24,7 @@ export class CompanyLogin {
     private router: Router,
     private seo: SeoService
   ) {
-    this.seo.setPage('Espace entreprise — Connexion', 'Connectez-vous à votre espace recruteur mystage.be.');
+    this.seo.setPage('Espace entreprise — Connexion', 'Connectez-vous à votre espace recruteur StageFacile.');
     if (this.authService.isLoggedIn()) this.router.navigate(['/']);
   }
 

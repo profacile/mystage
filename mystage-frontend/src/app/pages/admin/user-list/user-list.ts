@@ -98,6 +98,7 @@ export class UserList implements OnInit {
     const map: Record<string, string> = {
       STUDENT:  'bg-blue-100 text-blue-700',
       COMPANY:  'bg-purple-100 text-purple-700',
+      SCHOOL:   'bg-teal-100 text-teal-700',
       ADMIN:    'bg-red-100 text-red-700'
     };
     return map[role] ?? 'bg-gray-100 text-gray-600';

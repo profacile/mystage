@@ -49,9 +49,9 @@ export class ApplicationDetail implements OnInit {
       return '#';
     }
 
-    const subject = encodeURIComponent(`Suite candidature MyStage - ${app.internshipTitle}`);
+    const subject = encodeURIComponent(`Suite candidature StageFacile - ${app.internshipTitle}`);
     const body = encodeURIComponent(
-      `Bonjour,\n\nMa candidature pour le stage "${app.internshipTitle}" a ete acceptee sur MyStage.\n\nJe vous contacte afin d'organiser les prochaines etapes: entretien final, convention de stage et date de demarrage.\n\nBien cordialement,`
+      `Bonjour,\n\nMa candidature pour le stage "${app.internshipTitle}" a ete acceptee sur StageFacile.\n\nJe vous contacte afin d'organiser les prochaines etapes: entretien final, convention de stage et date de demarrage.\n\nBien cordialement,`
     );
 
     return `mailto:${app.companyEmail}?subject=${subject}&body=${body}`;
@@ -65,7 +65,7 @@ export class ApplicationDetail implements OnInit {
       next: (updated) => {
         this.application.set(updated);
         this.loadTasks(updated.id);
-        this.toast.success('Votre confirmation a ete envoyee. MyStage va suivre le dossier administratif.');
+        this.toast.success('Votre confirmation a ete envoyee. StageFacile va suivre le dossier administratif.');
       }
     });
   }

@@ -51,6 +51,22 @@ public class Internship extends BaseEntity {
     @Builder.Default
     private InternshipStatus status = InternshipStatus.DRAFT;
 
+    @Enumerated(EnumType.STRING)
+    @Column(name = "internship_type", nullable = false)
+    @Builder.Default
+    private be.smc.education.mystage.domain.enums.InternshipType internshipType =
+            be.smc.education.mystage.domain.enums.InternshipType.ACADEMIC;
+
+    @Column(nullable = false)
+    @Builder.Default
+    private Boolean paid = false;
+
+    /** Indemnité mensuelle brute en euros, facultative. */
+    private Integer monthlyCompensation;
+
+    /** Date de (dernière) publication : sert aux alertes e-mail. */
+    private java.time.LocalDateTime publishedAt;
+
     @OneToMany(mappedBy = "internship", cascade = CascadeType.ALL, orphanRemoval = true)
     @Builder.Default
     private List<Application> applications = new ArrayList<>();

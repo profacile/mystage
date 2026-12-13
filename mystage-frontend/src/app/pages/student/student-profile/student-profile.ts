@@ -1,6 +1,10 @@
 import { Component, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { DatePipe } from '@angular/common';
+import { RouterLink } from '@angular/router';
+import { JobAlertService } from '../../../core/services/job-alert';
+import { JobAlertResponse, alertLabel } from '../../../core/models/job-alert';
+import { INTERNSHIP_TYPE_LABELS } from '../../../core/models/internship';
 import { forkJoin } from 'rxjs';
 import { StudentService } from '../../../core/services/student';
 import { ApplicationService } from '../../../core/services/application';
@@ -12,7 +16,7 @@ import { ApplicationResponse } from '../../../core/models/application';
 
 @Component({
   selector: 'app-student-profile',
-  imports: [FormsModule, DatePipe],
+  imports: [FormsModule, DatePipe, RouterLink],
   templateUrl: './student-profile.html',
   styleUrl: './student-profile.css'
 })
@@ -25,6 +29,9 @@ export class StudentProfile implements OnInit {
   saving         = signal(false);
   successMessage = signal('');
   skillsInput    = '';
+  joinCode       = '';
+  joiningSchool  = signal(false);
+  alerts         = signal<JobAlertResponse[]>([]);
   form: UpdateStudentRequest = {};
 
   constructor(
@@ -32,11 +39,13 @@ export class StudentProfile implements OnInit {
     private applicationService: ApplicationService,
     private toast: ToastService,
     public fileUploadService: FileUploadService,
-    private seo: SeoService
+    private seo: SeoService,
+    private jobAlertService: JobAlertService
   ) {}
 
   ngOnInit() {
     this.seo.setPage('Mon profil');
+    this.jobAlertService.getMyAlerts().subscribe({ next: alerts => this.alerts.set(alerts) });
     forkJoin({
       profile:      this.studentService.getMyProfile(),
       applications: this.applicationService.getMyApplications()
@@ -66,6 +75,40 @@ export class StudentProfile implements OnInit {
       cvUrl: p.cvUrl, skills: [...p.skills]
     };
     this.skillsInput = p.skills.join(', ');
+  }
+
+  alertText(alert: JobAlertResponse): string {
+    return alertLabel(alert, INTERNSHIP_TYPE_LABELS);
+  }
+
+  deleteAlert(alert: JobAlertResponse) {
+    this.jobAlertService.delete(alert.id).subscribe({
+      next: () => { this.alerts.update(list => list.filter(a => a.id !== alert.id)); this.toast.success('Alerte supprimée'); },
+      error: () => this.toast.error('Erreur lors de la suppression')
+    });
+  }
+
+  joinSchool() {
+    const code = this.joinCode.trim();
+    if (!code) return;
+    this.joiningSchool.set(true);
+    this.studentService.joinSchool(code).subscribe({
+      next: (res) => {
+        this.profile.set(res);
+        this.joinCode = '';
+        this.joiningSchool.set(false);
+        this.toast.success(`Vous êtes rattaché·e à ${res.linkedSchoolName}`);
+      },
+      error: () => { this.joiningSchool.set(false); this.toast.error('Code école invalide'); }
+    });
+  }
+
+  leaveSchool() {
+    if (!confirm('Quitter votre établissement ? Il ne verra plus le suivi de vos candidatures et stages.')) return;
+    this.studentService.leaveSchool().subscribe({
+      next: (res) => { this.profile.set(res); this.toast.success('Rattachement retiré'); },
+      error: () => this.toast.error('Erreur, réessayez')
+    });
   }
 
   saveProfile() {

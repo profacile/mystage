@@ -32,3 +32,13 @@ export interface RegisterAdminRequest {
   password: string;
   name: string;
 }
+
+export interface RegisterSchoolRequest {
+  email: string;
+  password: string;
+  name: string;
+  city?: string;
+  contactName?: string;
+  phone?: string;
+  website?: string;
+}

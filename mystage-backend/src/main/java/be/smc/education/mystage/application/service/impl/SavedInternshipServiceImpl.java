@@ -80,7 +80,10 @@ public class SavedInternshipServiceImpl implements SavedInternshipService {
                 i.getCompany().getId(),
                 i.getCompany().getName(),
                 i.getCompany().getLogoUrl(),
-                i.getStatus()
+                i.getStatus(),
+                i.getInternshipType(),
+                i.getPaid(),
+                i.getMonthlyCompensation()
         );
     }
 }

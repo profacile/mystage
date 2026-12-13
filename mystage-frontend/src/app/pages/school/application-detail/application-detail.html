@@ -1,0 +1,85 @@
+<div class="max-w-4xl mx-auto px-4 py-10">
+  <a routerLink="/school" class="text-sm text-teal-700 hover:underline">← Retour à l'espace école</a>
+
+  @if (loading()) {
+  <div class="mt-6 space-y-4 animate-pulse">
+    <div class="bg-gray-100 h-32 rounded-2xl"></div>
+    <div class="bg-gray-100 h-64 rounded-2xl"></div>
+  </div>
+  }
+
+  @if (notFound()) {
+  <p class="mt-10 text-center text-gray-500">Ce suivi n'existe pas ou l'étudiant n'est plus rattaché à votre établissement.</p>
+  }
+
+  @if (detail(); as d) {
+  <div class="bg-white border border-gray-200 rounded-2xl p-6 mt-6">
+    <p class="text-sm text-gray-500">{{ d.studentFirstName }} {{ d.studentLastName }} ·
+      <a [href]="'mailto:' + d.studentEmail" class="text-teal-700 hover:underline">{{ d.studentEmail }}</a></p>
+    <h1 class="text-2xl font-bold text-gray-900 mt-1">{{ d.application.internshipTitle }}</h1>
+    <p class="text-gray-600 mt-1">
+      {{ d.application.companyName }}
+      @if (d.application.location) { · {{ d.application.location }} }
+    </p>
+    <div class="flex flex-wrap gap-2 mt-4 text-xs font-semibold">
+      <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-700">{{ statusLabels[d.application.status] }}</span>
+      @if (d.application.status === 'MATCH_CONFIRMED') {
+      <span class="px-3 py-1 rounded-full bg-teal-50 text-teal-700">Suivi administratif : {{ adminLabels[d.application.adminStatus] }}</span>
+      }
+    </div>
+    <dl class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6 text-sm">
+      <div><dt class="text-gray-400 text-xs">Candidature</dt><dd class="font-medium">{{ d.application.appliedAt | date:'dd/MM/yyyy' }}</dd></div>
+      <div><dt class="text-gray-400 text-xs">Début</dt><dd class="font-medium">{{ d.application.startDate ? (d.application.startDate | date:'dd/MM/yyyy') : '—' }}</dd></div>
+      <div><dt class="text-gray-400 text-xs">Durée</dt><dd class="font-medium">{{ d.application.durationWeeks ? d.application.durationWeeks + ' semaines' : '—' }}</dd></div>
+      <div><dt class="text-gray-400 text-xs">Contact entreprise</dt>
+        <dd class="font-medium truncate"><a [href]="'mailto:' + d.companyEmail" class="text-teal-700 hover:underline">{{ d.companyEmail }}</a></dd></div>
+    </dl>
+  </div>
+
+  <!-- Convention -->
+  <div class="bg-white border border-gray-200 rounded-2xl p-6 mt-6">
+    <h2 class="text-lg font-semibold text-gray-900 mb-4">Convention de stage</h2>
+    <div class="grid md:grid-cols-2 gap-3">
+      <div class="border border-gray-100 rounded-xl p-4">
+        <p class="text-xs text-gray-400">Déposée par l'étudiant</p>
+        @if (d.conventionUrl) {
+        <button (click)="fileUploadService.openPdf(d.conventionUrl)" class="mt-1 text-sm font-semibold text-teal-700 hover:underline">Ouvrir le document</button>
+        } @else { <p class="mt-1 text-sm text-gray-500">Pas encore déposée</p> }
+      </div>
+      <div class="border border-gray-100 rounded-xl p-4">
+        <p class="text-xs text-gray-400">Complétée par l'entreprise</p>
+        @if (d.companyCompletedConventionUrl) {
+        <button (click)="fileUploadService.openPdf(d.companyCompletedConventionUrl)" class="mt-1 text-sm font-semibold text-teal-700 hover:underline">Ouvrir le document</button>
+        } @else { <p class="mt-1 text-sm text-gray-500">En attente</p> }
+      </div>
+    </div>
+  </div>
+
+  <!-- Tâches et livrables -->
+  <div class="bg-white border border-gray-200 rounded-2xl p-6 mt-6">
+    <h2 class="text-lg font-semibold text-gray-900 mb-1">Tâches et livrables</h2>
+    <p class="text-sm text-gray-500 mb-4">{{ d.application.tasksApproved }}/{{ d.application.tasksTotal }} validés par le tuteur.</p>
+    @if (d.tasks.length === 0) {
+    <p class="text-sm text-gray-500">Aucune tâche planifiée par l'entreprise pour l'instant.</p>
+    }
+    <ol class="space-y-3">
+      @for (task of d.tasks; track task.id) {
+      <li class="border border-gray-100 rounded-xl p-4">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <p class="font-medium text-gray-900">{{ task.title }}</p>
+            @if (task.dueDate) { <p class="text-xs text-gray-500">Échéance : {{ task.dueDate | date:'dd/MM/yyyy' }}</p> }
+          </div>
+          <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full flex-shrink-0" [class]="taskClasses[task.status]">{{ taskLabels[task.status] }}</span>
+        </div>
+        @if (task.description) { <p class="text-sm text-gray-600 mt-2">{{ task.description }}</p> }
+        @if (task.deliverableUrl) {
+        <button (click)="fileUploadService.openPdf(task.deliverableUrl)" class="mt-2 text-sm font-semibold text-teal-700 hover:underline">Voir le livrable</button>
+        }
+        @if (task.reviewComment) { <p class="text-xs text-gray-500 mt-2">Retour du tuteur : {{ task.reviewComment }}</p> }
+      </li>
+      }
+    </ol>
+  </div>
+  }
+</div>

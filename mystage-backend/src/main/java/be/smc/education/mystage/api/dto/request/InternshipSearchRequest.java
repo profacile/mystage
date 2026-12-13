@@ -7,6 +7,9 @@ public record InternshipSearchRequest(
         String company,
         String sector,
         String location,
-        RemoteType remote
+        RemoteType remote,
+        be.smc.education.mystage.domain.enums.InternshipType internshipType,
+        Boolean paidOnly,
+        Integer maxDurationWeeks
 ) {
 }

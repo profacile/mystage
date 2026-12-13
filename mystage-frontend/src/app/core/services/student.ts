@@ -18,6 +18,14 @@ export class StudentService {
     return this.http.put<StudentResponse>(`${this.API}/me`, request);
   }
 
+  joinSchool(joinCode: string) {
+    return this.http.post<StudentResponse>(`${this.API}/me/school`, { joinCode });
+  }
+
+  leaveSchool() {
+    return this.http.delete<StudentResponse>(`${this.API}/me/school`);
+  }
+
   deleteAccount() {
     return this.http.delete<void>(`${this.API}/me`);
   }

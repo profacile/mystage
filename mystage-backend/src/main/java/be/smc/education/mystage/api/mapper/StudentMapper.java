@@ -15,6 +15,8 @@ import org.mapstruct.NullValuePropertyMappingStrategy;
 public interface StudentMapper {
 
     @Mapping(source = "user.email", target = "email")
+    @Mapping(source = "linkedSchool.id", target = "linkedSchoolId")
+    @Mapping(source = "linkedSchool.name", target = "linkedSchoolName")
     StudentResponse toResponse(Student student);
 
     @Mapping(target = "id", ignore = true)
@@ -22,5 +24,6 @@ public interface StudentMapper {
     @Mapping(target = "updatedAt", ignore = true)
     @Mapping(target = "user", ignore = true)
     @Mapping(target = "applications", ignore = true)
+    @Mapping(target = "linkedSchool", ignore = true)
     void updateEntityFromRequest(UpdateStudentRequest request, @MappingTarget Student student);
 }

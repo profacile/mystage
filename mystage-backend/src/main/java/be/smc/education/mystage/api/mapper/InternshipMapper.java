@@ -24,6 +24,7 @@ public interface InternshipMapper {
     @Mapping(target = "company", ignore = true)
     @Mapping(target = "status", ignore = true)
     @Mapping(target = "applications", ignore = true)
+    @Mapping(target = "publishedAt", ignore = true)
     Internship toEntity(CreateInternshipRequest request);
 
     @Mapping(target = "id", ignore = true)
@@ -32,5 +33,6 @@ public interface InternshipMapper {
     @Mapping(target = "company", ignore = true)
     @Mapping(target = "status", ignore = true)
     @Mapping(target = "applications", ignore = true)
+    @Mapping(target = "publishedAt", ignore = true)
     void updateEntityFromRequest(UpdateInternshipRequest request, @MappingTarget Internship internship);
 }

@@ -18,7 +18,7 @@ export class AdminRegister {
     setupToken: '',
     email: '',
     password: '',
-    name: 'Administrateur MyStage'
+    name: 'Administrateur StageFacile'
   };
 
   loading = false;

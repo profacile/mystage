@@ -30,6 +30,8 @@ spring:
             enable: false
 
 app:
+  alerts:
+    enabled: false
   jwt:
     secret: dGVzdC1zZWNyZXQta2V5LWZvci10ZXN0cy1vbmx5LW1pbi0yNTZiaXRz
     expiration-ms: 3600000

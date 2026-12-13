@@ -1,9 +1,28 @@
 <div class="app-container py-10">
 
   <!-- Header -->
-  <div class="mb-8">
-    <h1 class="text-3xl font-bold text-gray-900">Offres de stage</h1>
-    <p class="text-gray-500 mt-1">{{ totalElements() }} offres disponibles</p>
+  <div class="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
+    <div>
+      <h1 class="text-3xl font-bold text-gray-900">Offres de stage</h1>
+      <p class="text-gray-500 mt-1">{{ totalElements() }} offres disponibles</p>
+    </div>
+
+    <!-- Alerte e-mail sur la recherche en cours -->
+    @if (authService.currentRole() === 'STUDENT') {
+    <div class="flex items-center gap-2">
+      <select [(ngModel)]="alertFrequency" name="alertFrequency"
+              class="px-3 py-2 rounded-lg border border-gray-200 text-sm text-gray-600 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+        <option value="DAILY">Chaque jour</option>
+        <option value="WEEKLY">Chaque semaine</option>
+      </select>
+      <button (click)="createAlert()" [disabled]="alertSaving()"
+              class="flex items-center gap-1.5 text-sm font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 px-4 py-2 rounded-lg disabled:opacity-50">
+        🔔 Créer une alerte pour cette recherche
+      </button>
+    </div>
+    } @else if (!authService.isLoggedIn()) {
+    <a routerLink="/login" class="text-sm text-blue-700 hover:underline">🔔 Connectez-vous pour recevoir les nouvelles offres par e-mail</a>
+    }
   </div>
 
   <!-- Filtres -->
@@ -23,7 +42,7 @@
     </select>
     <select [(ngModel)]="filters.remote"
             class="px-4 py-2 rounded-lg border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-600">
-      <option value="">Tous les types</option>
+      <option value="">Tout mode de travail</option>
       <option value="FULL">Full remote</option>
       <option value="HYBRID">Hybride</option>
       <option value="ON_SITE">Présentiel</option>
@@ -36,6 +55,29 @@
             class="text-gray-500 hover:text-gray-700 px-4 py-2 rounded-lg text-sm border border-gray-200 transition-colors">
       Reset
     </button>
+  </div>
+
+  <!-- Filtres complémentaires -->
+  <div class="flex flex-wrap items-center gap-3 -mt-3 mb-6 text-sm">
+    <select [(ngModel)]="filters.internshipType" (ngModelChange)="applyFilters()"
+            class="px-3 py-2 rounded-lg border border-gray-200 text-sm text-gray-600 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+      <option [ngValue]="undefined">Tous les types de stage</option>
+      @for (type of internshipTypes; track type) {
+      <option [ngValue]="type">{{ typeLabels[type] }}</option>
+      }
+    </select>
+    <select [(ngModel)]="filters.maxDurationWeeks" (ngModelChange)="applyFilters()"
+            class="px-3 py-2 rounded-lg border border-gray-200 text-sm text-gray-600 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+      <option [ngValue]="undefined">Toute durée</option>
+      <option [ngValue]="4">4 semaines max.</option>
+      <option [ngValue]="8">8 semaines max.</option>
+      <option [ngValue]="13">3 mois max.</option>
+      <option [ngValue]="26">6 mois max.</option>
+    </select>
+    <label class="flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-200 bg-white text-gray-600 cursor-pointer">
+      <input type="checkbox" [(ngModel)]="filters.paidOnly" (ngModelChange)="applyFilters()" class="w-4 h-4 rounded"/>
+      Rémunérés uniquement
+    </label>
   </div>
 
   <!-- Loading -->
@@ -108,6 +150,14 @@
         </div>
 
         <h3 class="wide-offer-title font-semibold text-gray-900 mb-2 line-clamp-2 pr-8">{{ internship.title }}</h3>
+        @if (matchScores().get(internship.id); as match) {
+        @if (!match.profileIncomplete) {
+        <span class="inline-flex mb-2 text-xs font-semibold px-2.5 py-1 rounded-full" [class]="matchClass(match.score)"
+              [title]="matchTooltip(match)">
+          {{ match.score }} % · {{ matchLabel(match.score) }}
+        </span>
+        }
+        }
         <p class="text-sm text-gray-500 line-clamp-2 mb-3">{{ internship.description }}</p>
 
         <div class="flex flex-wrap gap-2">
@@ -127,6 +177,12 @@
           <span class="text-xs bg-purple-50 text-purple-600 px-2 py-1 rounded-full">
                   ⏱ {{ internship.durationWeeks }} semaines
                 </span>
+          }
+          <span class="text-xs bg-sky-50 text-sky-700 px-2 py-1 rounded-full">{{ typeLabels[internship.internshipType] }}</span>
+          @if (internship.paid) {
+          <span class="text-xs bg-emerald-50 text-emerald-700 px-2 py-1 rounded-full">
+            💶 Rémunéré{{ internship.monthlyCompensation ? ' · ' + internship.monthlyCompensation + ' €/mois' : '' }}
+          </span>
           }
         </div>
       </div>
@@ -175,6 +231,25 @@
           </div>
         </div>
 
+        @if (matchScores().get(selectedInternship()!.id); as match) {
+        <div class="mb-5 rounded-xl border border-gray-100 p-4 text-sm">
+          @if (match.profileIncomplete) {
+          <p class="text-gray-600">Ajoutez vos compétences et votre filière dans
+            <a routerLink="/profile" class="text-blue-600 hover:underline">votre profil</a> pour voir votre compatibilité.</p>
+          } @else {
+          <p class="font-semibold">
+            <span class="px-2.5 py-1 rounded-full text-xs" [class]="matchClass(match.score)">{{ match.score }} % · {{ matchLabel(match.score) }}</span>
+          </p>
+          @if (match.matchedSkills.length) {
+          <p class="text-xs text-gray-600 mt-2">✓ Vos atouts : {{ match.matchedSkills.join(', ') }}</p>
+          }
+          @if (match.missingSkills.length) {
+          <p class="text-xs text-gray-500 mt-1">À renforcer : {{ match.missingSkills.join(', ') }}</p>
+          }
+          }
+        </div>
+        }
+
         <div class="flex flex-wrap gap-2 mb-5">
           @if (selectedInternship()!.location) {
           <span class="text-xs bg-gray-100 text-gray-600 px-3 py-1.5 rounded-full">
@@ -197,6 +272,12 @@
           <span class="text-xs bg-purple-50 text-purple-600 px-3 py-1.5 rounded-full">
                   ⏱ {{ selectedInternship()!.durationWeeks }} semaines
                 </span>
+          }
+          <span class="text-xs bg-sky-50 text-sky-700 px-3 py-1.5 rounded-full">{{ typeLabels[selectedInternship()!.internshipType] }}</span>
+          @if (selectedInternship()!.paid) {
+          <span class="text-xs bg-emerald-50 text-emerald-700 px-3 py-1.5 rounded-full">
+            💶 Rémunéré{{ selectedInternship()!.monthlyCompensation ? ' · ' + selectedInternship()!.monthlyCompensation + ' €/mois' : '' }}
+          </span>
           }
           @if (selectedInternship()!.startDate) {
           <span class="text-xs bg-gray-100 text-gray-600 px-3 py-1.5 rounded-full">

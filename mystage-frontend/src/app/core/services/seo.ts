@@ -4,8 +4,8 @@ import { Title, Meta } from '@angular/platform-browser';
 @Injectable({ providedIn: 'root' })
 export class SeoService {
 
-  private readonly siteName = 'mystage.be';
-  private readonly defaultDescription = 'mystage.be connecte les étudiants belges avec les entreprises qui proposent des stages de qualité.';
+  private readonly siteName = 'StageFacile';
+  private readonly defaultDescription = 'StageFacile connecte les étudiants belges avec les entreprises qui proposent des stages de qualité.';
 
   constructor(private title: Title, private meta: Meta) {}
 
@@ -21,7 +21,7 @@ export class SeoService {
     this.title.setTitle(`${title} chez ${company} — ${this.siteName}`);
     this.meta.updateTag({
       name: 'description',
-      content: `Stage ${title} chez ${company}${location ? ' à ' + location : ''} sur mystage.be.`
+      content: `Stage ${title} chez ${company}${location ? ' à ' + location : ''} sur StageFacile.`
     });
   }
 

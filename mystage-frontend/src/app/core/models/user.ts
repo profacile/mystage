@@ -1,4 +1,4 @@
-export type Role = 'STUDENT' | 'COMPANY' | 'ADMIN';
+export type Role = 'STUDENT' | 'COMPANY' | 'ADMIN' | 'SCHOOL';
 
 export interface PageResponse<T> {
   content: T[];

@@ -115,7 +115,7 @@ public class EmailService {
         return """
                 <div style="font-family:Arial,sans-serif;max-width:600px;margin:auto;padding:32px;background:#f9fafb;border-radius:12px">
                   <div style="background:#1a56db;padding:24px;border-radius:8px;text-align:center;margin-bottom:24px">
-                    <h1 style="color:white;margin:0;font-size:24px">mystage.be</h1>
+                    <h1 style="color:white;margin:0;font-size:24px">StageFacile</h1>
                   </div>
                   <h2 style="color:#111827">Felicitations, %s !</h2>
                   <p style="color:#374151;line-height:1.6">
@@ -123,14 +123,14 @@ public class EmailService {
                     a ete <span style="color:#065f46;font-weight:bold">acceptee par l'entreprise</span>.
                   </p>
                   <p style="color:#374151;line-height:1.6">
-                    Connectez-vous a MyStage pour confirmer votre interet.
-                    MyStage prevenira ensuite l'entreprise et suivra la partie documents et convention de stage.
+                    Connectez-vous a StageFacile pour confirmer votre interet.
+                    StageFacile prevenira ensuite l'entreprise et suivra la partie documents et convention de stage.
                   </p>
                   <a href="%s/my-applications"
                     style="display:inline-block;background:#1a56db;color:white;padding:12px 24px;border-radius:8px;text-decoration:none;margin-top:16px;font-weight:bold">
                     Voir mes candidatures
                   </a>
-                  <p style="color:#9ca3af;font-size:12px;margin-top:32px">mystage.be — La plateforme de stages belge</p>
+                  <p style="color:#9ca3af;font-size:12px;margin-top:32px">StageFacile — La plateforme de stages belge</p>
                 </div>
                 """.formatted(studentName, internshipTitle, companyName, frontendBaseUrl);
     }
@@ -139,7 +139,7 @@ public class EmailService {
         return """
                 <div style="font-family:Arial,sans-serif;max-width:600px;margin:auto;padding:32px;background:#f9fafb;border-radius:12px">
                   <div style="background:#1a56db;padding:24px;border-radius:8px;text-align:center;margin-bottom:24px">
-                    <h1 style="color:white;margin:0;font-size:24px">mystage.be</h1>
+                    <h1 style="color:white;margin:0;font-size:24px">StageFacile</h1>
                   </div>
                   <h2 style="color:#111827">Bonjour %s,</h2>
                   <p style="color:#374151;line-height:1.6">
@@ -147,13 +147,13 @@ public class EmailService {
                     chez <strong>%s</strong> n'a pas été retenue.
                   </p>
                   <p style="color:#374151;line-height:1.6">
-                    Ne vous découragez pas — de nombreuses autres opportunités vous attendent sur mystage.be !
+                    Ne vous découragez pas — de nombreuses autres opportunités vous attendent sur StageFacile !
                   </p>
                   <a href="https://mystage.be/internships"
                     style="display:inline-block;background:#1a56db;color:white;padding:12px 24px;border-radius:8px;text-decoration:none;margin-top:16px;font-weight:bold">
                     Voir les offres disponibles
                   </a>
-                  <p style="color:#9ca3af;font-size:12px;margin-top:32px">mystage.be — La plateforme de stages belge</p>
+                  <p style="color:#9ca3af;font-size:12px;margin-top:32px">StageFacile — La plateforme de stages belge</p>
                 </div>
                 """.formatted(studentName, internshipTitle, companyName);
     }
@@ -162,7 +162,7 @@ public class EmailService {
         return """
                 <div style="font-family:Arial,sans-serif;max-width:600px;margin:auto;padding:32px;background:#f9fafb;border-radius:12px">
                   <div style="background:#1a56db;padding:24px;border-radius:8px;text-align:center;margin-bottom:24px">
-                    <h1 style="color:white;margin:0;font-size:24px">mystage.be</h1>
+                    <h1 style="color:white;margin:0;font-size:24px">StageFacile</h1>
                   </div>
                   <h2 style="color:#111827">📬 Nouvelle candidature reçue</h2>
                   <p style="color:#374151;line-height:1.6">
@@ -175,7 +175,7 @@ public class EmailService {
                     style="display:inline-block;background:#1a56db;color:white;padding:12px 24px;border-radius:8px;text-decoration:none;margin-top:16px;font-weight:bold">
                     Voir la candidature
                   </a>
-                  <p style="color:#9ca3af;font-size:12px;margin-top:32px">mystage.be — La plateforme de stages belge</p>
+                  <p style="color:#9ca3af;font-size:12px;margin-top:32px">StageFacile — La plateforme de stages belge</p>
                 </div>
                 """.formatted(companyName, studentName, internshipTitle);
     }
@@ -184,7 +184,7 @@ public class EmailService {
         return """
                 <div style="font-family:Arial,sans-serif;max-width:600px;margin:auto;padding:32px;background:#f9fafb;border-radius:12px">
                   <div style="background:#1a56db;padding:24px;border-radius:8px;text-align:center;margin-bottom:24px">
-                    <h1 style="color:white;margin:0;font-size:24px">mystage.be</h1>
+                    <h1 style="color:white;margin:0;font-size:24px">StageFacile</h1>
                   </div>
                   <h2 style="color:#111827">Match confirme</h2>
                   <p style="color:#374151;line-height:1.6">Bonjour <strong>%s</strong>,</p>
@@ -192,14 +192,14 @@ public class EmailService {
                     <strong>%s</strong> a confirme son interet pour votre offre <strong>%s</strong>.
                   </p>
                   <p style="color:#374151;line-height:1.6">
-                    L'equipe MyStage va maintenant prendre le relais: contact des deux parties, verification des documents,
+                    L'equipe StageFacile va maintenant prendre le relais: contact des deux parties, verification des documents,
                     convention de stage et dates de demarrage.
                   </p>
                   <a href="%s/company/internships"
                     style="display:inline-block;background:#1a56db;color:white;padding:12px 24px;border-radius:8px;text-decoration:none;margin-top:16px;font-weight:bold">
                     Confirmer mon interet
                   </a>
-                  <p style="color:#9ca3af;font-size:12px;margin-top:32px">mystage.be - La plateforme de stages belge</p>
+                  <p style="color:#9ca3af;font-size:12px;margin-top:32px">StageFacile - La plateforme de stages belge</p>
                 </div>
                 """.formatted(companyName, studentName, internshipTitle, frontendBaseUrl);
     }
@@ -208,7 +208,7 @@ public class EmailService {
         return """
                 <div style="font-family:Arial,sans-serif;max-width:600px;margin:auto;padding:32px;background:#f9fafb;border-radius:12px">
                   <div style="background:#1a56db;padding:24px;border-radius:8px;text-align:center;margin-bottom:24px">
-                    <h1 style="color:white;margin:0;font-size:24px">mystage.be</h1>
+                    <h1 style="color:white;margin:0;font-size:24px">StageFacile</h1>
                   </div>
                   <h2 style="color:#111827">Candidature declinee</h2>
                   <p style="color:#374151;line-height:1.6">Bonjour <strong>%s</strong>,</p>
@@ -218,7 +218,7 @@ public class EmailService {
                   <p style="color:#374151;line-height:1.6">
                     Vous pouvez continuer le traitement des autres candidatures depuis votre espace entreprise.
                   </p>
-                  <p style="color:#9ca3af;font-size:12px;margin-top:32px">mystage.be - La plateforme de stages belge</p>
+                  <p style="color:#9ca3af;font-size:12px;margin-top:32px">StageFacile - La plateforme de stages belge</p>
                 </div>
                 """.formatted(companyName, studentName, internshipTitle);
     }
@@ -227,7 +227,7 @@ public class EmailService {
         return """
                 <div style="font-family:Arial,sans-serif;max-width:600px;margin:auto;padding:32px;background:#f9fafb;border-radius:12px">
                   <div style="background:#1a56db;padding:24px;border-radius:8px;text-align:center;margin-bottom:24px">
-                    <h1 style="color:white;margin:0;font-size:24px">mystage.be</h1>
+                    <h1 style="color:white;margin:0;font-size:24px">StageFacile</h1>
                   </div>
                   <h2 style="color:#111827">Nouveau match confirme</h2>
                   <p style="color:#374151;line-height:1.6">
@@ -247,7 +247,7 @@ public class EmailService {
                     style="display:inline-block;background:#1a56db;color:white;padding:12px 24px;border-radius:8px;text-decoration:none;margin-top:16px;font-weight:bold">
                     Ouvrir le suivi admin
                   </a>
-                  <p style="color:#9ca3af;font-size:12px;margin-top:32px">mystage.be - La plateforme de stages belge</p>
+                  <p style="color:#9ca3af;font-size:12px;margin-top:32px">StageFacile - La plateforme de stages belge</p>
                 </div>
                 """.formatted(studentName, companyName, internshipTitle, applicationId, frontendBaseUrl);
     }
@@ -257,7 +257,7 @@ public class EmailService {
         String resetUrl = frontendBaseUrl + "/reset-password?token=" + token;
         sendEmail(
                 email,
-                "🔐 Réinitialisation de votre mot de passe — mystage.be",
+                "🔐 Réinitialisation de votre mot de passe — StageFacile",
                 buildPasswordResetTemplate(resetUrl)
         );
     }
@@ -266,7 +266,7 @@ public class EmailService {
         return """
                 <div style="font-family:Arial,sans-serif;max-width:600px;margin:auto;padding:32px;background:#f9fafb;border-radius:12px">
                   <div style="background:#1a56db;padding:24px;border-radius:8px;text-align:center;margin-bottom:24px">
-                    <h1 style="color:white;margin:0;font-size:24px">mystage.be</h1>
+                    <h1 style="color:white;margin:0;font-size:24px">StageFacile</h1>
                   </div>
                   <h2 style="color:#111827">🔐 Réinitialisation de mot de passe</h2>
                   <p style="color:#374151;line-height:1.6">
@@ -283,8 +283,70 @@ public class EmailService {
                   <p style="color:#9ca3af;font-size:12px;margin-top:32px">
                     Si vous n'avez pas demandé cette réinitialisation, ignorez cet email.
                   </p>
-                  <p style="color:#9ca3af;font-size:12px">mystage.be — La plateforme de stages belge</p>
+                  <p style="color:#9ca3af;font-size:12px">StageFacile — La plateforme de stages belge</p>
                 </div>
                 """.formatted(resetUrl);
+    }
+
+    // ── Alertes e-mail ─────────────────────────
+
+    /** Une offre résumée pour l'e-mail d'alerte. */
+    public record AlertOffer(Long id, String title, String companyName, String location) {
+    }
+
+    /**
+     * Envoi synchrone : le job d'alertes doit savoir si l'envoi a échoué
+     * pour retenter au prochain passage.
+     */
+    public void sendJobAlert(String to, String firstName, String alertLabel,
+                             java.util.List<AlertOffer> offers, long totalCount, String searchQuery) {
+        String subject = totalCount == 1
+                ? "1 nouvelle offre de stage pour votre alerte"
+                : totalCount + " nouvelles offres de stage pour votre alerte";
+        sendEmail(to, subject, buildJobAlertTemplate(firstName, alertLabel, offers, totalCount, searchQuery));
+    }
+
+    private String buildJobAlertTemplate(String firstName, String alertLabel,
+                                         java.util.List<AlertOffer> offers, long totalCount, String searchQuery) {
+        StringBuilder items = new StringBuilder();
+        for (AlertOffer offer : offers) {
+            items.append("""
+                    <li style="margin-bottom:14px">
+                      <a href="%s/internships/%d" style="color:#1a56db;font-weight:bold;text-decoration:none">%s</a><br/>
+                      <span style="color:#6b7280;font-size:13px">%s%s</span>
+                    </li>
+                    """.formatted(
+                    frontendBaseUrl, offer.id(),
+                    esc(offer.title()),
+                    esc(offer.companyName()),
+                    offer.location() == null || offer.location().isBlank() ? "" : " · " + esc(offer.location())));
+        }
+        String more = totalCount > offers.size()
+                ? "<p style=\"color:#374151\">… et %d autre(s).</p>".formatted(totalCount - offers.size())
+                : "";
+        return """
+                <div style="font-family:Arial,sans-serif;max-width:600px;margin:auto;padding:32px;background:#f9fafb;border-radius:12px">
+                  <div style="background:#1a56db;padding:24px;border-radius:8px;text-align:center;margin-bottom:24px">
+                    <h1 style="color:white;margin:0;font-size:24px">StageFacile</h1>
+                  </div>
+                  <h2 style="color:#111827">Bonjour %s,</h2>
+                  <p style="color:#374151;line-height:1.6">De nouvelles offres correspondent à votre alerte <strong>%s</strong> :</p>
+                  <ul style="padding-left:18px">%s</ul>
+                  %s
+                  <a href="%s/internships%s"
+                    style="display:inline-block;background:#1a56db;color:white;padding:12px 24px;border-radius:8px;text-decoration:none;margin-top:8px;font-weight:bold">
+                    Voir toutes les offres
+                  </a>
+                  <p style="color:#9ca3af;font-size:12px;margin-top:32px">
+                    Vous recevez cet e-mail car vous avez créé une alerte sur StageFacile.
+                    Gérez ou supprimez vos alertes depuis <a href="%s/profile" style="color:#9ca3af">votre profil</a>.
+                  </p>
+                </div>
+                """.formatted(esc(firstName), esc(alertLabel), items, more,
+                frontendBaseUrl, searchQuery, frontendBaseUrl);
+    }
+
+    private static String esc(String value) {
+        return value == null ? "" : org.springframework.web.util.HtmlUtils.htmlEscape(value);
     }
 }

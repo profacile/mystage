@@ -6,12 +6,16 @@ import be.smc.education.mystage.api.dto.request.RegisterCompanyRequest;
 import be.smc.education.mystage.api.dto.request.RegisterStudentRequest;
 import be.smc.education.mystage.api.dto.response.AuthResponse;
 import be.smc.education.mystage.application.service.AuthService;
+import be.smc.education.mystage.api.dto.request.RegisterSchoolRequest;
+import be.smc.education.mystage.application.service.SchoolService;
 import be.smc.education.mystage.domain.entity.Company;
+import be.smc.education.mystage.domain.entity.School;
 import be.smc.education.mystage.domain.entity.Student;
 import be.smc.education.mystage.domain.entity.User;
 import be.smc.education.mystage.domain.enums.Role;
 import be.smc.education.mystage.infrastructure.email.EmailService;
 import be.smc.education.mystage.infrastructure.persistence.CompanyRepository;
+import be.smc.education.mystage.infrastructure.persistence.SchoolRepository;
 import be.smc.education.mystage.infrastructure.persistence.StudentRepository;
 import be.smc.education.mystage.infrastructure.persistence.UserRepository;
 
@@ -38,6 +42,8 @@ public class AuthServiceImpl implements AuthService {
     private final JwtService jwtService;
     private final AuthenticationManager authenticationManager;
     private final EmailService emailService;
+    private final SchoolRepository schoolRepository;
+    private final SchoolService schoolService;
 
     @Value("${app.admin.registration-token:}")
     private String adminRegistrationToken;
@@ -98,6 +104,40 @@ public class AuthServiceImpl implements AuthService {
 
     @Override
     @Transactional
+    public AuthResponse registerSchool(RegisterSchoolRequest request) {
+        if (userRepository.existsByEmail(request.email())) {
+            throw new IllegalArgumentException("Email déjà utilisé");
+        }
+
+        User user = userRepository.save(User.builder()
+                .email(request.email())
+                .password(passwordEncoder.encode(request.password()))
+                .role(Role.SCHOOL)
+                .build());
+
+        schoolRepository.save(School.builder()
+                .user(user)
+                .name(request.name().trim())
+                .city(blankToNull(request.city()))
+                .contactName(blankToNull(request.contactName()))
+                .phone(blankToNull(request.phone()))
+                .website(blankToNull(request.website()))
+                .joinCode(schoolService.generateUniqueJoinCode())
+                .build());
+
+        return new AuthResponse(
+                jwtService.generateToken(user), "Bearer",
+                user.getRole().name(),
+                request.name().trim()
+        );
+    }
+
+    private static String blankToNull(String value) {
+        return value == null || value.isBlank() ? null : value.trim();
+    }
+
+    @Override
+    @Transactional
     public AuthResponse registerAdmin(RegisterAdminRequest request) {
         if (adminRegistrationToken == null || adminRegistrationToken.isBlank()) {
             throw new IllegalStateException("L'inscription administrateur n'est pas activee");
@@ -143,6 +183,9 @@ public class AuthServiceImpl implements AuthService {
                     .orElse(user.getEmail());
             case COMPANY -> companyRepository.findByUserId(user.getId())
                     .map(Company::getName)
+                    .orElse(user.getEmail());
+            case SCHOOL -> schoolRepository.findByUserId(user.getId())
+                    .map(School::getName)
                     .orElse(user.getEmail());
             case ADMIN -> user.getEmail();
         };

@@ -76,6 +76,12 @@
             ⏱ {{ internship()!.durationWeeks }} semaines
           </span>
       }
+      <span class="text-sm bg-sky-50 text-sky-700 px-3 py-1.5 rounded-full">{{ typeLabels[internship()!.internshipType] }}</span>
+      @if (internship()!.paid) {
+      <span class="text-sm bg-emerald-50 text-emerald-700 px-3 py-1.5 rounded-full">
+        💶 Rémunéré{{ internship()!.monthlyCompensation ? ' · ' + internship()!.monthlyCompensation + ' €/mois brut' : '' }}
+      </span>
+      }
       @if (internship()!.startDate) {
       <span class="text-sm bg-gray-100 text-gray-600 px-3 py-1.5 rounded-full">
             📅 Début : {{ internship()!.startDate | date:'dd/MM/yyyy' }}

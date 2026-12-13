@@ -18,6 +18,9 @@ public record InternshipResponse(
         Long companyId,
         String companyName,
         String companyLogoUrl,
-        InternshipStatus status
+        InternshipStatus status,
+        be.smc.education.mystage.domain.enums.InternshipType internshipType,
+        Boolean paid,
+        Integer monthlyCompensation
 ) {
 }

@@ -1,4 +1,4 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, OnInit, computed, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -10,6 +10,21 @@ import { ApplicationResponse, ApplicationStatus, InternshipTaskResponse, Interns
 import { InternshipResponse } from '../../../core/models/internship';
 import { FileUploadService } from '../../../core/services/file-upload';
 import { environment } from '../../../../environments/environment';
+import { MatchScoreService } from '../../../core/services/match-score';
+import { MatchScoreResponse, matchClass, matchLabel, matchTooltip } from '../../../core/models/match-score';
+
+type BoardColumnId = 'PENDING' | 'REVIEWED' | 'ACCEPTED_BY_COMPANY' | 'MATCH_CONFIRMED' | 'CLOSED';
+
+interface BoardColumn {
+  id: BoardColumnId;
+  title: string;
+  statuses: ApplicationStatus[];
+  /** Statut appliqué quand on dépose une carte ici (null = dépôt impossible). */
+  dropStatus: ApplicationStatus | null;
+}
+
+/** Statuts que l'entreprise peut encore modifier. */
+const MOVABLE: ApplicationStatus[] = ['PENDING', 'REVIEWED', 'ACCEPTED_BY_COMPANY', 'REJECTED'];
 
 export interface StudentProfile {
   id: number;
@@ -52,14 +67,97 @@ export class Applications implements OnInit {
 
   private readonly API = environment.apiBaseUrl;
 
+  // ── Compatibilité, tri et vue en colonnes ──
+  readonly matchLabel = matchLabel;
+  readonly matchClass = matchClass;
+  readonly matchTooltip = matchTooltip;
+  matchScores = signal<Map<number, MatchScoreResponse>>(new Map());
+  sortBy      = signal<'date' | 'score'>('date');
+  viewMode    = signal<'list' | 'board'>('list');
+  draggedId   = signal<number | null>(null);
+  dropTarget  = signal<BoardColumnId | null>(null);
+
+  readonly columns: BoardColumn[] = [
+    { id: 'PENDING', title: 'Nouvelles', statuses: ['PENDING'], dropStatus: null },
+    { id: 'REVIEWED', title: 'En examen', statuses: ['REVIEWED'], dropStatus: 'REVIEWED' },
+    { id: 'ACCEPTED_BY_COMPANY', title: 'Acceptées', statuses: ['ACCEPTED_BY_COMPANY'], dropStatus: 'ACCEPTED_BY_COMPANY' },
+    { id: 'MATCH_CONFIRMED', title: 'Match confirmé', statuses: ['MATCH_CONFIRMED'], dropStatus: null },
+    { id: 'CLOSED', title: 'Refusées / déclinées', statuses: ['REJECTED', 'DECLINED_BY_STUDENT'], dropStatus: 'REJECTED' }
+  ];
+
+  sortedApplications = computed(() => {
+    const list = [...this.applications()];
+    if (this.sortBy() === 'score') {
+      const scores = this.matchScores();
+      list.sort((a, b) => (scores.get(b.id)?.score ?? -1) - (scores.get(a.id)?.score ?? -1));
+    }
+    return list;
+  });
+
   constructor(
     private route: ActivatedRoute,
     private applicationService: ApplicationService,
     private internshipService: InternshipService,
     public authService: AuthService,
     private http: HttpClient,
-    public fileUploadService: FileUploadService
+    public fileUploadService: FileUploadService,
+    private matchScoreService: MatchScoreService
   ) {}
+
+  columnApps(column: BoardColumn): ApplicationResponse[] {
+    return this.sortedApplications().filter(a => column.statuses.includes(a.status));
+  }
+
+  canDrag(app: ApplicationResponse): boolean {
+    return MOVABLE.includes(app.status);
+  }
+
+  onDragStart(app: ApplicationResponse, event: DragEvent) {
+    if (!this.canDrag(app)) { event.preventDefault(); return; }
+    this.draggedId.set(app.id);
+    event.dataTransfer?.setData('text/plain', String(app.id));
+    if (event.dataTransfer) event.dataTransfer.effectAllowed = 'move';
+  }
+
+  onDragOver(column: BoardColumn, event: DragEvent) {
+    if (!column.dropStatus || this.draggedId() === null) return;
+    event.preventDefault(); // autorise le dépôt
+    this.dropTarget.set(column.id);
+  }
+
+  onDragEnd() {
+    this.draggedId.set(null);
+    this.dropTarget.set(null);
+  }
+
+  onDrop(column: BoardColumn, event: DragEvent) {
+    event.preventDefault();
+    const id = this.draggedId();
+    this.onDragEnd();
+    const app = this.applications().find(a => a.id === id);
+    if (!app || !column.dropStatus || column.statuses.includes(app.status)) return;
+    this.moveTo(app, column.dropStatus);
+  }
+
+  /** Changement de statut depuis le tableau (glisser-déposer ou menu). */
+  moveTo(app: ApplicationResponse, status: ApplicationStatus) {
+    const name = `${app.studentFirstName} ${app.studentLastName}`;
+    if (status === 'ACCEPTED_BY_COMPANY' && !confirm(`Accepter la candidature de ${name} ? Un e-mail lui sera envoyé.`)) return;
+    if (status === 'REJECTED' && !confirm(`Refuser la candidature de ${name} ? Un e-mail lui sera envoyé.`)) return;
+    this.updateStatus(app.id, status);
+  }
+
+  /** Ouvre le profil complet : bascule en vue liste où se trouve le panneau détaillé. */
+  openFromBoard(app: ApplicationResponse) {
+    this.viewMode.set('list');
+    this.openStudent(app);
+  }
+
+  loadMatchScores() {
+    this.matchScoreService.forApplications(this.internshipId).subscribe({
+      next: scores => this.matchScores.set(new Map(scores.map(s => [s.targetId, s])))
+    });
+  }
 
   ngOnInit() {
     this.internshipId = Number(this.route.snapshot.paramMap.get('id'));
@@ -75,6 +173,7 @@ export class Applications implements OnInit {
       next: (res) => {
         this.applications.set(res.content);
         this.loading.set(false);
+        if (res.content.length) this.loadMatchScores();
       },
       error: () => this.loading.set(false)
     });
@@ -219,7 +318,7 @@ export class Applications implements OnInit {
       return '#';
     }
 
-    const subject = encodeURIComponent(`Suite candidature MyStage - ${app.internshipTitle}`);
+    const subject = encodeURIComponent(`Suite candidature StageFacile - ${app.internshipTitle}`);
     const body = encodeURIComponent(
       `Bonjour ${student.firstName},\n\nVotre candidature pour le stage "${app.internshipTitle}" a ete acceptee.\n\nNous vous contactons afin d'organiser les prochaines etapes: entretien final, convention de stage et date de demarrage.\n\nBien cordialement,`
     );

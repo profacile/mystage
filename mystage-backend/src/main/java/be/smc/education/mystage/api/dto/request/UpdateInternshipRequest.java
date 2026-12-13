@@ -13,6 +13,9 @@ public record UpdateInternshipRequest(
         LocalDate startDate,
         Integer durationWeeks,
         String sector,
-        List<String> requiredSkills
+        List<String> requiredSkills,
+        be.smc.education.mystage.domain.enums.InternshipType internshipType,
+        Boolean paid,
+        @jakarta.validation.constraints.PositiveOrZero Integer monthlyCompensation
 ) {
 }

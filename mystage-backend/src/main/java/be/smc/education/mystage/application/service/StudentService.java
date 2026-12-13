@@ -14,6 +14,12 @@ public interface StudentService {
     /** Met à jour le profil de l'étudiant connecté */
     StudentResponse updateProfile(Long userId, UpdateStudentRequest request);
 
+    /** Rattache l'étudiant à un établissement avec le code école */
+    StudentResponse joinSchool(Long userId, String joinCode);
+
+    /** Retire le rattachement à l'établissement */
+    StudentResponse leaveSchool(Long userId);
+
     /** Supprime le compte étudiant */
     void deleteAccount(Long userId);
 }

@@ -177,6 +177,6 @@ class InternshipServiceTest {
 
     private InternshipResponse buildResponse(Long id, InternshipStatus status) {
         return new InternshipResponse(id, "Stage Dev", "Description", null,
-                RemoteType.HYBRID, null, null, null, null, 1L, "Test Co", null, status);
+                RemoteType.HYBRID, null, null, null, null, 1L, "Test Co", null, status, null, false, null);
     }
 }
