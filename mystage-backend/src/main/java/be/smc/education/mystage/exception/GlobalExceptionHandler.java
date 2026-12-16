@@ -2,6 +2,7 @@ package be.smc.education.mystage.exception;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.InternalAuthenticationServiceException;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
@@ -85,6 +86,18 @@ public class GlobalExceptionHandler {
         body.put("error", "Unauthorized");
         body.put("message", "Email ou mot de passe incorrect");
         return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(body);
+    }
+
+    // @PreAuthorize refusé (AuthorizationDeniedException en hérite) : sans ce cas,
+    // le catch-all ci-dessous renverrait 500 au lieu de 403.
+    @ExceptionHandler(AccessDeniedException.class)
+    public ResponseEntity<Map<String, Object>> handleAccessDenied(AccessDeniedException ex) {
+        Map<String, Object> body = new HashMap<>();
+        body.put("timestamp", LocalDateTime.now());
+        body.put("status", HttpStatus.FORBIDDEN.value());
+        body.put("error", "Forbidden");
+        body.put("message", "Accès refusé");
+        return ResponseEntity.status(HttpStatus.FORBIDDEN).body(body);
     }
 
     // Toujours en DERNIER — catch-all
